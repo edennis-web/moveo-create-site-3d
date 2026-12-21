@@ -45,7 +45,7 @@ const LINE_V = COMMON + `
 layout(location=0) in vec2 aPos; layout(location=1) in vec2 aNrm; layout(location=2) in vec4 aA; // hw, v, len, lift
 layout(location=3) in vec4 aB; // dlift, occ, occLen, -
 layout(location=4) in vec3 aCol; layout(location=5) in vec3 aCol2;
-uniform float uBlur, uOff, uPass; uniform vec2 uDir;
+uniform float uBlur, uOff, uPass; uniform vec2 uDir; uniform vec3 uSq; // uSq: x0, x1, k — squeeze the screen between x0 and x1 to k (the push)
 out vec2 vP, vN; out vec4 vA, vB; out vec3 vC, vC2;
 void main() {
   float D = reveal(aB.w, aPos - uCam), lift = aA.w * D;
@@ -53,6 +53,7 @@ void main() {
   float hw = aA.x, off = aA.y * (hw + pad);
   vec2 p = aPos + aNrm * off - uCam;
   if (uPass < 0.5) p += uDir * lift * uOff;
+  if (uSq.z != 1.0 && p.x > uSq.x) p.x = p.x < uSq.y ? uSq.x + (p.x - uSq.x) * uSq.z : p.x - (uSq.y - uSq.x) * (1.0 - uSq.z);
   vP = p; vN = aNrm; vA = vec4(hw, off, aA.z, lift); vB = vec4(aB.x * D, aB.yz, D); vC = aCol; vC2 = aCol2;
   gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);
 }`;
@@ -146,7 +147,7 @@ function create(cv) {
     gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW); gl.bindVertexArray(null);
   };
   const bind = (unit, t, loc) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(loc, unit); };
-  self.render = ({ W, H, dpr, cam, camY, head, light, show = 0 }) => {
+  self.render = ({ W, H, dpr, cam, camY, head, light, show = 0, sq = null }) => {
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     if (!self.ok) return;
     gl.enable(gl.BLEND);
@@ -158,7 +159,7 @@ function create(cv) {
     const M = 140, runs = [];
     for (const b of blocks) { if (b.k > hi + 12) break; if (b.r - cam < -M || b.l - cam > W + M || b.b - camY < -M || b.t - camY > H + M) continue; const l = runs[runs.length - 1]; if (l && l[1] === b.k) l[1] = b.e; else runs.push([b.k, b.e]); }
     gl.useProgram(line.p); frameU(line); gl.bindVertexArray(vao); const u = line.u, S = (ROW - 1) * 6;
-    gl.uniform1f(u.uHead, hl); gl.uniform2f(u.uDir, shade.x, shade.y);
+    gl.uniform1f(u.uHead, hl); gl.uniform2f(u.uDir, shade.x, shade.y); if (u.uSq) gl.uniform3f(u.uSq, sq ? sq.x0 : 0, sq ? sq.x1 : 0, sq ? sq.k : 1);
     const pass = (p, off, blur, al) => { gl.uniform1f(u.uPass, p); gl.uniform1f(u.uOff, off); gl.uniform1f(u.uBlur, blur); gl.uniform1f(u.uAlpha, al); runs.forEach(([a, e]) => gl.drawElements(gl.TRIANGLES, (e - a) * S, gl.UNSIGNED_INT, a * S * 4)); };
     // (no shadow under the line: version A keeps the spray, not the drop shadow)
     gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

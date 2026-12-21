@@ -784,3 +784,22 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 .acc--sun i { will-change: transform; }
 .accents { display: block !important; mix-blend-mode: normal; } /* (round 52: back on, for launch's sunrise only — the other fields stay at opacity 0) */
 .accents .acc:not(.acc--sun) { display: none; }
+/* round 53: the flow poster centred (We make it / Shift); the credits in one centred row with a short rule between (phones: a centred column) */
+.fhead__items.is-row { flex-direction: row !important; align-items: center !important; gap: 1.1em !important; }
+.fhead__items.is-row span + span::before { display: block !important; content: ""; width: 1.8em; height: 1px; background: currentColor; opacity: .55; }
+.fhead__items.is-row span:first-child::before { display: none !important; }
+.fhead__items.is-col.is-ctr { align-items: center !important; }
+.fhwrap { position: absolute; inset: 0; pointer-events: none; }
+.fhead--w { color: var(--paper) !important; }
+.fhead--w .fhead__l2 i.off { visibility: hidden !important; }
+/* round 54: the shift — the whole screen turns our blue, sprayed: light breaking in at the top left, deep navy at the edges;
+   on it the poster is white, and where the white line crosses the white word the letters turn black */
+.sc--flow { background:
+  radial-gradient(ellipse 62% 55% at 30% 24%, rgba(142,196,236,.9) 0%, rgba(110,170,230,.55) 38%, rgba(74,141,219,0) 74%),
+  radial-gradient(ellipse 55% 50% at 86% 92%, rgba(27,44,102,.75) 0%, rgba(27,44,102,0) 72%),
+  linear-gradient(165deg, #3a7fd6 0%, #2e70c8 42%, #2358b0 78%, #1b2c66 100%) !important; }
+.sc--flow::after { opacity: .9 !important; background-size: 120px !important; mix-blend-mode: overlay !important; }
+.on-blue .fhead:not(.fhead--w) { color: #fff; }
+.on-blue .fhead__items span::before { background: #fff; opacity: .6; }
+.fhead--w { color: var(--ink) !important; }
+.on-blue .fhead:not(.fhead--w) .fhead__items span { color: #fff !important; }
