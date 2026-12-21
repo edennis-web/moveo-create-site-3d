@@ -645,8 +645,8 @@ const FLOW3 = (tall, phone) => (tall ? {
     // turn away beyond the right edge)
     phone ? { c: '#f2d993', tx: '#141414', p: [[-0.15, -0.17], [0.3, -0.2], [0.7, -0.23], [1.0, -0.27], [1.2, -0.34], [1.45, -0.55]] }
       : { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
-    phone ? { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
-      : { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
+    phone ? { c: '#3b3270', tx: '#ffffff', p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
+      : { c: '#3b3270', tx: '#ffffff', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
   ],
 } : {
   // (the flat ribbons go up and down; their ends lie far beyond the edges, and they fade as the camera leaves, so no
@@ -656,7 +656,7 @@ const FLOW3 = (tall, phone) => (tall ? {
   ribbons: [
     { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
     { c: '#f2d993', tx: '#141414', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
-    { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.8], [0.2, 2.86], [0.5, 2.79], [0.76, 2.75], [0.93, 2.42], [1.0, 1.66], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
+    { c: '#3b3270', tx: '#ffffff', p: [[-0.15, 2.8], [0.2, 2.86], [0.5, 2.79], [0.76, 2.75], [0.93, 2.42], [1.0, 1.66], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
   ],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
@@ -1044,7 +1044,7 @@ function initStory() {
       const one = groups[k % groups.length].join('  ·  ') + '  ·  ';
       let cyc = mctx.measureText(one.toLowerCase()).width + one.length * fs * 0.04;
       if (buzz) { const bz = 'and all the other buzzwords', sep = '  ·  ', ws = groups[k % groups.length], parts = [];
-        for (let q = 0; q < ws.length; q += 6) parts.push(ws.slice(q, q + 6).join(sep) + sep); // (the bold phrase after every six words, so it is always on the screen)
+        parts.push(ws.join(sep) + sep); // (the bold phrase after every six words, so it is always on the screen)
         const mw = (t, wt) => { mctx.font = `${wt} ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`; return mctx.measureText(t.toLowerCase()).width + t.length * fs * 0.04; };
         const bw = (() => { mctx.font = `700 ${(fs * 1.08).toFixed(1)}px Unbounded, sans-serif`; return mctx.measureText(bz).width; })();
         cyc = parts.reduce((a, t) => a + mw(t, 400) + bw + mw(sep, 400), 0); mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`;
@@ -1533,7 +1533,7 @@ function initStory() {
       // long, soft passages: every color is already on its way to the next one
       // on the blue screen: lavender → pink → orange; then, on the way down to the basket, back through pink and violet to blue;
       // and once past the clients, cream (the billboard's line)
-      const e = at(iE), back = e + h * 11, on = at(built.offB), run = (F) => [[f0 + h * 2.6, F.a], [n1 - h * 1.6, F.a], [n1 + h * 1.8, F.v], [on + h * 2.2, F.v], [Math.min(on + h * 7, n2 - h * 1.6), F.b], [n2 - h * 1.4, F.b], [n2 + h * 2.2, F.c], [e + h * 1.6, F.c]];
+      const e = at(iE), back = e + h * 11, on = at(built.offB), off = at(built.offA), run = (F) => [[f0 + h * 2.6, F.a], [Math.max(n1 + h * 2, off), F.a], [on, F.v], [on + h * 2.2, F.v], [Math.min(on + h * 7, n2 - h * 1.6), F.b], [n2 - h * 1.4, F.b], [n2 + h * 2.2, F.c], [e + h * 1.6, F.c]];
       const cr0 = pts[built.cDone].len + h, cr1 = cr0 + h * 6, held = Math.max(e + h * 1.6, cr0 - h * 5);
       const col = ramp([[0, C.ink], [f0, C.ink], ...run(HUE), [held, HUE.c], [held + h * 4.5, C.blue], [Math.max(held + h * 4.5 + 1, cr0), C.blue], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#b8a9dc'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#f6f3fc']]);
       colors = pts.map((p) => col(p.len));
