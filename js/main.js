@@ -849,7 +849,14 @@ function initStory() {
       g.l1.style.left = `${Math.round(right ? W - gut - w1 : gut)}px`; g.l1.style.top = `${Math.round(top1)}px`;
       g.l2.style.left = `${Math.round(gut)}px`;
       g.l2.style.top = `${Math.round(two ? H * 0.625 - h2 * 0.32 : big && mob && W < 600 ? H * 0.64 - h2 * 0.42 : (big ? H * (mob ? 0.86 : 0.93) : H * (mob ? 0.74 : 0.84)) - h2)}px`;
-      if (ph) { const t2 = parseFloat(g.l2.style.top), av = t2 - H * 0.22 - navTop(); if (g.l1.offsetHeight > av) g.l1.style.fontSize = `${(parseFloat(g.l1.style.fontSize) * av / g.l1.offsetHeight).toFixed(1)}px`; const h1 = g.l1.offsetHeight; g.l1.style.top = `${Math.round(Math.max(navTop(), Math.min(t2 - H * 0.2 - h1, H * 0.15)))}px`; } // (round 45, phones: the light line comes down to its word — one group, centred on the screen, clear of the loop)
+      if (ph) { // (round 47, phones: a poster — the light line at the top, the bold word at the foot, the scribble's gesture in between)
+        // (one tight group in the middle of the screen: the loop rises from the bold word up through the light line)
+        const gap = parseFloat(g.l2.style.fontSize) * 0.22, room = H - navTop() - 40;
+        if (g.l1.offsetHeight + gap + h2 > room) g.l1.style.fontSize = `${(parseFloat(g.l1.style.fontSize) * (room - gap - h2) / g.l1.offsetHeight).toFixed(1)}px`;
+        const h1 = g.l1.offsetHeight, t1 = Math.round(Math.max(navTop() + 8, navTop() + (H - navTop() - (h1 + gap + h2)) / 2 + H * 0.01));
+        g.l1.style.top = `${t1}px`; g.l2.style.top = `${Math.round(t1 + h1 + gap)}px`;
+      }
+      if (false) { const t2 = parseFloat(g.l2.style.top), av = t2 - H * 0.22 - navTop(); if (g.l1.offsetHeight > av) g.l1.style.fontSize = `${(parseFloat(g.l1.style.fontSize) * av / g.l1.offsetHeight).toFixed(1)}px`; const h1 = g.l1.offsetHeight; g.l1.style.top = `${Math.round(Math.max(navTop(), Math.min(t2 - H * 0.2 - h1, H * 0.15)))}px`; } // (round 45, phones: the light line comes down to its word — one group, centred on the screen, clear of the loop)
       g.room = room - w2; // (the push: how far its letters can be pushed apart)
       const a = g.shape, D = (n) => `${Math.round(n)}px`;
       if (g.acc.classList.contains('acc--sun')) { const d = mob ? W * 0.9 : H * 0.66; Object.assign(a.style, { width: D(d), height: D(d), left: D(W - d * (mob ? 0.75 : 0.95) - (mob ? 0 : W * 0.04)), top: D(H * (mob ? 0.42 : 0.3)) }); }
@@ -1320,8 +1327,10 @@ function initStory() {
     const cue = says.find((s) => s.cue);
     cue.el.style.left = `${Math.round((W - cue.el.offsetWidth) / 2 + (parseFloat(getComputedStyle(cue.el).marginLeft) ? -parseFloat(getComputedStyle(cue.el).marginLeft) : 0))}px`; cue.el.style.top = `${H - 86}px`; // centred (round 44: its negative margin had pulled it 14px left of the middle), a little up from the bottom
     const X = (x) => start.x + x * u;
+    const PH = mob && !tab && W < 600, FX = PH ? 7.8 : FLOW_X; // (round 47, phones: more room between "yet." and the poster, so the line never turns back)
+    follow = PH ? W + w * 1.5 : Math.max(W * 0.72, start.x + 2); // (phones: the pen runs just past the right edge — at every rest the scene is complete)
     layGiants(gut);
-    layHead(gut, X(FLOW_X), mob && !tab ? 70 : 88);
+    layHead(gut, X(FX), mob && !tab ? 70 : 88);
 
     // the line, drawn by the pen: sideways through the story, then (after the last loop) down the diagonal through
     // one screen per group of capabilities, then the buzzwords, and straight down out of the story
@@ -1389,12 +1398,38 @@ function initStory() {
       const D = [[start.x, start.y]], marks = [], s0 = Math.min(W, H);
       const put = (q, kind) => { const a = D.length; q.forEach((p) => D.push(p)); if (kind) marks.push({ a, b: D.length - 1, kind }); };
       const b0 = (start.y - Y(0.5)) / u + 0.5;
-      STORY(b0).forEach(([kind, q]) => put(q.map(([x, y]) => [X(x), Y(y)]), kind));
+      if (!PH) STORY(b0).forEach(([kind, q]) => put(q.map(([x, y]) => [X(x), Y(y)]), kind));
+      else {
+        // (round 47, phones: each sentence is one poster and the line is ONE gesture through it — in through the bold word,
+        // a tall loop in the gap under the light line, down through the word's end and out at the right edge)
+        put(STORY(b0)[0][1].filter(([x]) => x <= 1.6).map(([x, y]) => [X(x), Y(y)]));
+        const LS = [[-0.6, 0.0], [0.1, 0.18], [0.5, 0.7], [0.3, 1.1], [-0.15, 1.05], [-0.33, 0.62], [-0.18, 0.2], [0.12, 0.02], [0.55, -0.015], [0.95, 0.0]];
+        const loopP = (cx, base, wd, h) => LS.map(([x, y]) => [cx + x * wd, base - y * h]);
+        giants.forEach((g, i) => {
+          const cx0 = X(STOPS_M[i]) - follow, L = parseFloat(g.l2.style.left), T = parseFloat(g.l2.style.top);
+          const ch = g.ch.filter((c) => c.offsetWidth > 0).map((c) => ({ x: L + c.offsetLeft, y: T + c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }));
+          const lh = ch[0].h, y1 = ch[0].y + lh * 0.58, l2r = ch.filter((c) => c.y > ch[0].y + 4), y2 = l2r.length ? l2r[0].y + lh * 0.58 : y1;
+          const zt = parseFloat(g.l1.style.top) + g.l1.offsetHeight * 0.22; // (the loop's top: up inside the light line, so it weaves through it)
+          const S = (x, y) => [cx0 + x * W, y];
+          let q;
+          if (g.kind === 'launch') { // in through "to", up into a tall ℓ, down through "h." and out low
+            const base = y1 - lh * 0.12, wd = W * 0.34, h = clamp((base - zt) / 1.1, W * 0.25, wd * 1.15), cx = 0.3 * W + wd * 0.6;
+            q = [S(-0.14, y1 + lh * 0.12), S(0.02, y1 + lh * 0.02), S(0.18, y1 - lh * 0.06), ...loopP(cx, base, wd, h).map(([x, y]) => [cx0 + x, y]), S(0.9, y1 + lh * 0.55), S(0.93, y2 + lh * 0.05), S(0.98, y2 + lh * 0.62), S(1.16, y2 + lh * 0.95)];
+          } else if (g.kind === 'push') { // in through "a", a high round arch (the push), steeply down through "h", a soft V, out
+            const pk = Math.max(zt, y1 - lh * 2.1), dh = y1 - pk;
+            q = [S(-0.14, y1 + lh * 0.6), S(0.03, y1 + lh * 0.32), S(0.16, y1 - lh * 0.05), S(0.26, pk + dh * 0.45), S(0.37, pk + dh * 0.08), S(0.5, pk), S(0.62, pk + dh * 0.1), S(0.71, pk + dh * 0.5), S(0.78, y1 + lh * 0.55), S(0.82, y2 + lh * 0.1), S(0.88, y2 + lh * 0.68), S(0.96, y2 + lh * 0.5), S(1.16, y2 + lh * 0.2)];
+          } else { // in through "ye", up into a round loop over "t.", down across it and out along the foot
+            const base = y1 - lh * 0.42, wd = W * 0.27, h = clamp((base - zt) / 1.1, W * 0.2, wd * 1.2), cx = 0.64 * W;
+            q = [S(-0.14, y1 + lh * 0.32), S(0.04, y1 + lh * 0.14), S(0.24, y1 + lh * 0.02), S(0.4, y1 - lh * 0.12), ...loopP(cx, base, wd, h).map(([x, y]) => [cx0 + x, y]), S(0.96, y1 + lh * 0.2), S(1.16, y1 + lh * 0.5)];
+          }
+          put(q, 'loop');
+        });
+      }
       // the three loops, all on one screen: its left edge at flowX
       let offA = 0, offB = 0; const iF = D.length, tall = W < H, fy0 = tall ? lineLimit : 0, fsx = W / (tall ? 375 : 1280), fsy = tall ? (H - lineLimit - 24) / 580 : H / 800;
-      flowX = X(FLOW_X);
+      flowX = X(FX);
       const FL3 = FLOW3(tall, mob && W < 600), fp = ([fx, fy]) => [flowX + fx * W, hb.y0 + fy * hb.h];
-      { const [x0, y0] = fp(FL3.main[0]), [x1, y1] = fp(FL3.main[1]); put([[x0 - (x1 - x0) * 0.9, y0 - (y1 - y0) * 0.9]]); } // (round 45: the line comes in on the line of its first stretch, off the left edge — no curl where it turns into the poster)
+      if (!PH) { const [x0, y0] = fp(FL3.main[0]), [x1, y1] = fp(FL3.main[1]); put([[x0 - (x1 - x0) * 0.9, y0 - (y1 - y0) * 0.9]]); } else { const a = D[D.length - 1], [x0, y0] = fp(FL3.main[0]); put([[(a[0] + x0) / 2, (a[1] + y0) / 2 + H * 0.03]]); } // (round 45: the line comes in on the line of its first stretch, off the left edge — no curl where it turns into the poster)
       FL3.main.forEach((q) => { if (q[2] === 'off') offA = D.length; if (q[2] === 'on') offB = D.length; put([fp(q)], q[2] === 'next' ? 'next' : null); });
       ribbonsW = FL3.ribbons.map((r) => ({ ...r, P: smoothPath(r.p.map(fp), w, 3, Math.max(12, Math.min(W, H) * 0.02)) }));
       // VERSION E round 7 — no basket: the capabilities run on the strands through the poster; from there the line goes
@@ -1481,7 +1516,7 @@ function initStory() {
     {
       let lo = Infinity, hi = -Infinity;
       for (let i = 0; i < built.fl; i++) { const p = built.pts[i]; if (p.x > start.x + u * 0.3) { lo = Math.min(lo, p.y); hi = Math.max(hi, p.y); } }
-      shift = clamp(lineLimit + w / 2 - lo, 0, Math.max(0, H - 14 - w / 2 - hi));
+      shift = PH ? 0 : clamp(lineLimit + w / 2 - lo, 0, Math.max(0, H - 14 - w / 2 - hi));
       if (shift > 0.5) built = lineFor();
     }
     pts = built.pts;
@@ -1523,7 +1558,6 @@ function initStory() {
     travel = cost[cost.length - 1];
     E = 0;
     section.style.height = `${D + travel + E + H}px`;
-    follow = Math.max(W * 0.72, start.x + 2);
 
     // words on the line
     const fsLine = Math.max(9.5, w * 0.56).toFixed(1);
@@ -1541,10 +1575,10 @@ function initStory() {
     // where the camera comes to rest for them: the pen runs on to the right side of the screen, all three in view
     let iE = built.offB; while (iE < pts.length - 1 && pts[iE].x < flowX + W + w * 2 && pts[iE].y < H + w * 2) iE++; // (round 8: the second 3D scribble has left the poster) // (round 7: the line and its strands have run off the right: the poster is complete) // (the line has run on to the right edge)
     if (bk.done <= iE + 2) bk.done = Math.min(pts.length - 1, iE + 3); // (round 7: the poster's screen is where the basket was: the camera holds there, then goes on to the clients)
-    flow0 = X(STOPS[STOPS.length - 1]); flow1 = pts[iE].mx; flowP = flow1 - flowX;
+    flow0 = X(PH ? STOPS_M[STOPS_M.length - 1] : STOPS[STOPS.length - 1]); flow1 = pts[iE].mx; flowP = flow1 - flowX;
     { const i0 = pts.findIndex((p) => p.mx >= flow0); flowL0 = pts[i0].len; let i6 = built.fl; while (i6 < pts.length - 1 && pts[i6].x < flowX + W * 0.55) i6++; flowL1 = Math.max(flowL0 + 1, pts[i6].len); flowC0 = flow0 - follow; } // the camera's ride to them
     // the line's colours: black through the story, then one brand colour per loop, its word included
-    { const at = (i) => pts[clamp(i, 0, pts.length - 1)].len, h = u * 0.16, f0 = at((() => { let i = built.fl; while (i < pts.length - 1 && pts[i].x < flowX) i++; return i; })()); // (round 46: the colour starts where the poster's screen does — the line comes in from off its left edge)
+    { const at = (i) => pts[clamp(i, 0, pts.length - 1)].len, h = u * 0.16, f0 = at((() => { let i = built.fl; while (i < pts.length - 1 && pts[i].x < flowX - (PH ? W * 0.25 : 0)) i++; return i; })()); // (round 46: the colour starts where the poster's screen does — the line comes in from off its left edge)
       const n1 = at(built.next[0]), n2 = at(built.next[1]);
       // long, soft passages: every color is already on its way to the next one
       // on the blue screen: lavender → pink → orange; then, on the way down to the basket, back through pink and violet to blue;

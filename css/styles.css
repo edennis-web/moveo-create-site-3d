@@ -768,3 +768,10 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
   .footer__legal { border-top: 0 !important; padding-top: 0 !important; gap: 0 14px; }
   .footer__legal a { color: #5c5953 !important; padding: 5px 0; } /* (24px-tall targets, WCAG 2.5.8) */
 }
+
+/* round 47 — every screen: the light footer (no black band): fine grey print on the contact's own light, a hairline above */
+.footer { background: transparent !important; color: #4f4c47 !important; border-top: 1px solid rgba(20, 20, 20, .12); }
+.footer a { color: #2b2a28 !important; }
+.footer__main span { color: #5c5953 !important; }
+.footer__legal a { color: #5c5953 !important; }
+.footer a:hover { color: #111 !important; text-decoration: underline; text-underline-offset: 3px; }
