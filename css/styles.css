@@ -775,3 +775,6 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 .footer__main span { color: #5c5953 !important; }
 .footer__legal a { color: #5c5953 !important; }
 .footer a:hover { color: #111 !important; text-decoration: underline; text-underline-offset: 3px; }
+/* round 49, phones: the light line on two lines, the second set in a little (her references) */
+.giant__l1.is-ph .l2nd { display: block; margin-left: .5em; }
+.giant__l2 i { text-indent: 0; }
