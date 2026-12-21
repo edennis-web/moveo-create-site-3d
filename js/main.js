@@ -643,10 +643,10 @@ const FLOW3 = (tall, phone) => (tall ? {
   ribbons: [
     // (phones, round 34: nothing over the word: the powder runs in the gap above it, the red under the loop, and both
     // turn away beyond the right edge)
-    phone ? { c: '#1b2c66', tx: '#f7f3e6', buz: 1, p: [[-0.15, 2.92], [0.3, 2.9], [0.7, 2.84], [1.0, 2.74], [1.2, 2.62], [1.4, 2.45]] }
+    phone ? { c: '#1b2c66', tx: '#f7f3e6', p: [[-0.15, 2.92], [0.3, 2.9], [0.7, 2.84], [1.0, 2.74], [1.2, 2.62], [1.4, 2.45]] }
       : { c: '#8ec4ec', tx: '#17243f', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
-    phone ? { c: '#f6d77c', tx: '#17243f', p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
-      : { c: '#f6d77c', tx: '#17243f', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
+    phone ? { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
+      : { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
   ],
 } : {
   // (the flat ribbons go up and down; their ends lie far beyond the edges, and they fade as the camera leaves, so no
@@ -655,8 +655,8 @@ const FLOW3 = (tall, phone) => (tall ? {
     [-0.04, 1.73], [0.2, 2.1], [0.42, 2.42], [0.62, 2.45], [0.75, 2.19], [0.73, 1.9], [0.65, 1.95], [0.67, 2.31, 'next'], [0.76, 2.66], [0.84, 2.98]],
   ribbons: [
     { c: '#8ec4ec', tx: '#17243f', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
-    { c: '#1b2c66', tx: '#f7f3e6', buz: 1, p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
-    { c: '#f6d77c', tx: '#17243f', p: [[-0.15, 2.8], [0.2, 2.86], [0.5, 2.79], [0.76, 2.75], [0.93, 2.42], [1.0, 1.66], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
+    { c: '#1b2c66', tx: '#f7f3e6', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
+    { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.8], [0.2, 2.86], [0.5, 2.79], [0.76, 2.75], [0.93, 2.42], [1.0, 1.66], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
   ],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
@@ -1048,9 +1048,10 @@ function initStory() {
       const one = groups[k % groups.length].join('  ·  ') + '  ·  ';
       let cyc = mctx.measureText(one.toLowerCase()).width + one.length * fs * 0.04;
       if (buzz) { const bz = 'and all the other buzzwords', sep = '  ·  ', ws = groups[k % groups.length], parts = [];
-        parts.push(ws.join(sep) + sep); // (the bold phrase after every six words, so it is always on the screen)
         const mw = (t, wt) => { mctx.font = `${wt} ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`; return mctx.measureText(t.toLowerCase()).width + t.length * fs * 0.04; };
         const bw = (() => { mctx.font = `700 ${(fs * 1.08).toFixed(1)}px Unbounded, sans-serif`; return mctx.measureText(bz).width; })();
+        { const vis = Q.reduce((a2, q, j) => (j && q.x >= flowX && q.x <= flowX + W && q.y >= 0 && q.y <= H ? a2 + (len[j] - len[j - 1]) : a2), 0), room = Math.max(vis, W) * 0.92 - bw - mw(sep, 400);
+          let cur = []; ws.forEach((w2) => { cur.push(w2); if (mw(cur.join(sep) + sep, 400) >= room) { parts.push(cur.join(sep) + sep); cur = []; } }); if (cur.length) parts.push(cur.join(sep) + sep); } // (round 43: about once on the screen — the bold phrase after each stretch of words as long as the ribbon's part on the screen)
         cyc = parts.reduce((a, t) => a + mw(t, 400) + bw + mw(sep, 400), 0); mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`;
         const reps = Math.ceil((total + cyc) / cyc) + 1;
         for (let q = 0; q < reps; q++) parts.forEach((t) => { tp.append(document.createTextNode(t)); const b = document.createElementNS(NS, 'tspan'); b.setAttribute('class', 'lanebuzz'); b.textContent = bz; tp.append(b, document.createTextNode(sep)); });
