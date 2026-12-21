@@ -637,15 +637,17 @@ const FLOW = (e, tall) => (tall ? [ // phones, upright tablets: the same ribbon,
  *  bottom right — that one goes on down to the clients.
  *  RIBBONS: flat scribbles in a few of our colours; on each one group of what we do slides along. */
 const FLOW3 = (tall, phone) => (tall ? {
-  main: phone ? [[0.2, 1.42], [0.38, 1.12], [0.47, 0.85], [0.56, 0.5], [0.68, 0.28], [0.84, 0.42, 'next'], [0.98, 0.95], [1.12, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
-    [-0.05, 1.5], [0.15, 1.72], [0.35, 1.98], [0.55, 1.95], [0.6, 1.7, 'next'], [0.52, 1.56], [0.46, 1.74], [0.56, 2.0], [0.8, 2.3], [1.0, 2.7], [1.15, 3.2]] : [[0.2, 1.35], [0.45, 0.6], [0.62, 0.3], [0.8, 0.7, 'next'], [0.95, 1.2], [1.15, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
+  // (phones, round 45: the red comes in from the left edge in one smooth rise, no curl, straight into the o; the blue comes in
+  // lower, its loop in the middle under the word; the two ribbons are calm parallel bands at the bottom)
+  main: phone ? [[-0.3, 1.78], [-0.08, 1.62], [0.14, 1.42], [0.32, 1.16], [0.47, 0.85], [0.56, 0.5], [0.68, 0.28], [0.84, 0.42, 'next'], [0.98, 0.95], [1.12, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.98, 'on'],
+    [-0.05, 2.02], [0.15, 2.08], [0.35, 2.14], [0.55, 2.1], [0.6, 1.86, 'next'], [0.52, 1.72], [0.46, 1.9], [0.56, 2.16], [0.8, 2.34], [1.02, 2.52], [1.25, 2.8]] : [[-0.22, 1.72], [-0.02, 1.56], [0.2, 1.35], [0.45, 0.6], [0.62, 0.3], [0.8, 0.7, 'next'], [0.95, 1.2], [1.15, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
     [-0.05, 1.5], [0.15, 1.72], [0.35, 1.98], [0.55, 1.95], [0.6, 1.7, 'next'], [0.52, 1.56], [0.46, 1.74], [0.56, 2.0], [0.8, 2.3], [1.0, 2.7], [1.15, 3.2]],
   ribbons: [
     // (phones, round 34: nothing over the word: the powder runs in the gap above it, the red under the loop, and both
     // turn away beyond the right edge)
-    phone ? { c: '#1b2c66', tx: '#f7f3e6', p: [[-0.15, 2.92], [0.3, 2.9], [0.7, 2.84], [1.0, 2.74], [1.2, 2.62], [1.4, 2.45]] }
-      : { c: '#8ec4ec', tx: '#17243f', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
-    phone ? { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
+    phone ? { c: '#1b2c66', tx: '#f7f3e6', p: [[-0.15, 2.96], [0.3, 2.93], [0.7, 2.88], [1.0, 2.83], [1.2, 2.79]] }
+      : { c: '#8ec4ec', tx: '#17243f', p: [[-0.15, 1.22], [0.3, 1.17], [0.66, 1.1], [0.9, 1.0], [1.03, 0.7], [1.1, -0.2], [1.2, -2.2]] }, // (round 45, tablets: under the word, never across it)
+    phone ? { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.7], [0.3, 2.67], [0.7, 2.62], [1.0, 2.57], [1.2, 2.53]] }
       : { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
   ],
 } : {
@@ -834,14 +836,15 @@ function initStory() {
       const room = big ? (mob ? W - gut * 2 : W * 0.56) : W - gut * 2 - (g.kind === 'push' ? W * (mob ? (two ? 0.02 : 0.06) : 0.1) : 0);
       const f2 = fit(g.l2, room, big ? H * (mob ? 0.42 : 0.66) : H * (two ? 0.19 : 0.4));
       g.l2.style.fontSize = `${f2.toFixed(1)}px`;
-      const f1 = fit(g.l1, mob ? W * (two ? 0.84 : 0.72) : W * (big ? 0.4 : 0.36)) * (g.l1.children.length > 1 ? 1 : 1);
-      g.l1.style.fontSize = `${Math.min(f1, f2 * (two ? 0.4 : 0.42), two ? 40 : 1e9).toFixed(1)}px`;
+      const ph = mob && W < 600, f1 = fit(g.l1, mob ? (ph ? W - gut * 2 : W * 0.72) : W * (big ? 0.4 : 0.36)) * (g.l1.children.length > 1 ? 1 : 1);
+      g.l1.style.fontSize = `${Math.min(f1, f2 * (ph ? 0.5 : 0.42), ph ? 52 : 1e9).toFixed(1)}px`; // (round 45, phones: the light line bigger — a poster's second voice, not a caption)
       const top1 = mob ? Math.max(96, H * 0.15) : Math.max(110, H * 0.17);
       const w1 = g.l1.offsetWidth, w2 = g.l2.offsetWidth, h2 = g.l2.offsetHeight;
       const right = (g.kind === 'push' || big) && !mob;
       g.l1.style.left = `${Math.round(right ? W - gut - w1 : gut)}px`; g.l1.style.top = `${Math.round(top1)}px`;
       g.l2.style.left = `${Math.round(gut)}px`;
       g.l2.style.top = `${Math.round(two ? H * 0.625 - h2 * 0.32 : big && mob && W < 600 ? H * 0.64 - h2 * 0.42 : (big ? H * (mob ? 0.86 : 0.93) : H * (mob ? 0.74 : 0.84)) - h2)}px`;
+      if (ph) { const t2 = parseFloat(g.l2.style.top), h1 = g.l1.offsetHeight; g.l1.style.top = `${Math.round(Math.max(top1, t2 - H * 0.27 - h1))}px`; } // (round 45, phones: the light line comes down to its word — one group, centred on the screen, clear of the loop)
       g.room = room - w2; // (the push: how far its letters can be pushed apart)
       const a = g.shape, D = (n) => `${Math.round(n)}px`;
       if (g.acc.classList.contains('acc--sun')) { const d = mob ? W * 0.9 : H * 0.66; Object.assign(a.style, { width: D(d), height: D(d), left: D(W - d * (mob ? 0.75 : 0.95) - (mob ? 0 : W * 0.04)), top: D(H * (mob ? 0.42 : 0.3)) }); }
@@ -1385,8 +1388,8 @@ function initStory() {
       // the three loops, all on one screen: its left edge at flowX
       let offA = 0, offB = 0; const iF = D.length, tall = W < H, fy0 = tall ? lineLimit : 0, fsx = W / (tall ? 375 : 1280), fsy = tall ? (H - lineLimit - 24) / 580 : H / 800;
       flowX = X(FLOW_X);
-      put([[flowX + W * 0.01, Y(0.726)]]);
       const FL3 = FLOW3(tall, mob && W < 600), fp = ([fx, fy]) => [flowX + fx * W, hb.y0 + fy * hb.h];
+      { const [x0, y0] = fp(FL3.main[0]), [x1, y1] = fp(FL3.main[1]); put([[x0 - (x1 - x0) * 0.9, y0 - (y1 - y0) * 0.9]]); } // (round 45: the line comes in on the line of its first stretch, off the left edge — no curl where it turns into the poster)
       FL3.main.forEach((q) => { if (q[2] === 'off') offA = D.length; if (q[2] === 'on') offB = D.length; put([fp(q)], q[2] === 'next' ? 'next' : null); });
       ribbonsW = FL3.ribbons.map((r) => ({ ...r, P: smoothPath(r.p.map(fp), w, 3, Math.max(12, Math.min(W, H) * 0.02)) }));
       // VERSION E round 7 — no basket: the capabilities run on the strands through the poster; from there the line goes
