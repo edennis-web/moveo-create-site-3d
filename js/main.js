@@ -41,7 +41,7 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* The circle site's colours: aqua → blue → violet → pink → peach. (Keep in sync with :root in styles.css.) */
 /* The line's own run of colors, all growing out of the blue: blue → a violet next to it → a cool pink (same family as the blue,
    no warm pink). HUE = the colors, TINT = the tint each one leans to over the curve of the body. The tags use them too. */
-const HUE = { a: '#d95b3d', v: '#17243f', b: '#5f8fc0', c: '#5f8fc0' }, TINT = { a: '#eea58c', v: '#4a5a8a', b: '#a9cbe2', c: '#a9cbe2' } // round 39: her pick from the palette board (red-orange, navy → soft blue); // version B's colours
+const HUE = { a: '#ea5534', v: '#1f3478', b: '#4a8ddb', c: '#4a8ddb' }, TINT = { a: '#f6a084', v: '#5266b0', b: '#a3cdf0', c: '#a3cdf0' } // round 39: her pick from the palette board (red-orange, navy → soft blue); // version B's colours
 /* the palette, tuned for the airbrush: blue, violet, pink, orange (peach is now the orange; aqua became a pale lavender) */
 const C = { ink: '#141414', paper: '#ece9e2', aqua: '#93c3e8', blue: '#2e70c8', violet: '#f2d993', pink: '#ee6650', peach: '#eba0a4' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
 const CREAM = '#f6f5f2';
@@ -643,10 +643,10 @@ const FLOW3 = (tall, phone) => (tall ? {
   ribbons: [
     // (phones, round 34: nothing over the word: the powder runs in the gap above it, the red under the loop, and both
     // turn away beyond the right edge)
-    phone ? { c: '#17243f', tx: '#f7f3e6', buz: 1, p: [[-0.15, 2.92], [0.3, 2.9], [0.7, 2.84], [1.0, 2.74], [1.2, 2.62], [1.4, 2.45]] }
-      : { c: '#92bad5', tx: '#17243f', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
-    phone ? { c: '#f2d991', tx: '#17243f', p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
-      : { c: '#f2d991', tx: '#17243f', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
+    phone ? { c: '#1b2c66', tx: '#f7f3e6', buz: 1, p: [[-0.15, 2.92], [0.3, 2.9], [0.7, 2.84], [1.0, 2.74], [1.2, 2.62], [1.4, 2.45]] }
+      : { c: '#8ec4ec', tx: '#17243f', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
+    phone ? { c: '#f6d77c', tx: '#17243f', p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
+      : { c: '#f6d77c', tx: '#17243f', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
   ],
 } : {
   // (the flat ribbons go up and down; their ends lie far beyond the edges, and they fade as the camera leaves, so no
@@ -654,9 +654,9 @@ const FLOW3 = (tall, phone) => (tall ? {
   main: [[0.14, 2.0], [0.3, 1.3], [0.46, 0.5], [0.6, 0.2], [0.74, 0.55], [0.86, 1.25, 'next'], [1.0, 1.7], [1.15, 1.85], [1.45, 1.2], [1.55, -0.5], [1.5, -2.5, 'off'], [0.5, -3.8], [-0.3, -3.0], [-0.22, 1.66, 'on'],
     [-0.04, 1.73], [0.2, 2.1], [0.42, 2.42], [0.62, 2.45], [0.75, 2.19], [0.73, 1.9], [0.65, 1.95], [0.67, 2.31, 'next'], [0.76, 2.66], [0.84, 2.98]],
   ribbons: [
-    { c: '#92bad5', tx: '#17243f', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
-    { c: '#17243f', tx: '#f7f3e6', buz: 1, p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
-    { c: '#f2d991', tx: '#17243f', p: [[-0.15, 2.8], [0.2, 2.86], [0.5, 2.79], [0.76, 2.75], [0.93, 2.42], [1.0, 1.66], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
+    { c: '#8ec4ec', tx: '#17243f', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
+    { c: '#1b2c66', tx: '#f7f3e6', buz: 1, p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
+    { c: '#f6d77c', tx: '#17243f', p: [[-0.15, 2.8], [0.2, 2.86], [0.5, 2.79], [0.76, 2.75], [0.93, 2.42], [1.0, 1.66], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
   ],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
