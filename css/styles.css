@@ -16,12 +16,13 @@
 
   /* the circle site's colours — only ever seen along the line, in a loop, or as a faint haze in contact.
      aqua → blue → violet → pink → peach. Keep in sync with C in main.js. */
-  --aqua: #3ddbd0;
-  --blue: #4f6bff;
+  --aqua: #c4b3ff;          /* (now a pale lavender) */
+  --blue: #2747ff;
   --blue-light: #8296ff;   /* the same blue, on black */
-  --violet: #9b6bff;
-  --pink: #ff5fa8;
-  --peach: #ff9e6e;
+  --violet: #8f5cff;
+  --pink: #ff3f98;
+  --peach: #ff5512;         /* (now the orange) */
+  --cream: #f3eee4;
   --red: #e5484d;   /* form errors only */
 
   --display: "Unbounded", system-ui, sans-serif;            /* "create", the sentences, the form */
@@ -399,3 +400,297 @@ body.is-lacquer::before { background: linear-gradient(to bottom, #dedee0, #d2d2d
   .footer { flex-direction: row; align-items: baseline; padding-top: 11px; padding-bottom: 11px; gap: 10px 20px; font-size: 11px; letter-spacing: .01em; }
   .footer__legal, .footer__main { gap: 6px 14px; }
 }
+
+/* ---------- the airbrush version ----------
+   Colour as spray paint: soft bands, grain in everything. Twice the wall suddenly changes, like a billboard. */
+:root { --spray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain { opacity: .17; }
+.scenery { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.sc { position: absolute; inset: 0; opacity: 0; will-change: opacity; overflow: hidden; }
+.sc::after { content: ""; position: absolute; inset: 0; background-image: var(--spray); background-size: 140px; mix-blend-mode: soft-light; opacity: .7; }
+/* 1) under the loops: our blue, sprayed — lighter where the light falls, deep at the edges */
+.sc--flow { background:
+  radial-gradient(ellipse 60% 50% at 34% 26%, rgba(98,180,255,.75), rgba(98,180,255,0) 72%),
+  radial-gradient(ellipse 50% 45% at 82% 88%, rgba(143,92,255,.55), rgba(143,92,255,0) 70%),
+  linear-gradient(160deg, #2f56ff 0%, #2747ff 45%, #1a2fd9 100%); }
+/* 2) behind the contact: a poster in bands — sky to lavender on top, cream in the middle, orange sprayed up from the bottom */
+.sc--end { background: var(--cream); }
+.sc--end b { position: absolute; left: 0; right: 0; }
+.sc--end b:nth-child(1) { top: 0; height: 30%; background: linear-gradient(100deg, #9cc8ff 0%, #b49bff 45%, #8f5cff 100%); }
+.sc--end b:nth-child(2) { bottom: 0; height: 28%; background:
+  radial-gradient(ellipse 70% 140% at 72% 100%, #ff4a0a 0%, #ff6420 26%, #ff9a6a 55%, rgba(255,200,176,0) 100%),
+  linear-gradient(to bottom, #f6dccf, #f8cdb8); }
+/* the words over the blue field turn white */
+.say { transition: opacity .9s var(--ease), transform .9s var(--ease), color .6s var(--ease); }
+.on-blue .say { color: #fff; }
+/* the tags: sprayed too (a pale wash from the top left, grain) */
+.pill { background-image: var(--spray), linear-gradient(110deg, rgba(255,255,255,.34), rgba(255,255,255,0) 52%, rgba(0,0,0,.1)); background-size: 220px, 100% 100%; background-blend-mode: overlay, normal; }
+.pill--buzz { background-image: var(--spray), linear-gradient(110deg, rgba(255,255,255,.16), rgba(255,255,255,0) 60%); }
+
+/* ---------- version A: the nav sits on its own strip, apart from the story; bigger captions, each in its own place ---------- */
+.nav { background: rgba(243, 243, 241, .94); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid rgba(17, 17, 17, .09); padding-top: 14px; padding-bottom: 14px; }
+.on-blue .nav { color: var(--ink); }
+.say--slide { max-width: none; font-size: calc(clamp(20px, 2.9vw, 40px) * var(--k, 1)); line-height: 1.02; }
+@media (min-width: 760px) and (max-width: 1100px) and (max-aspect-ratio: 10/11) { .say--slide { font-size: calc(clamp(38px, 5.4vw, 58px) * var(--k, 1)); } }
+
+/* ---------- version A in version B's colours: warm off-white wall, ink, blue · coral · orange (powder and yellow as tints) ---------- */
+:root { --ink: #141414; --paper: #ebe9e5; --wall: #f6f5f2; --card: #ebe9e5;
+  --aqua: #9ec3e6; --blue: #5d8fe3; --blue-light: #9ec3e6; --violet: #f7cf78; --pink: #e8473c; --peach: #f47a2e; --cream: #f6f5f2; }
+body.is-lacquer::before { background: #f6f5f2; }
+.nav { background: rgba(246, 245, 242, .94); }
+/* the field under the three loops: a soft blue spray, light enough that the blue, coral and orange loops all read on it */
+.sc--flow { background:
+  radial-gradient(ellipse 60% 50% at 30% 30%, rgba(158,195,230,.75), rgba(158,195,230,0) 72%),
+  radial-gradient(ellipse 50% 45% at 82% 86%, rgba(244,122,46,.16), rgba(244,122,46,0) 70%),
+  linear-gradient(160deg, #e3ecf7 0%, #d6e4f4 50%, #cddcf1 100%); }
+.on-blue .say { color: var(--ink); }
+.sc--end { background: #f6f5f2; }
+.sc--end b:nth-child(1) { background: linear-gradient(100deg, #cfe0f2 0%, #9ec3e6 45%, #5d8fe3 100%); }
+.sc--end b:nth-child(2) { background:
+  radial-gradient(ellipse 70% 140% at 72% 100%, #e8473c 0%, #f47a2e 30%, #f7b98a 58%, rgba(247,207,120,0) 100%),
+  linear-gradient(to bottom, #f8eadf, #f7dcc6); }
+
+/* the nav strip: one shade deeper than the wall, with a clear edge */
+.nav { background: rgba(235, 233, 229, .97); border-bottom: 1px solid rgba(20, 20, 20, .14); }
+
+/* ---------- VERSION E: the middle — full-screen type the line runs through ---------- */
+.say--carded { visibility: hidden !important; }
+.giants-bg { position: absolute; inset: 0; background: #f6f5f2; pointer-events: none; }
+.giants, .accents { position: absolute; inset: 0; pointer-events: none; }
+.giants { mix-blend-mode: difference; color: #fff; }   /* white type in difference: ink on the wall, white where the line crosses */
+.accents { mix-blend-mode: multiply; }                  /* the shapes: colour on the wall, the line and the type stay black on them */
+.giant, .acc { position: absolute; inset: 0; will-change: transform, opacity; opacity: 0; }
+.giant__l1, .giant__l2 { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: Unbounded, sans-serif; }
+.giant__l1 { font-weight: 300; line-height: 1.02; letter-spacing: -.035em; will-change: transform; }
+.giant__l1 span { display: block; }
+.giant__l2 { font-weight: 700; line-height: .86; letter-spacing: -.06em; transform: skewX(-10deg); transform-origin: 0 100%; padding: .04em .06em .08em 0; }
+.giant__l2 i { display: inline-block; font-style: normal; will-change: transform; }
+.acc i { position: absolute; display: block; will-change: transform; }
+.acc--sun i { border-radius: 50%; background: #f7cf78; }
+.acc--block i { background: #e8473c; transform-origin: 0 100%; }
+.acc--orb i { border-radius: 50%; background: radial-gradient(closest-side, #5d8fe3 0%, #6f9be6 38%, #9ec3e6 66%, rgba(158,195,230,0) 100%); }
+
+/* the nav: no strip — the logo and one quiet link, floating on the page like the rest of the type */
+.nav { background: none !important; border: 0 !important; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 22px; padding-bottom: 22px; }
+.nav__cta { height: auto; min-width: 0; padding: 9px 16px 10px; border-radius: 999px; background: transparent; color: var(--ink);
+  box-shadow: inset 0 0 0 1px currentColor; gap: 10px; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.nav__cta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e8473c; flex: none; }
+.nav__cta:hover, .nav__cta:focus-visible { background: var(--ink); color: #f6f5f2; }
+
+/* the contact: no more bands (it read as a flag) — two soft colour blooms in the corners, like light on the wall */
+.sc--end b { position: absolute; left: auto; right: auto; top: auto; bottom: auto; border-radius: 50%; height: auto !important; aspect-ratio: 1; filter: blur(10px); }
+.sc--end b:nth-child(1) { width: 90vmax; left: -34vmax; top: -48vmax; background: radial-gradient(closest-side, rgba(93,143,227,.85), rgba(158,195,230,.55) 45%, rgba(158,195,230,0)) !important; }
+.sc--end b:nth-child(2) { width: 80vmax; right: -26vmax; bottom: -44vmax; background: radial-gradient(closest-side, rgba(232,71,60,.8), rgba(244,122,46,.55) 42%, rgba(247,207,120,0)) !important; }
+.sc--end b:nth-child(3) { width: 34vmax; right: 18vmax; top: -16vmax; background: radial-gradient(closest-side, rgba(247,207,120,.75), rgba(247,207,120,0)) !important; }
+.story__sticky { -webkit-mask-image: none; mask-image: none; } /* (no nav strip to slip under any more: the shapes stay crisp to the top) */
+/* round 3: no red — gradients in our colours */
+.acc--sun i { background: radial-gradient(circle at 38% 32%, #fbe3a6 0%, #f7cf78 40%, #f4a24e 100%); }
+.acc--block i { background: linear-gradient(170deg, #cfe0f2 0%, #9ec3e6 40%, #5d8fe3 100%); }
+.acc--orb i { background: radial-gradient(closest-side, #f4a24e 0%, #f7cf78 40%, rgba(247,207,120,.55) 66%, rgba(247,207,120,0) 100%); }
+.nav__cta::before { background: #5d8fe3; }
+/* round 4: the type is always solid and readable — the line runs behind it, no inversion */
+.story__logo { mix-blend-mode: normal; } /* (black, as it was: the wall under the story made the blended logo grey) */
+.giants { mix-blend-mode: normal; color: var(--ink); }
+.giant { transition: none; }
+.giant__l1 b { display: inline-block; font-weight: 300; will-change: transform, opacity; }
+.giant__l2 i { opacity: 0; }
+.giant__l2 i.sp { width: .32em; }
+
+/* round 5: the colour changes — each scene's whole screen is a grainy gradient field (no edges around the letters) */
+.accents { mix-blend-mode: normal; }
+.acc { overflow: hidden; }
+.acc__bg { position: absolute; inset: 0; display: block; }
+.acc__bg::after, .bowl__fill::after { content: ""; position: absolute; inset: 0; background-image: var(--spray); background-size: 140px; mix-blend-mode: soft-light; opacity: .9; }
+.acc--sun .acc__bg { background: linear-gradient(180deg, #e8473c 0%, #f47a2e 34%, #f7a85a 52%, #f7cf78 70%, #f6efe4 92%); }
+.acc--sun i { background: radial-gradient(closest-side, rgba(255,255,255,.95) 0%, rgba(232,240,250,.75) 35%, rgba(207,224,242,0) 100%) !important; }
+.acc--block .acc__bg { background: linear-gradient(170deg, #e3ecf7 0%, #9ec3e6 38%, #5d8fe3 82%, #4a7bdc 100%); }
+.acc--block i { background: linear-gradient(90deg, rgba(247,207,120,0) 0%, rgba(247,207,120,.9) 35%, #f47a2e 100%) !important;
+  clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%); transform-origin: 0 50%; }
+.acc--orb .acc__bg { background: linear-gradient(180deg, #5d8fe3 0%, #9ec3e6 26%, #e9eef6 48%, #f7cf78 74%, #f47a2e 100%); }
+.acc--orb i { background: radial-gradient(closest-side, rgba(255,255,255,.9), rgba(255,255,255,.4) 45%, rgba(255,255,255,0)) !important; }
+/* the capabilities: inside the line's bowl */
+.basket .pill { display: none !important; }
+.bowl { position: absolute; pointer-events: none; overflow: hidden; }
+.bowl__fill { position: absolute; left: 0; right: 0; top: 0; height: 100%; display: block; will-change: transform;
+  background: radial-gradient(ellipse 60% 70% at 50% 110%, #f7cf78 0%, #f47a2e 35%, rgba(244,122,46,0) 75%), linear-gradient(180deg, #9ec3e6 0%, #5d8fe3 35%, #e8473c 80%, #f47a2e 100%); }
+.bowl__words span { position: absolute; white-space: nowrap; color: #fff; font-family: Unbounded, sans-serif; line-height: 1; letter-spacing: -.03em; opacity: 0; will-change: transform, opacity; }
+
+/* round 6: the fields change by transitions (sunrise / beam / pixels / folding shut), thin white drawing in them,
+   the type white where the line runs under it, and the capabilities in a beam that opens out of the line */
+.acc { will-change: clip-path, opacity; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.acc__deco { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; overflow: visible; pointer-events: none; will-change: transform, opacity; }
+.acc--sun .acc__deco { stroke-opacity: .75; }
+.acc--orb .acc__deco { opacity: 0; }
+.acc--orb .acc__deco g { stroke-opacity: .45; }
+.giants--w { color: #fff; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0; mask-position: 0 0; }
+.bowl { display: none !important; }
+.beam { position: absolute; pointer-events: none; visibility: hidden; --f: 0px; --c0: #141414; }
+.beam__words { position: absolute; inset: 0; display: block;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--f) - 90px), transparent var(--f)); mask-image: linear-gradient(90deg, #000 calc(var(--f) - 90px), transparent var(--f)); }
+.beam__fill { position: absolute; inset: 0; display: block;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--f) - 90px), transparent var(--f)), linear-gradient(90deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 calc(var(--f) - 90px), transparent var(--f)), linear-gradient(90deg, #000 72%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  background:
+    radial-gradient(ellipse 30% 26% at 40% 50%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%),
+    linear-gradient(90deg in oklch, var(--c0) 0%, #e8473c 20%, #a46fdc 44%, #5d8fe3 68%, #6f9be6 86%, #9ec3e6 100%); }
+.beam__fill::after { content: ""; position: absolute; inset: 0; background-image: var(--spray); background-size: 140px; mix-blend-mode: soft-light; opacity: .9; }
+.beam__words span { position: absolute; white-space: nowrap; color: #fff; font-family: Unbounded, sans-serif; line-height: 1; letter-spacing: -.03em; opacity: 0; will-change: transform, opacity; text-transform: none; }
+
+/* ---------- VERSION E round 7: no colour fields; "We make it all flow." as a poster the line weaves through ---------- */
+.accents { display: none !important; }
+.fhead { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; visibility: hidden; color: var(--ink); }
+.fhead__l1, .fhead__l2, .fhead__items { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: Unbounded, sans-serif; }
+.fhead__l1 { font-weight: 300; line-height: 1.02; letter-spacing: -.035em; }
+.fhead__l1 b { display: inline-block; font-weight: 300; will-change: transform, opacity; }
+.fhead__l2 { font-weight: 700; line-height: .86; letter-spacing: -.06em; transform: skewX(-10deg); transform-origin: 0 100%; padding: .04em .06em .08em 0; }
+.fhead__l2 i { display: inline-block; font-style: normal; will-change: transform, opacity; }
+.fhead__l2 i.sp { width: .32em; }
+.fhead--top .fhead__l1, .fhead--top .fhead__items, .fhead--top .fhead__l2 i.off { visibility: hidden !important; }
+.fhead__items { display: flex; gap: 2.4em; font-weight: 300; letter-spacing: -.02em; line-height: 1; }
+.fhead__items.is-col { flex-direction: column; gap: .7em; }
+.fhead__items span { display: inline-flex; align-items: center; gap: .55em; will-change: transform, opacity; }
+.fhead__items span::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--c); flex: none; }
+.lane { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.lanetext { fill: #fff; font-family: var(--mono); font-weight: 400; letter-spacing: .04em; text-transform: lowercase; }
+.fhead__l2.is-two i.sp { display: block; width: 0; height: 0; }
+
+/* ---------- round 8: the nav in a white rounded box; the button a black rounded rectangle (no dot) ---------- */
+.nav { left: var(--edge) !important; right: var(--edge) !important; top: 14px !important; padding: 10px 10px 10px 22px !important;
+  background: #fff !important; border-radius: 16px; box-shadow: 0 1px 2px rgba(20,20,20,.05), 0 8px 30px rgba(20,20,20,.06); }
+.nav__cta { border-radius: 10px; background: var(--ink); color: #fff; box-shadow: none; padding: 11px 18px 12px; gap: 0;
+  transition: background-color .3s var(--ease), transform .3s var(--ease); }
+.nav__cta::before { display: none !important; content: none; }
+.nav__cta:hover, .nav__cta:focus-visible { background: #2d2d2d; color: #fff; transform: translateY(-1px); }
+@media (max-width: 759px) { .nav { left: 12px !important; right: 12px !important; top: 10px !important; padding: 8px 8px 8px 16px !important; border-radius: 14px; } }
+/* the spray: a very soft cloud of our colours, with grain, under the pointer over the button and over the line */
+.spray-glow { position: fixed; left: 0; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px; z-index: 31; pointer-events: none;
+  opacity: 0; transition: opacity .7s var(--ease); mix-blend-mode: multiply; filter: blur(14px); will-change: transform, opacity;
+  background: radial-gradient(closest-side at 38% 42%, rgba(93,143,227,.42), rgba(93,143,227,0) 70%),
+              radial-gradient(closest-side at 64% 58%, rgba(232,71,60,.30), rgba(244,122,46,.16) 45%, rgba(247,207,120,0) 75%); }
+.spray-glow::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background-image: var(--spray); background-size: 120px; mix-blend-mode: soft-light; opacity: .9; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+.spray-glow.is-on { opacity: .55; }
+/* round 9: the thinking · the craft · the execution as three coloured tags (rounded like the button) */
+.fhead__items { gap: .45em; align-items: flex-start; }
+.fhead__items.is-col { gap: .4em; }
+.fhead__items span { background: var(--c); color: #fff; padding: .58em 1em .66em; border-radius: .5em; gap: 0; }
+.fhead__items span::before { display: none; }
+.fhead__items.is-col { flex-direction: row; flex-wrap: wrap; gap: .4em; white-space: normal; }
+.fhead__items.is-col span { white-space: nowrap; }
+/* round 10: the three as a credit block — plain light type, a thin rule before each */
+.fhead__items, .fhead__items.is-col { flex-direction: column; align-items: flex-end; gap: .35em; flex-wrap: nowrap; }
+.fhead__items.is-col { align-items: flex-start; }
+.fhead__items span { background: none !important; color: var(--ink); padding: 0; border-radius: 0; gap: .7em; font-weight: 300; letter-spacing: -.02em; }
+.fhead__items span::before { display: block !important; content: ""; width: 1.8em; height: 1px; border-radius: 0; background: currentColor; opacity: .55; }
+/* round 11: no spray anywhere; ribbons take the pointer light as a tube */
+.spray-glow { display: none !important; }
+.lanetube path { fill: none; stroke-linecap: butt; }
+/* round 12: the pointer light on the wall again (nothing opaque above it; the wall a touch deeper so the light shows),
+   and every box white like the nav */
+.giants-bg { background: transparent !important; }
+body.is-lacquer::before { background: #ecebe6 !important; }
+.wall-light::before { background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,.38) 34%, rgba(255,255,255,.1) 66%, transparent); }
+:root { --card: #fff; }
+.box { background: #fff; }
+/* round 13: the logo's entrance — a soft wipe from left to right: each word comes in through a feathered edge,
+   out of a light blur, gliding a hair to the right; moveo first, create a beat after */
+@keyframes logoIn {
+  0%   { -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(.06em); transform: translateX(-.08em); opacity: .001; }
+  25%  { opacity: 1; }
+  100% { -webkit-mask-position: 0 0; mask-position: 0 0; filter: blur(0); transform: none; opacity: 1; }
+}
+.story__logo .lk > .moveo, .story__logo .lk > .wordmark {
+  -webkit-mask-image: linear-gradient(90deg, #000 38%, transparent 62%); mask-image: linear-gradient(90deg, #000 38%, transparent 62%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: logoIn 1.25s cubic-bezier(.22, .7, .18, 1) .2s both; }
+.story__logo .lk > .wordmark { animation-delay: .42s; animation-duration: 1.35s; }
+@media (prefers-reduced-motion: reduce) { .story__logo .lk > .moveo, .story__logo .lk > .wordmark { animation: none; -webkit-mask-image: none; mask-image: none; } }
+/* round 14: the line writes the logo (see runPen) — the CSS wipe of round 13 is gone */
+.story__logo .lk > .moveo, .story__logo .lk > .wordmark { animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; will-change: transform, clip-path; }
+.story__logo.is-pen .lk > .moveo, .story__logo.is-pen .lk > .wordmark { clip-path: inset(0 100% 0 0); }
+.logo-pen { position: absolute; left: 0; top: 0; width: 0; background: var(--ink); pointer-events: none; transform-origin: 0 50%; }
+/* round 16: the nav's logo is always there (the white bar looked empty without it on the opening) */
+body.at-logo .nav__brand { opacity: 1 !important; pointer-events: auto !important; }
+/* round 18: "flow" — the f and the l were touching */
+.fhead__l2 i.kf { margin-right: .045em; }
+/* round 20: the contact on a blue spray — mostly our blue, never flat: deep in the top-left corner, melting through powder
+   into the light wall towards the bottom right, all in the airbrush grain. No shapes, no lines, no other colours */
+.sc--end { background:
+  radial-gradient(120% 95% at 0% 0%, #4f84e0 0%, #5d8fe3 28%, rgba(93,143,227,.0) 72%),
+  linear-gradient(150deg, #5d8fe3 0%, #6d9ae5 30%, #9ec3e6 58%, #dfe7f2 82%, #f1f0ec 100%) !important; }
+.sc--end b { filter: blur(30px); }
+.sc--end b:nth-child(1) { width: 70vmax; left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(74,123,220,.7), rgba(93,143,227,0)) !important; }
+.sc--end b:nth-child(2) { width: 80vmax; right: -30vmax; bottom: -40vmax; background: radial-gradient(closest-side, rgba(246,245,242,.9), rgba(246,245,242,0)) !important; }
+.sc--end b:nth-child(3) { width: 50vmax; right: 8vmax; top: 10vmax; background: radial-gradient(closest-side, rgba(158,195,230,.55), rgba(158,195,230,0)) !important; }
+.sc--end::after { opacity: 1 !important; background-size: 120px !important; mix-blend-mode: overlay !important; }
+.sc--end { background:
+  radial-gradient(90% 80% at 100% 100%, rgba(241,240,236,.95) 0%, rgba(223,231,242,.7) 30%, rgba(158,195,230,0) 62%),
+  linear-gradient(140deg, #3f72d8 0%, #4f84e0 22%, #5d8fe3 42%, #7ea8e8 62%, #b5cfee 80%, #e4eaf2 100%) !important; }
+.sc--end b:nth-child(1) { width: 80vmax; left: -26vmax; top: -34vmax; background: radial-gradient(closest-side, rgba(58,104,210,.75), rgba(74,123,220,0)) !important; }
+.sc--end b:nth-child(2) { width: 70vmax; right: -24vmax; bottom: -34vmax; background: radial-gradient(closest-side, rgba(246,245,242,.85), rgba(246,245,242,0)) !important; }
+.sc--end b:nth-child(3) { width: 46vmax; left: 30vmax; top: 18vmax; background: radial-gradient(closest-side, rgba(126,168,232,.45), rgba(126,168,232,0)) !important; right: auto; }
+body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
+/* round 21: the same spray in our orange instead of the blue (deep in the top-left, melting into the light) */
+.sc--end { background:
+  radial-gradient(90% 80% at 100% 100%, rgba(246,243,236,.95) 0%, rgba(250,228,200,.7) 30%, rgba(247,190,130,0) 62%),
+  linear-gradient(140deg, #e8602a 0%, #ef6e2c 22%, #f47a2e 42%, #f6995a 62%, #f9c491 80%, #f6ece0 100%) !important; }
+.sc--end b:nth-child(1) { background: radial-gradient(closest-side, rgba(226,88,36,.7), rgba(232,96,42,0)) !important; }
+.sc--end b:nth-child(3) { background: radial-gradient(closest-side, rgba(247,160,96,.45), rgba(247,160,96,0)) !important; }
+/* round 22: back to the blue spray; the light now pools by the form box (a little below and beside it, so the white box
+   still stands clear on the blue), deep blue at the top right */
+.sc--end { background:
+  radial-gradient(48% 52% at 34% 78%, rgba(244,243,239,.92) 0%, rgba(223,231,242,.62) 38%, rgba(158,195,230,0) 100%),
+  linear-gradient(220deg, #3f72d8 0%, #4f84e0 20%, #5d8fe3 42%, #7ea8e8 66%, #a9c6ec 86%, #c9dbf0 100%) !important; }
+.sc--end b:nth-child(1) { width: 80vmax; left: auto; right: -30vmax; top: -36vmax; background: radial-gradient(closest-side, rgba(58,104,210,.75), rgba(74,123,220,0)) !important; }
+.sc--end b:nth-child(2) { width: 46vmax; left: 4vmax; right: auto; bottom: -18vmax; top: auto; background: radial-gradient(closest-side, rgba(246,245,242,.6), rgba(246,245,242,0)) !important; }
+.sc--end b:nth-child(3) { width: 40vmax; left: 52vmax; top: 22vmax; right: auto; background: radial-gradient(closest-side, rgba(126,168,232,.4), rgba(126,168,232,0)) !important; }
+@media (max-width: 760px) { .sc--end { background:
+  radial-gradient(80% 42% at 50% 82%, rgba(244,243,239,.92) 0%, rgba(223,231,242,.6) 40%, rgba(158,195,230,0) 100%),
+  linear-gradient(200deg, #3f72d8 0%, #4f84e0 22%, #5d8fe3 46%, #7ea8e8 70%, #b5cfee 100%) !important; } }
+/* round 23: the contact's blue, refined — lighter and calmer (no deep corner), more air around the box, finer, quieter grain */
+.sc--end { background:
+  radial-gradient(52% 56% at 34% 78%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.65) 40%, rgba(200,218,240,0) 100%),
+  linear-gradient(220deg, #7ea4e6 0%, #8cb0e8 24%, #a3c1ec 50%, #bfd3f0 76%, #d6e2f3 100%) !important; }
+.sc--end b:nth-child(1) { background: radial-gradient(closest-side, rgba(110,150,226,.45), rgba(110,150,226,0)) !important; }
+.sc--end b:nth-child(3) { background: radial-gradient(closest-side, rgba(158,195,230,.3), rgba(158,195,230,0)) !important; }
+.sc--end::after { opacity: .38 !important; background-size: 160px !important; mix-blend-mode: soft-light !important; }
+@media (max-width: 760px) { .sc--end { background:
+  radial-gradient(80% 42% at 50% 82%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.6) 40%, rgba(200,218,240,0) 100%),
+  linear-gradient(200deg, #7ea4e6 0%, #8cb0e8 26%, #a3c1ec 54%, #c4d7f1 100%) !important; } }
+/* round 24: two lights — the one under the form stays, a second soft one behind the title (right) */
+.sc--end { background:
+  radial-gradient(34% 40% at 76% 48%, rgba(248,247,244,.9) 0%, rgba(232,238,246,.55) 42%, rgba(200,218,240,0) 100%),
+  radial-gradient(52% 56% at 34% 78%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.65) 40%, rgba(200,218,240,0) 100%),
+  linear-gradient(220deg, #7ea4e6 0%, #8cb0e8 24%, #a3c1ec 50%, #bfd3f0 76%, #d6e2f3 100%) !important; }
+@media (max-width: 760px) { .sc--end { background:
+  radial-gradient(70% 26% at 40% 20%, rgba(248,247,244,.85) 0%, rgba(232,238,246,.5) 42%, rgba(200,218,240,0) 100%),
+  radial-gradient(80% 42% at 50% 82%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.6) 40%, rgba(200,218,240,0) 100%),
+  linear-gradient(200deg, #7ea4e6 0%, #8cb0e8 26%, #a3c1ec 54%, #c4d7f1 100%) !important; } }
+/* round 25: the spray grain back, clearly (like her ref): a dense, even airbrush texture over the whole contact, in the
+   light areas as well as the blue; the two lights and the soft blue stay */
+.sc--end::after { opacity: 1 !important; background-size: 110px !important; mix-blend-mode: overlay !important; }
+.sc--end::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background-image: var(--spray); background-size: 170px; background-position: 37px 53px; mix-blend-mode: soft-light; opacity: .9; }
+/* round 25b: a real airbrush speckle — blue dots and white dots (two noise fields), normal blend, so it shows on the light too */
+.sc--end::before { mix-blend-mode: normal !important; opacity: 1 !important; background-size: 180px 180px, 180px 180px !important; background-position: 0 0, 61px 89px !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.27  0 0 0 0 0.45  0 0 0 0 0.86  0 0 0 -5.2 2.75'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -5.2 2.75'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") !important; }
+.sc--end::after { opacity: .6 !important; }
+.sc--end::before { opacity: .42 !important; }
+/* round 26: the speckle much gentler */
+.sc--end::before { opacity: .14 !important; }
+.sc--end::after { opacity: .45 !important; mix-blend-mode: soft-light !important; }
+/* round 27: the second light comes in from the right edge, not over the middle of the title */
+.sc--end { background:
+  radial-gradient(30% 46% at 100% 46%, rgba(248,247,244,.92) 0%, rgba(232,238,246,.55) 45%, rgba(200,218,240,0) 100%),
+  radial-gradient(52% 56% at 34% 78%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.65) 40%, rgba(200,218,240,0) 100%),
+  linear-gradient(220deg, #7ea4e6 0%, #8cb0e8 24%, #a3c1ec 50%, #bfd3f0 76%, #d6e2f3 100%) !important; }
+@media (max-width: 760px) { .sc--end { background:
+  radial-gradient(60% 30% at 100% 22%, rgba(248,247,244,.85) 0%, rgba(232,238,246,.5) 45%, rgba(200,218,240,0) 100%),
+  radial-gradient(80% 42% at 50% 82%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.6) 40%, rgba(200,218,240,0) 100%),
+  linear-gradient(200deg, #7ea4e6 0%, #8cb0e8 26%, #a3c1ec 54%, #c4d7f1 100%) !important; } }
+.sc--end { background:
+  radial-gradient(36% 52% at 100% 46%, rgba(250,249,246,.97) 0%, rgba(236,241,248,.65) 45%, rgba(200,218,240,0) 100%),
+  radial-gradient(52% 56% at 34% 78%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.65) 40%, rgba(200,218,240,0) 100%),
+  linear-gradient(220deg, #7ea4e6 0%, #8cb0e8 24%, #a3c1ec 50%, #bfd3f0 76%, #d6e2f3 100%) !important; }

@@ -16,23 +16,29 @@ precision highp float;
 uniform vec2 uRes, uCam, uLight; uniform float uDpr, uShow;
 // the pointer reveals the line's volume: around the light even the flat line lifts off the wall and takes on shade
 float reveal(float depth, vec2 p) { vec2 d = (uLight - p) / (max(uRes.x, uRes.y) * 0.24); return mix(depth, 1.0, uShow * exp(-dot(d, d))); }
+// the airbrush's grain: one fixed speck per screen pixel (two independent ones)
+float hash(vec2 p) { p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
 `;
 const LOOK = `
 uniform sampler2D uSpec, uDiff;
 // the surface facing n (screen space, y down) at p: base colour lit by the soft light + the studio's reflections
-vec3 satin(vec3 n, vec2 p, vec3 base, float occ) {
+// airbrushed, not glossy: matte colour sprayed in soft bands — rich and deep on the side turned away, the colour itself
+// across the middle, a pale tint of it towards the light — every band dithered with grain, like spray paint
+vec3 airbrush(vec3 n, vec2 p, vec3 base, vec3 tint, float occ, float D) {
+  // a crisp tube in three hues, like an airbrushed poster: the side turned away sinks into a deeper, cooler shade of the
+  // colour, the middle is the colour itself, the side facing the light turns towards its warm neighbour (tint).
+  // The grain is fine (one speck per device pixel) and lives only where one hue melts into the next.
   vec2 d = (uLight - p) / max(uRes.x, uRes.y);
-  vec2 q = n.xy - d * 0.42; float l = length(q); if (l > 0.985) q *= 0.985 / l;
-  vec2 uv = q * 0.5 + 0.5; const vec3 Y = vec3(0.3, 0.59, 0.11);
   float near = exp(-dot(d, d) * 9.0);
-  float s = max(dot(texture(uSpec, uv).rgb, Y) - 0.06, 0.0), f = dot(texture(uDiff, uv).rgb, Y); // (white light only: the color is the line's own)
   float up = dot(n.xy, normalize(d * 1.4 + vec2(0.0, -0.5))); // 1 facing the light, -1 turned away
-  float ink = 1.0 - smoothstep(0.15, 0.55, max(max(base.r, base.g), base.b));
-  // the same hue, a little deeper on the far side, a little lighter towards the light; then one quiet, wide highlight
-  // (warm colors go deeper by getting richer, not greyer: pink stays pink, violet stays violet)
-  vec3 deep = mix(base * 0.80, clamp(base + (base - dot(base, Y)) * 0.2, 0.0, 1.0) * 0.93, smoothstep(0.4, 0.6, base.r));
-  vec3 c = mix(deep, base * 1.02, smoothstep(-0.95, 0.35, up)) * mix(0.94, 1.04, smoothstep(0.45, 0.85, f));
-  c = mix(c, vec3(1.0), (0.13 * smoothstep(0.1, 1.0, up) + s * 0.34) * mix(1.0, 0.95, ink) * (0.7 + 0.58 * near));
+  float g = hash(gl_FragCoord.xy) - 0.5;
+  vec3 deep = mix(base * vec3(0.52, 0.44, 0.78), vec3(0.11, 0.07, 0.42), 0.28);  // deeper and a touch cooler
+  float t1 = smoothstep(-0.95, 0.1, up), t2 = smoothstep(-0.3, 0.9, up);
+  float w1 = t1 * (1.0 - t1) * 4.0, w2 = t2 * (1.0 - t2) * 4.0;              // 1 in the middle of each melt, 0 elsewhere
+  t1 = clamp(t1 + g * 0.55 * w1 * D, 0.0, 1.0); t2 = clamp(t2 + g * 0.55 * w2 * D, 0.0, 1.0);
+  vec3 c = mix(deep, base, t1);
+  c = mix(c, tint, t2 * 0.85);
+  c = mix(c, vec3(1.0), smoothstep(0.8, 1.0, up) * 0.12 * near);
   return c * (1.0 - occ);
 }`;
 const LINE_V = COMMON + `
@@ -61,21 +67,22 @@ void main() {
     float a = smoothstep(-b, b, side) * smoothstep(-b, b, tip) * smoothstep(-b * 0.4, b, tail);
     a *= uAlpha * D / (1.0 + vA.w * 0.012);
     float c = max(max(vC.r, vC.g), vC.b);
+    a *= 0.86 + 0.28 * hash(gl_FragCoord.xy + 3.0); // (a grainy shadow too)
     o = vec4(mix(vec3(0.05), vC * 0.42, smoothstep(0.15, 0.8, c) * 0.5) * a, a); return;
   }
   // the body: a rounded bar, its cut ends softly rounded too
   float e = min(tip, tail), r = hw * 0.45 * D + 0.01, sd = min(side, e);
   if (side < r && e < r) sd = r - length(vec2(r - side, r - e));
-  float a = clamp(sd * uDpr + 0.5, 0.0, 1.0); if (a <= 0.0) discard;
+  float a = clamp(sd * uDpr + 0.5, 0.0, 1.0); // a clean, sharp edge
+  if (a <= 0.0) discard;
   float v = clamp(vA.y / hw, -1.0, 1.0), k = sign(v) * pow(abs(v), 1.12) * 0.97;
   vec2 n2 = normalize(vN), t = vec2(n2.y, -n2.x);
   float end = 1.0 - clamp(e / (hw * 0.8), 0.0, 1.0); end *= end; float dir = tip < tail ? 1.0 : -1.0;
   vec2 xy = n2 * k * (1.0 - 0.4 * end) + t * (end * 0.85 * dir - vB.x);
   float l = length(xy); if (l > 0.98) xy *= 0.98 / l;
   vec3 n = vec3(xy, sqrt(1.0 - dot(xy, xy)));
-  float g = smoothstep(-0.55, 0.95, dot(xy, vec2(0.45, -0.8)) + 0.35 * sin(vA.z * 0.006));
   float occ = vB.y * smoothstep(0.0, 60.0, uHead - vB.z) * 0.26;
-  o = vec4(mix(vC, satin(n, vP, mix(vC, vC2, g * 0.5), occ), D) * a, a);
+  o = vec4(mix(vC, airbrush(n, vP, vC, vC2, occ, D), D) * a, a);
 }`;
 function create(cv) {
   const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
@@ -153,8 +160,7 @@ function create(cv) {
     gl.useProgram(line.p); frameU(line); gl.bindVertexArray(vao); const u = line.u, S = (ROW - 1) * 6;
     gl.uniform1f(u.uHead, hl); gl.uniform2f(u.uDir, shade.x, shade.y);
     const pass = (p, off, blur, al) => { gl.uniform1f(u.uPass, p); gl.uniform1f(u.uOff, off); gl.uniform1f(u.uBlur, blur); gl.uniform1f(u.uAlpha, al); runs.forEach(([a, e]) => gl.drawElements(gl.TRIANGLES, (e - a) * S, gl.UNSIGNED_INT, a * S * 4)); };
-    gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE);
-    pass(0, 1, 18, 0.4); pass(0, 0.3, 6, 0.22);
+    // (no shadow under the line: version A keeps the spray, not the drop shadow)
     gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     pass(1, 0, 0, 1);
     gl.bindVertexArray(null);
