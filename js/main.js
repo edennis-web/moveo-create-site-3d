@@ -41,9 +41,9 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* The circle site's colours: aqua → blue → violet → pink → peach. (Keep in sync with :root in styles.css.) */
 /* The line's own run of colors, all growing out of the blue: blue → a violet next to it → a cool pink (same family as the blue,
    no warm pink). HUE = the colors, TINT = the tint each one leans to over the curve of the body. The tags use them too. */
-const HUE = { a: '#2e70c8', b: '#ee6650', c: '#ee6650' }, TINT = { a: '#93c3e8', b: '#f5b3a7', c: '#f6b9a6' }; // version B's colours
+const HUE = { a: '#2e70c8', v: '#6b52a8', b: '#e2503e', c: '#e2503e' }, TINT = { a: '#93c3e8', v: '#a993d6', b: '#f7b6a4', c: '#f7b6a4' }; // version B's colours
 /* the palette, tuned for the airbrush: blue, violet, pink, orange (peach is now the orange; aqua became a pale lavender) */
-const C = { ink: '#141414', paper: '#ece9e2', aqua: '#93c3e8', blue: '#2e70c8', violet: '#f4e2ad', pink: '#ee6650', peach: '#eba0a4' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
+const C = { ink: '#141414', paper: '#ece9e2', aqua: '#93c3e8', blue: '#2e70c8', violet: '#f2d993', pink: '#ee6650', peach: '#eba0a4' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
 const CREAM = '#f6f5f2';
 const PAL = { '#9b6bff': C.violet, '#ff9e6e': C.peach, '#ff5fa8': C.pink, '#4f6bff': C.blue, '#3ddbd0': C.aqua, '#111111': C.ink };
 
@@ -643,7 +643,7 @@ const FLOW3 = (tall, phone) => (tall ? {
   ribbons: [
     // (phones, round 34: nothing over the word: the powder runs in the gap above it, the red under the loop, and both
     // turn away beyond the right edge)
-    phone ? { c: '#f4e2ad', tx: '#141414', p: [[-0.15, -0.17], [0.3, -0.2], [0.7, -0.23], [1.0, -0.27], [1.2, -0.34], [1.45, -0.55]] }
+    phone ? { c: '#f2d993', tx: '#141414', p: [[-0.15, -0.17], [0.3, -0.2], [0.7, -0.23], [1.0, -0.27], [1.2, -0.34], [1.45, -0.55]] }
       : { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
     phone ? { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
       : { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
@@ -655,7 +655,7 @@ const FLOW3 = (tall, phone) => (tall ? {
     [-0.04, 1.73], [0.2, 2.1], [0.42, 2.42], [0.62, 2.45], [0.75, 2.19], [0.73, 1.9], [0.65, 1.95], [0.67, 2.31, 'next'], [0.76, 2.66], [0.84, 2.98]],
   ribbons: [
     { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
-    { c: '#f4e2ad', tx: '#141414', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
+    { c: '#f2d993', tx: '#141414', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
     { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.8], [0.2, 2.86], [0.5, 2.79], [0.76, 2.75], [0.93, 2.42], [1.0, 1.66], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
   ],
 });
@@ -1533,7 +1533,7 @@ function initStory() {
       // long, soft passages: every color is already on its way to the next one
       // on the blue screen: lavender → pink → orange; then, on the way down to the basket, back through pink and violet to blue;
       // and once past the clients, cream (the billboard's line)
-      const e = at(iE), back = e + h * 11, run = (F) => [[f0 + h * 2.6, F.a], [n1 - h * 1.6, F.a], [n1 + h * 1.8, F.b], [n2 - h * 1.4, F.b], [n2 + h * 2.2, F.c], [e + h * 1.6, F.c]];
+      const e = at(iE), back = e + h * 11, on = at(built.offB), run = (F) => [[f0 + h * 2.6, F.a], [n1 - h * 1.6, F.a], [n1 + h * 1.8, F.v], [on + h * 2.2, F.v], [Math.min(on + h * 7, n2 - h * 1.6), F.b], [n2 - h * 1.4, F.b], [n2 + h * 2.2, F.c], [e + h * 1.6, F.c]];
       const cr0 = pts[built.cDone].len + h, cr1 = cr0 + h * 6, held = Math.max(e + h * 1.6, cr0 - h * 5);
       const col = ramp([[0, C.ink], [f0, C.ink], ...run(HUE), [held, HUE.c], [held + h * 4.5, C.blue], [Math.max(held + h * 4.5 + 1, cr0), C.blue], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#b8a9dc'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#f6f3fc']]);
       colors = pts.map((p) => col(p.len));

@@ -32,7 +32,7 @@ vec3 airbrush(vec3 n, vec2 p, vec3 base, vec3 tint, float occ, float D) {
   float near = exp(-dot(d, d) * 9.0);
   float up = dot(n.xy, normalize(d * 1.4 + vec2(0.0, -0.5))); // 1 facing the light, -1 turned away
   float g = hash(gl_FragCoord.xy) - 0.5;
-  vec3 deep = mix(base * vec3(0.7, 0.6, 0.84), vec3(0.22, 0.15, 0.44), 0.24);  // deeper and a touch cooler (round 34: softer, never burnt)
+  vec3 deep = mix(base * vec3(0.64, 0.54, 0.8), vec3(0.2, 0.13, 0.42), 0.26);  // deeper and a touch cooler (round 34: softer, never burnt)
   float t1 = smoothstep(-0.95, 0.1, up), t2 = smoothstep(-0.3, 0.9, up);
   float w1 = t1 * (1.0 - t1) * 4.0, w2 = t2 * (1.0 - t2) * 4.0;              // 1 in the middle of each melt, 0 elsewhere
   t1 = clamp(t1 + g * 0.55 * w1 * D, 0.0, 1.0); t2 = clamp(t2 + g * 0.55 * w2 * D, 0.0, 1.0);
