@@ -843,7 +843,7 @@ function initStory() {
       const ph = mob && W < 600, f1 = fit(g.l1, mob ? (ph ? W - gut * 2 : W * 0.72) : W * (big ? 0.4 : 0.36)) * (g.l1.children.length > 1 ? 1 : 1);
       if (ph && g.kind === 'yet') { // (round 50: yet keeps round 47's look — the light line big and stacked)
         g.l1.classList.remove('is-ph'); g.l1.classList.add('is-wrap'); g.l1.style.width = ''; g.l1.style.fontSize = '100px';
-        const longest = Math.max(...g.ws.map((b) => b.offsetWidth)); const fw = Math.min(W * 0.155, 64, (100 * (W - gut * 2)) / longest);
+        const longest = Math.max(...g.ws.map((b) => b.offsetWidth)); const fw = Math.min(W * 0.115, (100 * (W - gut * 2)) / longest); // (round 51: the same size as the other scenes' light line)
         g.l1.style.fontSize = `${fw.toFixed(1)}px`; g.l1.style.width = `${Math.round(W - gut * 2)}px`;
       } else if (ph) { // (round 49, phones, after her references: the light line on two lines, the second set in a little; the bold word on two lines, the first set in)
         g.l1.classList.remove('is-wrap'); g.l1.classList.add('is-ph'); g.l1.style.width = '';
@@ -1291,7 +1291,7 @@ function initStory() {
     u = Math.min(H, W * 1.25); // on portrait phones the world follows the width, so shapes stay round
     const Y0 = (y) => H / 2 + (y - 0.5) * u;
     // the caption place: top left, a little below the nav; its depth is the tallest caption
-    const gut = mob && !tab ? 26 : Math.max(24, W * 0.045);
+    const gut = mob && !tab ? clamp(W * 0.088, 30, 40) : Math.max(24, W * 0.045); // (round 51, phones: more air at the sides)
     capTop = Math.round(mob ? Math.max(84, H * 0.14) : Math.max(104, H * 0.19));
     let capH = 0;
     says.forEach((s) => {
