@@ -435,20 +435,20 @@ body.is-lacquer::before { background: linear-gradient(to bottom, #dedee0, #d2d2d
 @media (min-width: 760px) and (max-width: 1100px) and (max-aspect-ratio: 10/11) { .say--slide { font-size: calc(clamp(38px, 5.4vw, 58px) * var(--k, 1)); } }
 
 /* ---------- version A in version B's colours: warm off-white wall, ink, blue · coral · orange (powder and yellow as tints) ---------- */
-:root { --ink: #141414; --paper: #ebe9e5; --wall: #f6f5f2; --card: #ebe9e5;
-  --aqua: #9ec3e6; --blue: #5d8fe3; --blue-light: #9ec3e6; --violet: #f7cf78; --pink: #e8473c; --peach: #f47a2e; --cream: #f6f5f2; }
+:root { --ink: #141414; --paper: #ebe6df; --wall: #f6f5f2; --card: #ebe6df;
+  --aqua: #8dbfe6; --blue: #3a74c4; --blue-light: #8dbfe6; --violet: #f6dc98; --pink: #ec5f4e; --peach: #ef948d; --cream: #f6f5f2; }
 body.is-lacquer::before { background: #f6f5f2; }
 .nav { background: rgba(246, 245, 242, .94); }
 /* the field under the three loops: a soft blue spray, light enough that the blue, coral and orange loops all read on it */
 .sc--flow { background:
-  radial-gradient(ellipse 60% 50% at 30% 30%, rgba(158,195,230,.75), rgba(158,195,230,0) 72%),
-  radial-gradient(ellipse 50% 45% at 82% 86%, rgba(244,122,46,.16), rgba(244,122,46,0) 70%),
+  radial-gradient(ellipse 60% 50% at 30% 30%, rgba(141,191,230,.75), rgba(141,191,230,0) 72%),
+  radial-gradient(ellipse 50% 45% at 82% 86%, rgba(239,148,141,.16), rgba(239,148,141,0) 70%),
   linear-gradient(160deg, #e3ecf7 0%, #d6e4f4 50%, #cddcf1 100%); }
 .on-blue .say { color: var(--ink); }
 .sc--end { background: #f6f5f2; }
-.sc--end b:nth-child(1) { background: linear-gradient(100deg, #cfe0f2 0%, #9ec3e6 45%, #5d8fe3 100%); }
+.sc--end b:nth-child(1) { background: linear-gradient(100deg, #cfe1f1 0%, #8dbfe6 45%, #3a74c4 100%); }
 .sc--end b:nth-child(2) { background:
-  radial-gradient(ellipse 70% 140% at 72% 100%, #e8473c 0%, #f47a2e 30%, #f7b98a 58%, rgba(247,207,120,0) 100%),
+  radial-gradient(ellipse 70% 140% at 72% 100%, #ec5f4e 0%, #ef948d 30%, #f7b98a 58%, rgba(246,220,152,0) 100%),
   linear-gradient(to bottom, #f8eadf, #f7dcc6); }
 
 /* the nav strip: one shade deeper than the wall, with a clear edge */
@@ -467,28 +467,28 @@ body.is-lacquer::before { background: #f6f5f2; }
 .giant__l2 { font-weight: 700; line-height: .86; letter-spacing: -.06em; transform: skewX(-10deg); transform-origin: 0 100%; padding: .04em .06em .08em 0; }
 .giant__l2 i { display: inline-block; font-style: normal; will-change: transform; }
 .acc i { position: absolute; display: block; will-change: transform; }
-.acc--sun i { border-radius: 50%; background: #f7cf78; }
-.acc--block i { background: #e8473c; transform-origin: 0 100%; }
-.acc--orb i { border-radius: 50%; background: radial-gradient(closest-side, #5d8fe3 0%, #6f9be6 38%, #9ec3e6 66%, rgba(158,195,230,0) 100%); }
+.acc--sun i { border-radius: 50%; background: #f6dc98; }
+.acc--block i { background: #ec5f4e; transform-origin: 0 100%; }
+.acc--orb i { border-radius: 50%; background: radial-gradient(closest-side, #3a74c4 0%, #6f9be6 38%, #8dbfe6 66%, rgba(141,191,230,0) 100%); }
 
 /* the nav: no strip — the logo and one quiet link, floating on the page like the rest of the type */
 .nav { background: none !important; border: 0 !important; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: 22px; padding-bottom: 22px; }
 .nav__cta { height: auto; min-width: 0; padding: 9px 16px 10px; border-radius: 999px; background: transparent; color: var(--ink);
   box-shadow: inset 0 0 0 1px currentColor; gap: 10px; transition: background-color .3s var(--ease), color .3s var(--ease); }
-.nav__cta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e8473c; flex: none; }
+.nav__cta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ec5f4e; flex: none; }
 .nav__cta:hover, .nav__cta:focus-visible { background: var(--ink); color: #f6f5f2; }
 
 /* the contact: no more bands (it read as a flag) — two soft colour blooms in the corners, like light on the wall */
 .sc--end b { position: absolute; left: auto; right: auto; top: auto; bottom: auto; border-radius: 50%; height: auto !important; aspect-ratio: 1; filter: blur(10px); }
-.sc--end b:nth-child(1) { width: 90vmax; left: -34vmax; top: -48vmax; background: radial-gradient(closest-side, rgba(93,143,227,.85), rgba(158,195,230,.55) 45%, rgba(158,195,230,0)) !important; }
-.sc--end b:nth-child(2) { width: 80vmax; right: -26vmax; bottom: -44vmax; background: radial-gradient(closest-side, rgba(232,71,60,.8), rgba(244,122,46,.55) 42%, rgba(247,207,120,0)) !important; }
-.sc--end b:nth-child(3) { width: 34vmax; right: 18vmax; top: -16vmax; background: radial-gradient(closest-side, rgba(247,207,120,.75), rgba(247,207,120,0)) !important; }
+.sc--end b:nth-child(1) { width: 90vmax; left: -34vmax; top: -48vmax; background: radial-gradient(closest-side, rgba(58,116,196,.85), rgba(141,191,230,.55) 45%, rgba(141,191,230,0)) !important; }
+.sc--end b:nth-child(2) { width: 80vmax; right: -26vmax; bottom: -44vmax; background: radial-gradient(closest-side, rgba(236,95,78,.8), rgba(239,148,141,.55) 42%, rgba(246,220,152,0)) !important; }
+.sc--end b:nth-child(3) { width: 34vmax; right: 18vmax; top: -16vmax; background: radial-gradient(closest-side, rgba(246,220,152,.75), rgba(246,220,152,0)) !important; }
 .story__sticky { -webkit-mask-image: none; mask-image: none; } /* (no nav strip to slip under any more: the shapes stay crisp to the top) */
 /* round 3: no red — gradients in our colours */
-.acc--sun i { background: radial-gradient(circle at 38% 32%, #fbe3a6 0%, #f7cf78 40%, #f4a24e 100%); }
-.acc--block i { background: linear-gradient(170deg, #cfe0f2 0%, #9ec3e6 40%, #5d8fe3 100%); }
-.acc--orb i { background: radial-gradient(closest-side, #f4a24e 0%, #f7cf78 40%, rgba(247,207,120,.55) 66%, rgba(247,207,120,0) 100%); }
-.nav__cta::before { background: #5d8fe3; }
+.acc--sun i { background: radial-gradient(circle at 38% 32%, #fbe3a6 0%, #f6dc98 40%, #f4a24e 100%); }
+.acc--block i { background: linear-gradient(170deg, #cfe1f1 0%, #8dbfe6 40%, #3a74c4 100%); }
+.acc--orb i { background: radial-gradient(closest-side, #f4a24e 0%, #f6dc98 40%, rgba(246,220,152,.55) 66%, rgba(246,220,152,0) 100%); }
+.nav__cta::before { background: #3a74c4; }
 /* round 4: the type is always solid and readable — the line runs behind it, no inversion */
 .story__logo { mix-blend-mode: normal; } /* (black, as it was: the wall under the story made the blended logo grey) */
 .giants { mix-blend-mode: normal; color: var(--ink); }
@@ -502,18 +502,18 @@ body.is-lacquer::before { background: #f6f5f2; }
 .acc { overflow: hidden; }
 .acc__bg { position: absolute; inset: 0; display: block; }
 .acc__bg::after, .bowl__fill::after { content: ""; position: absolute; inset: 0; background-image: var(--spray); background-size: 140px; mix-blend-mode: soft-light; opacity: .9; }
-.acc--sun .acc__bg { background: linear-gradient(180deg, #e8473c 0%, #f47a2e 34%, #f7a85a 52%, #f7cf78 70%, #f6efe4 92%); }
+.acc--sun .acc__bg { background: linear-gradient(180deg, #ec5f4e 0%, #ef948d 34%, #f7a85a 52%, #f6dc98 70%, #f6efe4 92%); }
 .acc--sun i { background: radial-gradient(closest-side, rgba(255,255,255,.95) 0%, rgba(232,240,250,.75) 35%, rgba(207,224,242,0) 100%) !important; }
-.acc--block .acc__bg { background: linear-gradient(170deg, #e3ecf7 0%, #9ec3e6 38%, #5d8fe3 82%, #4a7bdc 100%); }
-.acc--block i { background: linear-gradient(90deg, rgba(247,207,120,0) 0%, rgba(247,207,120,.9) 35%, #f47a2e 100%) !important;
+.acc--block .acc__bg { background: linear-gradient(170deg, #e3ecf7 0%, #8dbfe6 38%, #3a74c4 82%, #4a7bdc 100%); }
+.acc--block i { background: linear-gradient(90deg, rgba(246,220,152,0) 0%, rgba(246,220,152,.9) 35%, #ef948d 100%) !important;
   clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%); transform-origin: 0 50%; }
-.acc--orb .acc__bg { background: linear-gradient(180deg, #5d8fe3 0%, #9ec3e6 26%, #e9eef6 48%, #f7cf78 74%, #f47a2e 100%); }
+.acc--orb .acc__bg { background: linear-gradient(180deg, #3a74c4 0%, #8dbfe6 26%, #e9eef6 48%, #f6dc98 74%, #ef948d 100%); }
 .acc--orb i { background: radial-gradient(closest-side, rgba(255,255,255,.9), rgba(255,255,255,.4) 45%, rgba(255,255,255,0)) !important; }
 /* the capabilities: inside the line's bowl */
 .basket .pill { display: none !important; }
 .bowl { position: absolute; pointer-events: none; overflow: hidden; }
 .bowl__fill { position: absolute; left: 0; right: 0; top: 0; height: 100%; display: block; will-change: transform;
-  background: radial-gradient(ellipse 60% 70% at 50% 110%, #f7cf78 0%, #f47a2e 35%, rgba(244,122,46,0) 75%), linear-gradient(180deg, #9ec3e6 0%, #5d8fe3 35%, #e8473c 80%, #f47a2e 100%); }
+  background: radial-gradient(ellipse 60% 70% at 50% 110%, #f6dc98 0%, #ef948d 35%, rgba(239,148,141,0) 75%), linear-gradient(180deg, #8dbfe6 0%, #3a74c4 35%, #ec5f4e 80%, #ef948d 100%); }
 .bowl__words span { position: absolute; white-space: nowrap; color: #fff; font-family: Unbounded, sans-serif; line-height: 1; letter-spacing: -.03em; opacity: 0; will-change: transform, opacity; }
 
 /* round 6: the fields change by transitions (sunrise / beam / pixels / folding shut), thin white drawing in them,
@@ -534,7 +534,7 @@ body.is-lacquer::before { background: #f6f5f2; }
   -webkit-mask-composite: source-in; mask-composite: intersect;
   background:
     radial-gradient(ellipse 30% 26% at 40% 50%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%),
-    linear-gradient(90deg in oklch, var(--c0) 0%, #e8473c 20%, #a46fdc 44%, #5d8fe3 68%, #6f9be6 86%, #9ec3e6 100%); }
+    linear-gradient(90deg in oklch, var(--c0) 0%, #ec5f4e 20%, #a46fdc 44%, #3a74c4 68%, #6f9be6 86%, #8dbfe6 100%); }
 .beam__fill::after { content: ""; position: absolute; inset: 0; background-image: var(--spray); background-size: 140px; mix-blend-mode: soft-light; opacity: .9; }
 .beam__words span { position: absolute; white-space: nowrap; color: #fff; font-family: Unbounded, sans-serif; line-height: 1; letter-spacing: -.03em; opacity: 0; will-change: transform, opacity; text-transform: none; }
 
@@ -567,8 +567,8 @@ body.is-lacquer::before { background: #f6f5f2; }
 /* the spray: a very soft cloud of our colours, with grain, under the pointer over the button and over the line */
 .spray-glow { position: fixed; left: 0; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px; z-index: 31; pointer-events: none;
   opacity: 0; transition: opacity .7s var(--ease); mix-blend-mode: multiply; filter: blur(14px); will-change: transform, opacity;
-  background: radial-gradient(closest-side at 38% 42%, rgba(93,143,227,.42), rgba(93,143,227,0) 70%),
-              radial-gradient(closest-side at 64% 58%, rgba(232,71,60,.30), rgba(244,122,46,.16) 45%, rgba(247,207,120,0) 75%); }
+  background: radial-gradient(closest-side at 38% 42%, rgba(58,116,196,.42), rgba(58,116,196,0) 70%),
+              radial-gradient(closest-side at 64% 58%, rgba(236,95,78,.30), rgba(239,148,141,.16) 45%, rgba(246,220,152,0) 75%); }
 .spray-glow::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background-image: var(--spray); background-size: 120px; mix-blend-mode: soft-light; opacity: .9; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
 .spray-glow.is-on { opacity: .55; }
 /* round 9: the thinking · the craft · the execution as three coloured tags (rounded like the button) */
@@ -589,7 +589,7 @@ body.is-lacquer::before { background: #f6f5f2; }
 /* round 12: the pointer light on the wall again (nothing opaque above it; the wall a touch deeper so the light shows),
    and every box white like the nav */
 .giants-bg { background: transparent !important; }
-body.is-lacquer::before { background: #ecebe6 !important; }
+body.is-lacquer::before { background: #ebe7e0 !important; }
 .wall-light::before { background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,.38) 34%, rgba(255,255,255,.1) 66%, transparent); }
 :root { --card: #fff; }
 .box { background: #fff; }
@@ -617,56 +617,56 @@ body.at-logo .nav__brand { opacity: 1 !important; pointer-events: auto !importan
 /* round 20: the contact on a blue spray — mostly our blue, never flat: deep in the top-left corner, melting through powder
    into the light wall towards the bottom right, all in the airbrush grain. No shapes, no lines, no other colours */
 .sc--end { background:
-  radial-gradient(120% 95% at 0% 0%, #4f84e0 0%, #5d8fe3 28%, rgba(93,143,227,.0) 72%),
-  linear-gradient(150deg, #5d8fe3 0%, #6d9ae5 30%, #9ec3e6 58%, #dfe7f2 82%, #f1f0ec 100%) !important; }
+  radial-gradient(120% 95% at 0% 0%, #3f7cc6 0%, #3a74c4 28%, rgba(58,116,196,.0) 72%),
+  linear-gradient(150deg, #3a74c4 0%, #6d9ae5 30%, #8dbfe6 58%, #dfe7f2 82%, #f1f0ec 100%) !important; }
 .sc--end b { filter: blur(30px); }
-.sc--end b:nth-child(1) { width: 70vmax; left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(74,123,220,.7), rgba(93,143,227,0)) !important; }
+.sc--end b:nth-child(1) { width: 70vmax; left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(63,124,198,.7), rgba(58,116,196,0)) !important; }
 .sc--end b:nth-child(2) { width: 80vmax; right: -30vmax; bottom: -40vmax; background: radial-gradient(closest-side, rgba(246,245,242,.9), rgba(246,245,242,0)) !important; }
-.sc--end b:nth-child(3) { width: 50vmax; right: 8vmax; top: 10vmax; background: radial-gradient(closest-side, rgba(158,195,230,.55), rgba(158,195,230,0)) !important; }
+.sc--end b:nth-child(3) { width: 50vmax; right: 8vmax; top: 10vmax; background: radial-gradient(closest-side, rgba(141,191,230,.55), rgba(141,191,230,0)) !important; }
 .sc--end::after { opacity: 1 !important; background-size: 120px !important; mix-blend-mode: overlay !important; }
 .sc--end { background:
-  radial-gradient(90% 80% at 100% 100%, rgba(241,240,236,.95) 0%, rgba(223,231,242,.7) 30%, rgba(158,195,230,0) 62%),
-  linear-gradient(140deg, #3f72d8 0%, #4f84e0 22%, #5d8fe3 42%, #7ea8e8 62%, #b5cfee 80%, #e4eaf2 100%) !important; }
-.sc--end b:nth-child(1) { width: 80vmax; left: -26vmax; top: -34vmax; background: radial-gradient(closest-side, rgba(58,104,210,.75), rgba(74,123,220,0)) !important; }
+  radial-gradient(90% 80% at 100% 100%, rgba(241,240,236,.95) 0%, rgba(223,231,242,.7) 30%, rgba(141,191,230,0) 62%),
+  linear-gradient(140deg, #336db8 0%, #3f7cc6 22%, #3a74c4 42%, #73a8dc 62%, #b4d0ea 80%, #e4eaf2 100%) !important; }
+.sc--end b:nth-child(1) { width: 80vmax; left: -26vmax; top: -34vmax; background: radial-gradient(closest-side, rgba(51,109,184,.75), rgba(63,124,198,0)) !important; }
 .sc--end b:nth-child(2) { width: 70vmax; right: -24vmax; bottom: -34vmax; background: radial-gradient(closest-side, rgba(246,245,242,.85), rgba(246,245,242,0)) !important; }
-.sc--end b:nth-child(3) { width: 46vmax; left: 30vmax; top: 18vmax; background: radial-gradient(closest-side, rgba(126,168,232,.45), rgba(126,168,232,0)) !important; right: auto; }
+.sc--end b:nth-child(3) { width: 46vmax; left: 30vmax; top: 18vmax; background: radial-gradient(closest-side, rgba(128,176,222,.45), rgba(128,176,222,0)) !important; right: auto; }
 body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 /* round 21: the same spray in our orange instead of the blue (deep in the top-left, melting into the light) */
 .sc--end { background:
   radial-gradient(90% 80% at 100% 100%, rgba(246,243,236,.95) 0%, rgba(250,228,200,.7) 30%, rgba(247,190,130,0) 62%),
-  linear-gradient(140deg, #e8602a 0%, #ef6e2c 22%, #f47a2e 42%, #f6995a 62%, #f9c491 80%, #f6ece0 100%) !important; }
+  linear-gradient(140deg, #e8602a 0%, #ef6e2c 22%, #ef948d 42%, #f6995a 62%, #f9c491 80%, #f6ece0 100%) !important; }
 .sc--end b:nth-child(1) { background: radial-gradient(closest-side, rgba(226,88,36,.7), rgba(232,96,42,0)) !important; }
 .sc--end b:nth-child(3) { background: radial-gradient(closest-side, rgba(247,160,96,.45), rgba(247,160,96,0)) !important; }
 /* round 22: back to the blue spray; the light now pools by the form box (a little below and beside it, so the white box
    still stands clear on the blue), deep blue at the top right */
 .sc--end { background:
-  radial-gradient(48% 52% at 34% 78%, rgba(244,243,239,.92) 0%, rgba(223,231,242,.62) 38%, rgba(158,195,230,0) 100%),
-  linear-gradient(220deg, #3f72d8 0%, #4f84e0 20%, #5d8fe3 42%, #7ea8e8 66%, #a9c6ec 86%, #c9dbf0 100%) !important; }
-.sc--end b:nth-child(1) { width: 80vmax; left: auto; right: -30vmax; top: -36vmax; background: radial-gradient(closest-side, rgba(58,104,210,.75), rgba(74,123,220,0)) !important; }
+  radial-gradient(48% 52% at 34% 78%, rgba(244,243,239,.92) 0%, rgba(223,231,242,.62) 38%, rgba(141,191,230,0) 100%),
+  linear-gradient(220deg, #336db8 0%, #3f7cc6 20%, #3a74c4 42%, #73a8dc 66%, #a9c6ec 86%, #c9dbf0 100%) !important; }
+.sc--end b:nth-child(1) { width: 80vmax; left: auto; right: -30vmax; top: -36vmax; background: radial-gradient(closest-side, rgba(51,109,184,.75), rgba(63,124,198,0)) !important; }
 .sc--end b:nth-child(2) { width: 46vmax; left: 4vmax; right: auto; bottom: -18vmax; top: auto; background: radial-gradient(closest-side, rgba(246,245,242,.6), rgba(246,245,242,0)) !important; }
-.sc--end b:nth-child(3) { width: 40vmax; left: 52vmax; top: 22vmax; right: auto; background: radial-gradient(closest-side, rgba(126,168,232,.4), rgba(126,168,232,0)) !important; }
+.sc--end b:nth-child(3) { width: 40vmax; left: 52vmax; top: 22vmax; right: auto; background: radial-gradient(closest-side, rgba(128,176,222,.4), rgba(128,176,222,0)) !important; }
 @media (max-width: 760px) { .sc--end { background:
-  radial-gradient(80% 42% at 50% 82%, rgba(244,243,239,.92) 0%, rgba(223,231,242,.6) 40%, rgba(158,195,230,0) 100%),
-  linear-gradient(200deg, #3f72d8 0%, #4f84e0 22%, #5d8fe3 46%, #7ea8e8 70%, #b5cfee 100%) !important; } }
+  radial-gradient(80% 42% at 50% 82%, rgba(244,243,239,.92) 0%, rgba(223,231,242,.6) 40%, rgba(141,191,230,0) 100%),
+  linear-gradient(200deg, #336db8 0%, #3f7cc6 22%, #3a74c4 46%, #73a8dc 70%, #b4d0ea 100%) !important; } }
 /* round 23: the contact's blue, refined — lighter and calmer (no deep corner), more air around the box, finer, quieter grain */
 .sc--end { background:
   radial-gradient(52% 56% at 34% 78%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.65) 40%, rgba(200,218,240,0) 100%),
-  linear-gradient(220deg, #7ea4e6 0%, #8cb0e8 24%, #a3c1ec 50%, #bfd3f0 76%, #d6e2f3 100%) !important; }
-.sc--end b:nth-child(1) { background: radial-gradient(closest-side, rgba(110,150,226,.45), rgba(110,150,226,0)) !important; }
-.sc--end b:nth-child(3) { background: radial-gradient(closest-side, rgba(158,195,230,.3), rgba(158,195,230,0)) !important; }
+  linear-gradient(220deg, #6ea4da 0%, #80b0de 24%, #a0c5e6 50%, #c0d7ec 76%, #d9e4ef 100%) !important; }
+.sc--end b:nth-child(1) { background: radial-gradient(closest-side, rgba(110,164,218,.45), rgba(110,164,218,0)) !important; }
+.sc--end b:nth-child(3) { background: radial-gradient(closest-side, rgba(141,191,230,.3), rgba(141,191,230,0)) !important; }
 .sc--end::after { opacity: .38 !important; background-size: 160px !important; mix-blend-mode: soft-light !important; }
 @media (max-width: 760px) { .sc--end { background:
   radial-gradient(80% 42% at 50% 82%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.6) 40%, rgba(200,218,240,0) 100%),
-  linear-gradient(200deg, #7ea4e6 0%, #8cb0e8 26%, #a3c1ec 54%, #c4d7f1 100%) !important; } }
+  linear-gradient(200deg, #6ea4da 0%, #80b0de 26%, #a0c5e6 54%, #c4d9ed 100%) !important; } }
 /* round 24: two lights — the one under the form stays, a second soft one behind the title (right) */
 .sc--end { background:
   radial-gradient(34% 40% at 76% 48%, rgba(248,247,244,.9) 0%, rgba(232,238,246,.55) 42%, rgba(200,218,240,0) 100%),
   radial-gradient(52% 56% at 34% 78%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.65) 40%, rgba(200,218,240,0) 100%),
-  linear-gradient(220deg, #7ea4e6 0%, #8cb0e8 24%, #a3c1ec 50%, #bfd3f0 76%, #d6e2f3 100%) !important; }
+  linear-gradient(220deg, #6ea4da 0%, #80b0de 24%, #a0c5e6 50%, #c0d7ec 76%, #d9e4ef 100%) !important; }
 @media (max-width: 760px) { .sc--end { background:
   radial-gradient(70% 26% at 40% 20%, rgba(248,247,244,.85) 0%, rgba(232,238,246,.5) 42%, rgba(200,218,240,0) 100%),
   radial-gradient(80% 42% at 50% 82%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.6) 40%, rgba(200,218,240,0) 100%),
-  linear-gradient(200deg, #7ea4e6 0%, #8cb0e8 26%, #a3c1ec 54%, #c4d7f1 100%) !important; } }
+  linear-gradient(200deg, #6ea4da 0%, #80b0de 26%, #a0c5e6 54%, #c4d9ed 100%) !important; } }
 /* round 25: the spray grain back, clearly (like her ref): a dense, even airbrush texture over the whole contact, in the
    light areas as well as the blue; the two lights and the soft blue stay */
 .sc--end::after { opacity: 1 !important; background-size: 110px !important; mix-blend-mode: overlay !important; }
@@ -685,12 +685,16 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 .sc--end { background:
   radial-gradient(30% 46% at 100% 46%, rgba(248,247,244,.92) 0%, rgba(232,238,246,.55) 45%, rgba(200,218,240,0) 100%),
   radial-gradient(52% 56% at 34% 78%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.65) 40%, rgba(200,218,240,0) 100%),
-  linear-gradient(220deg, #7ea4e6 0%, #8cb0e8 24%, #a3c1ec 50%, #bfd3f0 76%, #d6e2f3 100%) !important; }
+  linear-gradient(220deg, #6ea4da 0%, #80b0de 24%, #a0c5e6 50%, #c0d7ec 76%, #d9e4ef 100%) !important; }
 @media (max-width: 760px) { .sc--end { background:
   radial-gradient(60% 30% at 100% 22%, rgba(248,247,244,.85) 0%, rgba(232,238,246,.5) 45%, rgba(200,218,240,0) 100%),
   radial-gradient(80% 42% at 50% 82%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.6) 40%, rgba(200,218,240,0) 100%),
-  linear-gradient(200deg, #7ea4e6 0%, #8cb0e8 26%, #a3c1ec 54%, #c4d7f1 100%) !important; } }
+  linear-gradient(200deg, #6ea4da 0%, #80b0de 26%, #a0c5e6 54%, #c4d9ed 100%) !important; } }
 .sc--end { background:
   radial-gradient(36% 52% at 100% 46%, rgba(250,249,246,.97) 0%, rgba(236,241,248,.65) 45%, rgba(200,218,240,0) 100%),
   radial-gradient(52% 56% at 34% 78%, rgba(246,245,242,.95) 0%, rgba(230,236,244,.65) 40%, rgba(200,218,240,0) 100%),
-  linear-gradient(220deg, #7ea4e6 0%, #8cb0e8 24%, #a3c1ec 50%, #bfd3f0 76%, #d6e2f3 100%) !important; }
+  linear-gradient(220deg, #6ea4da 0%, #80b0de 24%, #a0c5e6 50%, #c0d7ec 76%, #d9e4ef 100%) !important; }
+
+/* round 33: under the execution, in grey: and all the other buzzwords (points at the words on the lines) */
+.fhead__items span.fhead__more { color: #8a8782; margin-top: .35em; }
+.fhead__items span.fhead__more::before { display: none !important; }

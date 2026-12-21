@@ -41,9 +41,9 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* The circle site's colours: aqua → blue → violet → pink → peach. (Keep in sync with :root in styles.css.) */
 /* The line's own run of colors, all growing out of the blue: blue → a violet next to it → a cool pink (same family as the blue,
    no warm pink). HUE = the colors, TINT = the tint each one leans to over the curve of the body. The tags use them too. */
-const HUE = { a: '#5d8fe3', b: '#e8473c', c: '#f47a2e' }, TINT = { a: '#9ec3e6', b: '#f2836f', c: '#f7cf78' }; // version B's colours
+const HUE = { a: '#3a74c4', b: '#ec5f4e', c: '#ef948d' }, TINT = { a: '#8dbfe6', b: '#f4aaa2', c: '#f6dc98' }; // version B's colours
 /* the palette, tuned for the airbrush: blue, violet, pink, orange (peach is now the orange; aqua became a pale lavender) */
-const C = { ink: '#141414', paper: '#ebe9e5', aqua: '#9ec3e6', blue: '#5d8fe3', violet: '#f7cf78', pink: '#e8473c', peach: '#f47a2e' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
+const C = { ink: '#141414', paper: '#ebe6df', aqua: '#8dbfe6', blue: '#3a74c4', violet: '#f6dc98', pink: '#ec5f4e', peach: '#ef948d' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
 const CREAM = '#f6f5f2';
 const PAL = { '#9b6bff': C.violet, '#ff9e6e': C.peach, '#ff5fa8': C.pink, '#4f6bff': C.blue, '#3ddbd0': C.aqua, '#111111': C.ink };
 
@@ -640,8 +640,8 @@ const FLOW3 = (tall) => (tall ? {
   main: [[0.2, 1.35], [0.45, 0.6], [0.62, 0.3], [0.8, 0.7, 'next'], [0.95, 1.2], [1.15, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
     [-0.05, 1.5], [0.15, 1.72], [0.35, 1.98], [0.55, 1.95], [0.6, 1.7, 'next'], [0.52, 1.56], [0.46, 1.74], [0.56, 2.0], [0.8, 2.3], [1.0, 2.7], [1.15, 3.2]],
   ribbons: [
-    { c: '#9ec3e6', tx: '#141414', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
-    { c: '#e8473c', tx: '#ffffff', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
+    { c: '#8dbfe6', tx: '#141414', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
+    { c: '#ec5f4e', tx: '#ffffff', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
   ],
 } : {
   // (the flat ribbons go up and down; their ends lie far beyond the edges, and they fade as the camera leaves, so no
@@ -649,9 +649,9 @@ const FLOW3 = (tall) => (tall ? {
   main: [[0.14, 2.0], [0.3, 1.3], [0.46, 0.5], [0.6, 0.2], [0.74, 0.55], [0.86, 1.25, 'next'], [1.0, 1.7], [1.15, 1.85], [1.45, 1.2], [1.55, -0.5], [1.5, -2.5, 'off'], [0.5, -3.8], [-0.3, -3.0], [-0.22, 1.66, 'on'],
     [-0.04, 1.73], [0.2, 2.1], [0.42, 2.42], [0.62, 2.45], [0.75, 2.19], [0.73, 1.9], [0.65, 1.95], [0.67, 2.31, 'next'], [0.76, 2.66], [0.84, 2.98]],
   ribbons: [
-    { c: '#9ec3e6', tx: '#141414', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
-    { c: '#f7cf78', tx: '#141414', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
-    { c: '#e8473c', tx: '#ffffff', p: [[-0.15, 2.92], [0.2, 2.98], [0.5, 2.9], [0.76, 2.86], [0.93, 2.5], [1.0, 1.7], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
+    { c: '#8dbfe6', tx: '#141414', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
+    { c: '#f6dc98', tx: '#141414', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
+    { c: '#ec5f4e', tx: '#ffffff', p: [[-0.15, 2.92], [0.2, 2.98], [0.5, 2.9], [0.76, 2.86], [0.93, 2.5], [1.0, 1.7], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
   ],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
@@ -938,7 +938,7 @@ function initStory() {
   const ON_TOP = [0, 2, 5, 7]; // a, l, l (of flow), w: these lie over the line; l, f, o, . under it
   const mkHead = (top) => {
     const el = document.createElement('div'); el.className = `fhead${top ? ' fhead--top' : ''}`; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `<div class="fhead__l1">${FH.l1.split(' ').map((x) => `<b>${x}</b>`).join(' ')}</div><div class="fhead__l2">${letters(FH.l2)}</div><div class="fhead__items">${LOOPS.map((l) => `<span style="--c:${l.c}">${l.text}</span>`).join('')}</div>`;
+    el.innerHTML = `<div class="fhead__l1">${FH.l1.split(' ').map((x) => `<b>${x}</b>`).join(' ')}</div><div class="fhead__l2">${letters(FH.l2)}</div><div class="fhead__items">${LOOPS.map((l) => `<span style="--c:${l.c}">${l.text}</span>`).join('')}<span class="fhead__more">and all the other buzzwords</span></div>`;
     return el;
   };
   const fhB = mkHead(false), fhT = mkHead(true);
@@ -1517,11 +1517,11 @@ function initStory() {
       // and once past the clients, cream (the billboard's line)
       const e = at(iE), back = e + h * 11, run = (F) => [[f0 + h * 2.6, F.a], [n1 - h * 1.6, F.a], [n1 + h * 1.8, F.b], [n2 - h * 1.4, F.b], [n2 + h * 2.2, F.c], [e + h * 1.6, F.c]];
       const cr0 = pts[built.cDone].len + h, cr1 = cr0 + h * 6, held = Math.max(e + h * 1.6, cr0 - h * 5);
-      const col = ramp([[0, C.ink], [f0, C.ink], ...run(HUE), [held, HUE.c], [held + h * 2.5, TINT.a], [held + h * 4.5, C.blue], [Math.max(held + h * 4.5 + 1, cr0), C.blue], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#b3a7ea'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#f6f3fc']]);
+      const col = ramp([[0, C.ink], [f0, C.ink], ...run(HUE), [held, HUE.c], [held + h * 2.5, TINT.a], [held + h * 4.5, C.blue], [Math.max(held + h * 4.5 + 1, cr0), C.blue], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#b8a9dc'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#f6f3fc']]);
       colors = pts.map((p) => col(p.len));
       if (lac) {
         // each color leans a little towards a close neighbor over the curve of the body (the palette itself, never brighter)
-        const c2 = ramp([[0, C.ink], [f0, C.ink], ...run(TINT), [held, TINT.c], [held + h * 2.5, '#cfe0f2'], [held + h * 4.5, '#9ec3e6'], [Math.max(held + h * 4.5 + 1, cr0), '#9ec3e6'], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#e0d9f7'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#ffffff']]);
+        const c2 = ramp([[0, C.ink], [f0, C.ink], ...run(TINT), [held, TINT.c], [held + h * 2.5, '#cfe1f1'], [held + h * 4.5, '#8dbfe6'], [Math.max(held + h * 4.5 + 1, cr0), '#8dbfe6'], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#e2daf2'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#ffffff']]);
         const rgb = (s) => (s[0] === '#' ? [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255) : s.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255));
         // how much of an object the line is: flat next to the logo, lifting slightly through the story, full once it flows
         const depth = pts.map((p) => lerp(0.3 * smoother(clamp((p.len - u * 1.7) / (u * 1.6), 0, 1)), 1, smoother(clamp((p.len - f0 + h) / (h * 4), 0, 1))));
