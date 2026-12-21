@@ -637,7 +637,7 @@ const FLOW = (e, tall) => (tall ? [ // phones, upright tablets: the same ribbon,
  *  bottom right — that one goes on down to the clients.
  *  RIBBONS: flat scribbles in a few of our colours; on each one group of what we do slides along. */
 const FLOW3 = (tall, phone) => (tall ? {
-  main: phone ? [[0.2, 1.35], [0.45, 0.6], [0.64, 0.28], [0.84, 0.42, 'next'], [0.98, 0.95], [1.12, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
+  main: phone ? [[0.2, 1.42], [0.38, 1.12], [0.47, 0.85], [0.56, 0.5], [0.68, 0.28], [0.84, 0.42, 'next'], [0.98, 0.95], [1.12, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
     [-0.05, 1.5], [0.15, 1.72], [0.35, 1.98], [0.55, 1.95], [0.6, 1.7, 'next'], [0.52, 1.56], [0.46, 1.74], [0.56, 2.0], [0.8, 2.3], [1.0, 2.7], [1.15, 3.2]] : [[0.2, 1.35], [0.45, 0.6], [0.62, 0.3], [0.8, 0.7, 'next'], [0.95, 1.2], [1.15, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
     [-0.05, 1.5], [0.15, 1.72], [0.35, 1.98], [0.55, 1.95], [0.6, 1.7, 'next'], [0.52, 1.56], [0.46, 1.74], [0.56, 2.0], [0.8, 2.3], [1.0, 2.7], [1.15, 3.2]],
   ribbons: [
@@ -821,10 +821,8 @@ function initStory() {
     const flush = () => { if (run.length > 1) { const L = [], R = []; run.forEach((i) => { const a = pts[Math.max(0, i - 2)], b = pts[Math.min(pts.length - 1, i + 2)], tx = b.x - a.x, ty = b.y - a.y, tl = Math.hypot(tx, ty) || 1, r = nibA[i] || w / 2, nx = -ty / tl * r, ny = tx / tl * r, x = pts[i].x - cam, y = pts[i].y - camY; L.push(`${(x + nx).toFixed(1)} ${(y + ny).toFixed(1)}`); R.push(`${(x - nx).toFixed(1)} ${(y - ny).toFixed(1)}`); }); d += 'M' + L.join('L') + 'L' + R.reverse().join('L') + 'Z'; } run = []; };
     for (let i = 0; i <= n; i += (i + 3 > n && i < n ? n - i : 3)) { const x = pts[i].x - cam, y = pts[i].y - camY; if (x > -m && x < W + m && y > -m && y < H + m) run.push(i); else flush(); if (i === n) break; }
     flush();
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}' viewBox='0 0 ${W} ${H}'><path fill='black' d='${d || 'M0 0'}'/></svg>`;
-    const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-    giantW.style.webkitMaskImage = url; giantW.style.maskImage = url;
-    giantW.style.webkitMaskSize = giantW.style.maskSize = `${W}px ${H}px`;
+    // (round 44: a clip path, not a mask image — it applies in the same frame as the line, so nothing shakes on phones)
+    giantW.style.clipPath = d ? `path('${d}')` : 'inset(50%)';
   }
   function layGiants(gut) {
     const fit = (node, width, max) => { node.style.fontSize = '100px'; return Math.min(max || 1e9, (100 * width) / node.scrollWidth); };
@@ -955,7 +953,8 @@ function initStory() {
   let hb = null, fhK = '';
   function layHead(gut, fx, navB, shrink = 1) {
     const A = fhParts[0];
-    fhParts.forEach((P) => P.l2.classList.toggle('is-two', mob)); // (phones: all / flow. on two lines, so the word can be big)
+    fhParts.forEach((P) => { P.l2.classList.toggle('is-two', mob); P.l2.classList.toggle('is-ph', mob && W < 600); });
+    { const o = fhParts[1].ch[6]; o.classList.toggle('off', !(mob && W < 600)); o.classList.toggle('half', mob && W < 600); } // (round 44, phones: the line threads through the o — under its top, over its bottom) // (phones: all / flow. on two lines, so the word can be big)
     A.l2.style.fontSize = '100px';
     const ph = mob && W < 600;
     const f2 = Math.min((100 * (W - gut * 2)) / A.l2.scrollWidth * shrink, H * (ph ? 0.2 : mob ? 0.17 : 0.31));
@@ -966,19 +965,22 @@ function initStory() {
     const t1 = ph ? Math.max(navB + 30, H * 0.13) : mob ? Math.max(navB + 26, H * 0.16) : Math.max(navB + 24, H * 0.125);
     const t2 = ph ? t1 + h1 + f2 * 0.12 : mob ? t1 + h1 + Math.max(f2 * 0.5, 44) : t1 + h1 + f2 * 0.06;
     const tI = mob ? H * 0.94 - hi : H * 0.9 - hi;
+    // (phones: where the bold word must start so that 'flow.', its widest line, sits in the middle — the slant leans it right a little)
+    let cx2 = 0; if (ph) { const c = A.ch, a0 = c[4], a1 = c[c.length - 1]; cx2 = W / 2 - (a0.offsetLeft + a1.offsetLeft + a1.offsetWidth) / 2 - h2 * 0.176 * 0.24; }
     fhParts.forEach((P) => {
       P.l1.style.left = P.l2.style.left = `${Math.round(fx + gut)}px`;
+      if (ph) { P.l1.style.left = `${Math.round(fx + (W - A.l1.offsetWidth) / 2)}px`; P.l2.style.left = `${Math.round(fx + cx2)}px`; } // (round 44, phones: a centred poster — the slant's lean taken off the bold word)
       P.l1.style.top = `${Math.round(t1)}px`; P.l2.style.top = `${Math.round(t2)}px`;
       // the thinking / the craft / the execution: a credit block, like the small type in a poster's corner (desktop: top right, beside We make it; phones: bottom left)
       const tab = mob && W >= 600; // (tablets standing up: the credits sit right of 'all', as on the desktop — the poster reaches the bottom there)
-      P.it.style.left = `${Math.round(mob && !tab ? fx + gut : fx + W - gut - wI)}px`; P.it.style.top = `${Math.round(tab ? t1 + h1 + Math.max(0, (t2 - t1 - h1 - hi) * 0.55) : mob ? Math.min(H - hi - 16, Math.max(H * 0.93 - hi, t2 + h2 * 0.05 + h2 * 0.88 * 3.0 + 22)) : t1 + Math.max(0, (h1 - hi) / 2))}px`;
+      P.it.style.left = `${Math.round(ph ? fx + (W - wI) / 2 : mob && !tab ? fx + gut : fx + W - gut - wI)}px`; P.it.classList.toggle('is-ctr', ph); P.it.style.top = `${Math.round(tab ? t1 + h1 + Math.max(0, (t2 - t1 - h1 - hi) * 0.55) : mob ? Math.min(H - hi - 16, Math.max(H * 0.93 - hi, t2 + h2 * 0.05 + h2 * 0.88 * 3.0 + 22)) : t1 + Math.max(0, (h1 - hi) / 2))}px`;
     });
     // the bold word's ink, from its ascenders' tops to its baseline (the line's path is set in these units)
     if (ph && shrink === 1) { // (short phones: the word shrinks till the ribbons and the credits fit under it)
       const top = t1 + h1, need = t2 + h2 * 0.05 + h2 * 0.88 * 3.0 + 22 + hi - top, room = H - 18 - top;
       if (need > room) return layHead(gut, fx, navB, Math.max(0.7, room / need));
     }
-    hb = mob ? { x0: gut + f2 * 0.02, y0: t2 + h2 * 0.05, wd: wd2 - f2 * 0.06, h: h2 * 0.88 } : { x0: gut + f2 * 0.02, y0: t2 + h2 * 0.1, wd: wd2 - f2 * 0.06, h: h2 * 0.78 };
+    hb = mob ? { x0: (ph ? cx2 : gut) + f2 * 0.02, y0: t2 + h2 * 0.05, wd: wd2 - f2 * 0.06, h: h2 * 0.88 } : { x0: gut + f2 * 0.02, y0: t2 + h2 * 0.1, wd: wd2 - f2 * 0.06, h: h2 * 0.78 };
     fhK = '';
   }
 
@@ -1047,20 +1049,21 @@ function initStory() {
       const tgt = Math.max(0, ribbonsW.findIndex((q) => q.buz)), buzz = k === tgt;
       const one = groups[k % groups.length].join('  ·  ') + '  ·  ';
       let cyc = mctx.measureText(one.toLowerCase()).width + one.length * fs * 0.04;
-      if (buzz) { const bz = 'and all the other buzzwords', sep = '  ·  ', ws = groups[k % groups.length], parts = [];
-        const mw = (t, wt) => { mctx.font = `${wt} ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`; return mctx.measureText(t.toLowerCase()).width + t.length * fs * 0.04; };
-        const bw = (() => { mctx.font = `700 ${(fs * 1.08).toFixed(1)}px Unbounded, sans-serif`; return mctx.measureText(bz).width; })();
-        { const vis = Q.reduce((a2, q, j) => (j && q.x >= flowX && q.x <= flowX + W && q.y >= 0 && q.y <= H ? a2 + (len[j] - len[j - 1]) : a2), 0), room = Math.max(vis, W) * 0.92 - bw - mw(sep, 400);
-          let cur = []; ws.forEach((w2) => { cur.push(w2); if (mw(cur.join(sep) + sep, 400) >= room) { parts.push(cur.join(sep) + sep); cur = []; } }); if (cur.length) parts.push(cur.join(sep) + sep); } // (round 43: about once on the screen — the bold phrase after each stretch of words as long as the ribbon's part on the screen)
-        cyc = parts.reduce((a, t) => a + mw(t, 400) + bw + mw(sep, 400), 0); mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`;
-        const reps = Math.ceil((total + cyc) / cyc) + 1;
-        for (let q = 0; q < reps; q++) parts.forEach((t) => { tp.append(document.createTextNode(t)); const b = document.createElementNS(NS, 'tspan'); b.setAttribute('class', 'lanebuzz'); b.textContent = bz; tp.append(b, document.createTextNode(sep)); });
+      let fix = null;
+      if (buzz) { // (round 44: written once, and it stays in one place — this ribbon's words do not slide; the phrase sits a third of the way across the screen)
+        const bz = 'and all the other buzzwords', sep = '  ·  ', ws = groups[k % groups.length];
+        const mw = (t) => { mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`; return mctx.measureText(t.toLowerCase()).width + t.length * fs * 0.04; };
+        let P = 0; for (let j = 1; j < Q.length; j++) if (Q[j].x - flowX >= W * (mob ? 0.12 : 0.3) && Q[j].y >= 0 && Q[j].y <= H) { P = len[j]; break; }
+        let A = '', wi = ws.length; while (mw(A) < P + 40) { wi = (wi - 1 + ws.length) % ws.length; A = ws[wi] + sep + A; } // (only as many words before it as the screen needs: the measure stays exact)
+        const B = (ws.join(sep) + sep).repeat(Math.ceil(total / Math.max(1, mw(ws.join(sep) + sep))) + 1);
+        tp.append(document.createTextNode(A)); const b = document.createElementNS(NS, 'tspan'); b.setAttribute('class', 'lanebuzz'); b.textContent = bz; tp.append(b, document.createTextNode(sep + B));
+        fix = P - mw(A); cyc = 1;
       } else tp.textContent = one.repeat(Math.ceil((total + cyc) / cyc) + 1);
       // the light: around the pointer the flat ribbon turns into a tube, like the 3D line
       const tube = document.createElementNS(NS, 'g'); tube.setAttribute('mask', 'url(#laneLightM)'); tube.setAttribute('class', 'lanetube');
       tube.innerHTML = `<path d="${d}" stroke="#1d1446" stroke-opacity=".34" stroke-width="${lh.toFixed(1)}"/><path d="${d}" stroke="${r.c}" stroke-width="${(lh * 0.56).toFixed(1)}"/><path d="${d}" stroke="#fff" stroke-opacity=".6" stroke-width="${(lh * 0.14).toFixed(1)}" transform="translate(0 ${(-lh * 0.12).toFixed(1)})"/>`;
       laneG.append(path, text); // (round 12: the flat ribbons stay flat — only the 3D line answers the light)
-      lanes.push({ path, tube: [...tube.children], mpath: mask.firstChild, tp, total, cyc, v: 24 + k * 5, sh: k * 0.37, s0: a0 + span * (0.04 + k * 0.2), s1: a0 + span * (0.55 + k * 0.16) });
+      lanes.push({ path, tube: [...tube.children], mpath: mask.firstChild, tp, total, cyc, fix, v: 24 + k * 5, sh: k * 0.37, s0: a0 + span * (0.04 + k * 0.2), s1: a0 + span * (0.55 + k * 0.16) });
     });
     laneK = '';
   }
@@ -1074,7 +1077,7 @@ function initStory() {
       const f = smoother(c01((head - L.s0) / (L.s1 - L.s0))), k = (f * L.total).toFixed(1);
       if (L.dk !== k) { L.dk = k; const da = `${k} ${(L.total + 10).toFixed(0)}`; L.path.setAttribute('stroke-dasharray', da); L.mpath.setAttribute('stroke-dasharray', da); L.tube.forEach((t) => t.setAttribute('stroke-dasharray', da)); L.path.style.visibility = f > 0 ? 'visible' : 'hidden'; }
       // sliding along the ribbon, slowly, and a little faster while you scroll
-      const o = ((T * L.v + curL * 0.35 + L.sh * L.cyc) % L.cyc) - L.cyc;
+      const o = L.fix != null ? L.fix : ((T * L.v + curL * 0.35 + L.sh * L.cyc) % L.cyc) - L.cyc;
       L.tp.setAttribute('startOffset', o.toFixed(1));
     });
   }
@@ -1307,7 +1310,7 @@ function initStory() {
     start = { x: wr.right - sr.left + dx + 0.2 * cfs, y: base - sr.top + dy - mark.s / 2 };
     heading = { x: 1, y: 0 };
     const cue = says.find((s) => s.cue);
-    cue.el.style.left = `${Math.round((W - cue.el.offsetWidth) / 2)}px`; cue.el.style.top = `${H - 86}px`; // centred, a little up from the bottom
+    cue.el.style.left = `${Math.round((W - cue.el.offsetWidth) / 2 + (parseFloat(getComputedStyle(cue.el).marginLeft) ? -parseFloat(getComputedStyle(cue.el).marginLeft) : 0))}px`; cue.el.style.top = `${H - 86}px`; // centred (round 44: its negative margin had pulled it 14px left of the middle), a little up from the bottom
     const X = (x) => start.x + x * u;
     layGiants(gut);
     layHead(gut, X(FLOW_X), mob && !tab ? 70 : 88);

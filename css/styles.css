@@ -745,3 +745,12 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
   radial-gradient(80% 36% at 100% 18%, rgba(255,255,253,.95) 0%, rgba(250,250,248,.75) 42%, rgba(236,241,248,0) 100%),
   radial-gradient(110% 60% at 50% 84%, rgba(255,255,253,1) 0%, rgba(248,248,246,.85) 42%, rgba(236,241,248,0) 100%),
   linear-gradient(200deg, #9cc2e6 0%, #b6d2ec 28%, #d6e4f1 58%, #eef1f4 100%) !important; } }
+
+/* round 44: where the line runs under the sentences the letters are not white but our grey wall — as if see-through */
+.giants--w { color: var(--paper); -webkit-mask-image: none !important; mask-image: none !important; }
+/* round 44, phones: all flow as a centred poster — the bold word's lines centred, the credits a centred stack without the dashes */
+.fhead__l2.is-ph { text-align: center; }
+.fhead__items.is-ctr { align-items: center !important; }
+.fhead__items.is-ctr span::before { display: none !important; }
+.fhead--top .fhead__l2 i.half { clip-path: inset(0 0 37% 0); } /* (phones: only the o's top lies over the line) */
+.fhead__l2.is-ph i:first-child { margin-left: -.33em; } /* (phones: 'all' centred by eye — the slant leans it right) */
