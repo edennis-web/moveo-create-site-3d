@@ -41,9 +41,9 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* The circle site's colours: aqua → blue → violet → pink → peach. (Keep in sync with :root in styles.css.) */
 /* The line's own run of colors, all growing out of the blue: blue → a violet next to it → a cool pink (same family as the blue,
    no warm pink). HUE = the colors, TINT = the tint each one leans to over the curve of the body. The tags use them too. */
-const HUE = { a: '#3a74c4', b: '#ec5f4e', c: '#ef948d' }, TINT = { a: '#8dbfe6', b: '#f4aaa2', c: '#f6dc98' }; // version B's colours
+const HUE = { a: '#2e70c8', b: '#ee6650', c: '#eba0a4' }, TINT = { a: '#93c3e8', b: '#f5b3a7', c: '#f1d5dc' }; // version B's colours
 /* the palette, tuned for the airbrush: blue, violet, pink, orange (peach is now the orange; aqua became a pale lavender) */
-const C = { ink: '#141414', paper: '#ebe6df', aqua: '#8dbfe6', blue: '#3a74c4', violet: '#f6dc98', pink: '#ec5f4e', peach: '#ef948d' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
+const C = { ink: '#141414', paper: '#ece9e2', aqua: '#93c3e8', blue: '#2e70c8', violet: '#f4e2ad', pink: '#ee6650', peach: '#eba0a4' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
 const CREAM = '#f6f5f2';
 const PAL = { '#9b6bff': C.violet, '#ff9e6e': C.peach, '#ff5fa8': C.pink, '#4f6bff': C.blue, '#3ddbd0': C.aqua, '#111111': C.ink };
 
@@ -636,12 +636,17 @@ const FLOW = (e, tall) => (tall ? [ // phones, upright tablets: the same ribbon,
  *  'on') and comes in again from the left as a second 3D scribble, which loops through the word and leaves at the
  *  bottom right — that one goes on down to the clients.
  *  RIBBONS: flat scribbles in a few of our colours; on each one group of what we do slides along. */
-const FLOW3 = (tall) => (tall ? {
-  main: [[0.2, 1.35], [0.45, 0.6], [0.62, 0.3], [0.8, 0.7, 'next'], [0.95, 1.2], [1.15, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
+const FLOW3 = (tall, phone) => (tall ? {
+  main: phone ? [[0.2, 1.35], [0.45, 0.6], [0.64, 0.28], [0.84, 0.42, 'next'], [0.98, 0.95], [1.12, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
+    [-0.05, 1.5], [0.15, 1.72], [0.35, 1.98], [0.55, 1.95], [0.6, 1.7, 'next'], [0.52, 1.56], [0.46, 1.74], [0.56, 2.0], [0.8, 2.3], [1.0, 2.7], [1.15, 3.2]] : [[0.2, 1.35], [0.45, 0.6], [0.62, 0.3], [0.8, 0.7, 'next'], [0.95, 1.2], [1.15, 1.35], [1.45, 0.6], [1.5, -1.0], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.25, 1.45, 'on'],
     [-0.05, 1.5], [0.15, 1.72], [0.35, 1.98], [0.55, 1.95], [0.6, 1.7, 'next'], [0.52, 1.56], [0.46, 1.74], [0.56, 2.0], [0.8, 2.3], [1.0, 2.7], [1.15, 3.2]],
   ribbons: [
-    { c: '#8dbfe6', tx: '#141414', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
-    { c: '#ec5f4e', tx: '#ffffff', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
+    // (phones, round 34: nothing over the word: the powder runs in the gap above it, the red under the loop, and both
+    // turn away beyond the right edge)
+    phone ? { c: '#93c3e8', tx: '#141414', p: [[-0.15, -0.17], [0.3, -0.2], [0.7, -0.23], [1.0, -0.27], [1.2, -0.34], [1.45, -0.55]] }
+      : { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
+    phone ? { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.6], [0.3, 2.62], [0.7, 2.58], [0.95, 2.45], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
+      : { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
   ],
 } : {
   // (the flat ribbons go up and down; their ends lie far beyond the edges, and they fade as the camera leaves, so no
@@ -649,9 +654,9 @@ const FLOW3 = (tall) => (tall ? {
   main: [[0.14, 2.0], [0.3, 1.3], [0.46, 0.5], [0.6, 0.2], [0.74, 0.55], [0.86, 1.25, 'next'], [1.0, 1.7], [1.15, 1.85], [1.45, 1.2], [1.55, -0.5], [1.5, -2.5, 'off'], [0.5, -3.8], [-0.3, -3.0], [-0.22, 1.66, 'on'],
     [-0.04, 1.73], [0.2, 2.1], [0.42, 2.42], [0.62, 2.45], [0.75, 2.19], [0.73, 1.9], [0.65, 1.95], [0.67, 2.31, 'next'], [0.76, 2.66], [0.84, 2.98]],
   ribbons: [
-    { c: '#8dbfe6', tx: '#141414', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
-    { c: '#f6dc98', tx: '#141414', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
-    { c: '#ec5f4e', tx: '#ffffff', p: [[-0.15, 2.92], [0.2, 2.98], [0.5, 2.9], [0.76, 2.86], [0.93, 2.5], [1.0, 1.7], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
+    { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
+    { c: '#f4e2ad', tx: '#141414', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
+    { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.92], [0.2, 2.98], [0.5, 2.9], [0.76, 2.86], [0.93, 2.5], [1.0, 1.7], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
   ],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
@@ -809,7 +814,7 @@ function initStory() {
   const giantW = document.createElement('div'); giantW.className = 'giants giants--w'; giantW.setAttribute('aria-hidden', 'true');
   giantLayer.after(keep(giantW));
   giants.forEach((g) => { const c = g.el.cloneNode(true); giantW.append(c); const A = [g.el, ...g.el.querySelectorAll('*')], B = [c, ...c.querySelectorAll('*')]; g.pairs = A.map((a, i) => [a, B[i]]); });
-  const twin = (g) => g.pairs.forEach(([a, b]) => { if (b.style.cssText !== a.style.cssText) b.style.cssText = a.style.cssText; });
+  const twin = (g) => g.pairs.forEach(([a, b]) => { if (b.style.cssText !== a.style.cssText) b.style.cssText = a.style.cssText; if (b.className !== a.className) b.className = a.className; });
   let maskK = '';
   function lineMask(head) {
     const n = Math.min(pts.length - 1, Math.floor(head)), m = w * 3; let d = '', run = [];
@@ -826,17 +831,19 @@ function initStory() {
     giants.forEach((g) => {
       const big = g.kind === 'yet';
       // the bold word: across the screen (yet.: as tall as it can be, on the right)
-      const room = big ? (mob ? W - gut * 2 : W * 0.56) : W - gut * 2 - (g.kind === 'push' ? W * (mob ? 0.06 : 0.1) : 0);
-      const f2 = fit(g.l2, room, big ? H * (mob ? 0.42 : 0.66) : H * 0.4);
+      const two = mob && W < 600 && !big; // (phones: the bold words on two lines, poster size, so the line runs through them as on the desktop)
+      g.l2.classList.toggle('is-two', two);
+      const room = big ? (mob ? W - gut * 2 : W * 0.56) : W - gut * 2 - (g.kind === 'push' ? W * (mob ? (two ? 0.02 : 0.06) : 0.1) : 0);
+      const f2 = fit(g.l2, room, big ? H * (mob ? 0.42 : 0.66) : H * (two ? 0.19 : 0.4));
       g.l2.style.fontSize = `${f2.toFixed(1)}px`;
-      const f1 = fit(g.l1, mob ? W * 0.72 : W * (big ? 0.4 : 0.36)) * (g.l1.children.length > 1 ? 1 : 1);
-      g.l1.style.fontSize = `${Math.min(f1, f2 * 0.42).toFixed(1)}px`;
+      const f1 = fit(g.l1, mob ? W * (two ? 0.84 : 0.72) : W * (big ? 0.4 : 0.36)) * (g.l1.children.length > 1 ? 1 : 1);
+      g.l1.style.fontSize = `${Math.min(f1, f2 * (two ? 0.4 : 0.42), two ? 40 : 1e9).toFixed(1)}px`;
       const top1 = mob ? Math.max(96, H * 0.15) : Math.max(110, H * 0.17);
       const w1 = g.l1.offsetWidth, w2 = g.l2.offsetWidth, h2 = g.l2.offsetHeight;
       const right = (g.kind === 'push' || big) && !mob;
       g.l1.style.left = `${Math.round(right ? W - gut - w1 : gut)}px`; g.l1.style.top = `${Math.round(top1)}px`;
       g.l2.style.left = `${Math.round(gut)}px`;
-      g.l2.style.top = `${Math.round((big ? H * (mob ? 0.86 : 0.93) : H * (mob ? 0.74 : 0.84)) - h2)}px`;
+      g.l2.style.top = `${Math.round(two ? H * 0.625 - h2 * 0.32 : big && mob && W < 600 ? H * 0.64 - h2 * 0.42 : (big ? H * (mob ? 0.86 : 0.93) : H * (mob ? 0.74 : 0.84)) - h2)}px`;
       g.room = room - w2; // (the push: how far its letters can be pushed apart)
       const a = g.shape, D = (n) => `${Math.round(n)}px`;
       if (g.acc.classList.contains('acc--sun')) { const d = mob ? W * 0.9 : H * 0.66; Object.assign(a.style, { width: D(d), height: D(d), left: D(W - d * (mob ? 0.75 : 0.95) - (mob ? 0 : W * 0.04)), top: D(H * (mob ? 0.42 : 0.3)) }); }
@@ -950,20 +957,21 @@ function initStory() {
     const A = fhParts[0];
     fhParts.forEach((P) => P.l2.classList.toggle('is-two', mob)); // (phones: all / flow. on two lines, so the word can be big)
     A.l2.style.fontSize = '100px';
-    const f2 = Math.min((100 * (W - gut * 2)) / A.l2.scrollWidth, H * (mob ? 0.17 : 0.31));
-    const f1 = f2 * (mob ? 0.5 : 0.32), fi = mob ? clamp(W * 0.042, 14, 18) : clamp(f2 * 0.1, 16, 24);
+    const ph = mob && W < 600;
+    const f2 = Math.min((100 * (W - gut * 2)) / A.l2.scrollWidth * (ph ? 0.94 : 1), H * (mob ? 0.17 : 0.31));
+    const f1 = f2 * (ph ? 0.4 : mob ? 0.5 : 0.32), fi = mob ? clamp(W * 0.042, 14, 18) : clamp(f2 * 0.1, 16, 24);
     fhParts.forEach((P) => { P.l2.style.fontSize = `${f2.toFixed(1)}px`; P.l1.style.fontSize = `${f1.toFixed(1)}px`; P.it.style.fontSize = `${fi.toFixed(1)}px`; P.it.classList.toggle('is-col', mob && W < 600); P.it.style.width = ''; });
     if (A.l1.offsetWidth > W - gut * 2) { const k = (W - gut * 2) / A.l1.offsetWidth; fhParts.forEach((P) => { P.l1.style.fontSize = `${(f1 * k).toFixed(1)}px`; }); }
     const h1 = A.l1.offsetHeight, h2 = A.l2.offsetHeight, wd2 = A.l2.offsetWidth, hi = A.it.offsetHeight, wI = A.it.offsetWidth;
-    const t1 = mob ? Math.max(navB + 26, H * 0.16) : Math.max(navB + 24, H * 0.125);
-    const t2 = mob ? t1 + h1 + Math.max(f2 * 0.5, 44) : t1 + h1 + f2 * 0.06;
+    const t1 = ph ? Math.max(navB + 30, H * 0.13) : mob ? Math.max(navB + 26, H * 0.16) : Math.max(navB + 24, H * 0.125);
+    const t2 = ph ? t1 + h1 + Math.max(f2 * 0.55, 52) : mob ? t1 + h1 + Math.max(f2 * 0.5, 44) : t1 + h1 + f2 * 0.06;
     const tI = mob ? H * 0.94 - hi : H * 0.9 - hi;
     fhParts.forEach((P) => {
       P.l1.style.left = P.l2.style.left = `${Math.round(fx + gut)}px`;
       P.l1.style.top = `${Math.round(t1)}px`; P.l2.style.top = `${Math.round(t2)}px`;
       // the thinking / the craft / the execution: a credit block, like the small type in a poster's corner (desktop: top right, beside We make it; phones: bottom left)
       const tab = mob && W >= 600; // (tablets standing up: the credits sit right of 'all', as on the desktop — the poster reaches the bottom there)
-      P.it.style.left = `${Math.round(mob && !tab ? fx + gut : fx + W - gut - wI)}px`; P.it.style.top = `${Math.round(tab ? t1 + h1 + Math.max(0, (t2 - t1 - h1 - hi) * 0.55) : mob ? Math.min(H - hi - 16, Math.max(H * 0.93 - hi, t2 + h2 * 0.05 + h2 * 0.88 * 2.22 + 26)) : t1 + Math.max(0, (h1 - hi) / 2))}px`;
+      P.it.style.left = `${Math.round(mob && !tab ? fx + gut : fx + W - gut - wI)}px`; P.it.style.top = `${Math.round(tab ? t1 + h1 + Math.max(0, (t2 - t1 - h1 - hi) * 0.55) : mob ? Math.min(H - hi - 16, Math.max(H * 0.93 - hi, t2 + h2 * 0.05 + h2 * 0.88 * 2.6 + 28)) : t1 + Math.max(0, (h1 - hi) / 2))}px`;
     });
     // the bold word's ink, from its ascenders' tops to its baseline (the line's path is set in these units)
     hb = mob ? { x0: gut + f2 * 0.02, y0: t2 + h2 * 0.05, wd: wd2 - f2 * 0.06, h: h2 * 0.88 } : { x0: gut + f2 * 0.02, y0: t2 + h2 * 0.1, wd: wd2 - f2 * 0.06, h: h2 * 0.78 };
@@ -1228,7 +1236,7 @@ function initStory() {
     u = Math.min(H, W * 1.25); // on portrait phones the world follows the width, so shapes stay round
     const Y0 = (y) => H / 2 + (y - 0.5) * u;
     // the caption place: top left, a little below the nav; its depth is the tallest caption
-    const gut = mob && !tab ? 20 : Math.max(24, W * 0.045);
+    const gut = mob && !tab ? 26 : Math.max(24, W * 0.045);
     capTop = Math.round(mob ? Math.max(84, H * 0.14) : Math.max(104, H * 0.19));
     let capH = 0;
     says.forEach((s) => {
@@ -1360,7 +1368,7 @@ function initStory() {
       let offA = 0, offB = 0; const iF = D.length, tall = W < H, fy0 = tall ? lineLimit : 0, fsx = W / (tall ? 375 : 1280), fsy = tall ? (H - lineLimit - 24) / 580 : H / 800;
       flowX = X(FLOW_X);
       put([[flowX + W * 0.01, Y(0.726)]]);
-      const FL3 = FLOW3(tall), fp = ([fx, fy]) => [flowX + fx * W, hb.y0 + fy * hb.h];
+      const FL3 = FLOW3(tall, mob && W < 600), fp = ([fx, fy]) => [flowX + fx * W, hb.y0 + fy * hb.h];
       FL3.main.forEach((q) => { if (q[2] === 'off') offA = D.length; if (q[2] === 'on') offB = D.length; put([fp(q)], q[2] === 'next' ? 'next' : null); });
       ribbonsW = FL3.ribbons.map((r) => ({ ...r, P: smoothPath(r.p.map(fp), w, 3, Math.max(12, Math.min(W, H) * 0.02)) }));
       // VERSION E round 7 — no basket: the capabilities run on the strands through the poster; from there the line goes
@@ -1521,7 +1529,7 @@ function initStory() {
       colors = pts.map((p) => col(p.len));
       if (lac) {
         // each color leans a little towards a close neighbor over the curve of the body (the palette itself, never brighter)
-        const c2 = ramp([[0, C.ink], [f0, C.ink], ...run(TINT), [held, TINT.c], [held + h * 2.5, '#cfe1f1'], [held + h * 4.5, '#8dbfe6'], [Math.max(held + h * 4.5 + 1, cr0), '#8dbfe6'], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#e2daf2'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#ffffff']]);
+        const c2 = ramp([[0, C.ink], [f0, C.ink], ...run(TINT), [held, TINT.c], [held + h * 2.5, '#cfe1f1'], [held + h * 4.5, '#93c3e8'], [Math.max(held + h * 4.5 + 1, cr0), '#93c3e8'], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#e2daf2'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#ffffff']]);
         const rgb = (s) => (s[0] === '#' ? [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255) : s.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255));
         // how much of an object the line is: flat next to the logo, lifting slightly through the story, full once it flows
         const depth = pts.map((p) => lerp(0.3 * smoother(clamp((p.len - u * 1.7) / (u * 1.6), 0, 1)), 1, smoother(clamp((p.len - f0 + h) / (h * 4), 0, 1))));
