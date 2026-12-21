@@ -733,3 +733,15 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 
 /* round 36: "and all the other buzzwords" on the yellow ribbon: the display face, bold */
 .lanetext .lanebuzz { font-family: var(--display); font-weight: 700; font-size: 1.08em; letter-spacing: -.01em; text-transform: none; }
+
+/* round 41: the contact — more white light, less blue: two big white lights, the blue only a soft tint at the top-left edge */
+.sc--end { background:
+  radial-gradient(48% 70% at 100% 42%, rgba(255,255,253,1) 0%, rgba(250,250,248,.82) 40%, rgba(236,241,248,0) 100%),
+  radial-gradient(70% 72% at 32% 82%, rgba(255,255,253,1) 0%, rgba(248,248,246,.85) 42%, rgba(236,241,248,0) 100%),
+  linear-gradient(220deg, #9cc2e6 0%, #b6d2ec 26%, #d2e2f1 52%, #e8eef4 78%, #f3f4f4 100%) !important; }
+.sc--end b:nth-child(1) { background: radial-gradient(closest-side, rgba(110,164,218,.28), rgba(110,164,218,0)) !important; }
+.sc--end b:nth-child(3) { background: radial-gradient(closest-side, rgba(255,255,255,.5), rgba(255,255,255,0)) !important; }
+@media (max-width: 760px) { .sc--end { background:
+  radial-gradient(80% 36% at 100% 18%, rgba(255,255,253,.95) 0%, rgba(250,250,248,.75) 42%, rgba(236,241,248,0) 100%),
+  radial-gradient(110% 60% at 50% 84%, rgba(255,255,253,1) 0%, rgba(248,248,246,.85) 42%, rgba(236,241,248,0) 100%),
+  linear-gradient(200deg, #9cc2e6 0%, #b6d2ec 28%, #d6e4f1 58%, #eef1f4 100%) !important; } }
