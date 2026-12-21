@@ -645,9 +645,9 @@ const FLOW3 = (tall, phone) => (tall ? {
   ribbons: [
     // (phones, round 34: nothing over the word: the powder runs in the gap above it, the red under the loop, and both
     // turn away beyond the right edge)
-    phone ? { c: '#1b2c66', tx: '#f7f3e6', p: [[-0.15, 2.96], [0.3, 2.93], [0.7, 2.88], [1.0, 2.83], [1.2, 2.79]] }
+    phone ? { c: '#1b2c66', tx: '#f7f3e6', p: [[-0.15, 2.72], [0.3, 2.68], [0.7, 2.62], [1.0, 2.57], [1.2, 2.53]] }
       : { c: '#8ec4ec', tx: '#17243f', p: [[-0.15, 1.22], [0.3, 1.17], [0.66, 1.1], [0.9, 1.0], [1.03, 0.7], [1.1, -0.2], [1.2, -2.2]] }, // (round 45, tablets: under the word, never across it)
-    phone ? { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.7], [0.3, 2.67], [0.7, 2.62], [1.0, 2.57], [1.2, 2.53]] }
+    phone ? { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.93], [0.3, 2.89], [0.7, 2.83], [1.0, 2.78], [1.2, 2.74]] }
       : { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
   ],
 } : {
@@ -972,8 +972,8 @@ function initStory() {
     { const o = fhParts[1].ch[6]; o.classList.toggle('off', !(mob && W < 600)); o.classList.toggle('half', mob && W < 600); } // (round 44, phones: the line threads through the o — under its top, over its bottom) // (phones: all / flow. on two lines, so the word can be big)
     A.l2.style.fontSize = '100px';
     const ph = mob && W < 600;
-    const f2 = Math.min((100 * (W - gut * 2)) / A.l2.scrollWidth * shrink, H * (ph ? 0.2 : mob ? 0.17 : 0.31));
-    const f1 = f2 * (ph ? 0.4 : mob ? 0.5 : 0.32), fi = ph ? clamp(W * 0.048, 15, 19) : mob ? clamp(W * 0.042, 14, 18) : clamp(f2 * 0.1, 16, 24);
+    const f2 = Math.min((100 * (W - gut * (ph ? 1.3 : 2))) / A.l2.scrollWidth * shrink, H * (ph ? 0.2 : mob ? 0.17 : 0.31));
+    const f1 = f2 * (ph ? 0.27 : mob ? 0.5 : 0.32), fi = ph ? clamp(W * 0.048, 15, 19) : mob ? clamp(W * 0.042, 14, 18) : clamp(f2 * 0.1, 16, 24);
     fhParts.forEach((P) => { P.l2.style.fontSize = `${f2.toFixed(1)}px`; P.l1.style.fontSize = `${f1.toFixed(1)}px`; P.it.style.fontSize = `${fi.toFixed(1)}px`; P.it.classList.toggle('is-col', mob && W < 600); P.it.style.width = ''; });
     if (A.l1.offsetWidth > W - gut * 2) { const k = (W - gut * 2) / A.l1.offsetWidth; fhParts.forEach((P) => { P.l1.style.fontSize = `${(f1 * k).toFixed(1)}px`; }); }
     const h1 = A.l1.offsetHeight, h2 = A.l2.offsetHeight, wd2 = A.l2.offsetWidth, hi = A.it.offsetHeight, wI = A.it.offsetWidth;
@@ -1044,7 +1044,7 @@ function initStory() {
     { const R = Math.max(W, H) * 0.3;
       laneDefs.insertAdjacentHTML('beforeend', `<radialGradient id="laneLightG" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R.toFixed(0)}"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="laneLightM" maskUnits="userSpaceOnUse" x="${(-W).toFixed(0)}" y="${(-H * 2).toFixed(0)}" width="${(worldW + W * 2).toFixed(0)}" height="${(worldH + H * 4).toFixed(0)}"><rect x="${(-W).toFixed(0)}" y="${(-H * 2).toFixed(0)}" width="${(worldW + W * 2).toFixed(0)}" height="${(worldH + H * 4).toFixed(0)}" fill="url(#laneLightG)"/></mask>`);
       laneLightG = laneDefs.querySelector('#laneLightG'); laneLightR = laneDefs.querySelector('#laneLightM rect'); }
-    const lh = mob ? clamp(W * 0.044, 14, 18) : clamp(w * 0.95, 18, 30), fs = lh * (mob ? 0.56 : 0.5);
+    const lh = mob ? (W < 600 ? clamp(W * 0.052, 15, 22) : clamp(W * 0.044, 14, 18)) : clamp(w * 0.95, 18, 30), fs = lh * (mob ? 0.56 : 0.5);
     const n = ribbonsW.length, groups = n >= 4 ? CAPS.map((g) => g.words) : n === 3 ? [CAPS[0].words, CAPS[1].words, CAPS[2].words.concat(CAPS[3].words)] : [CAPS[0].words.concat(CAPS[1].words), CAPS[2].words.concat(CAPS[3].words)];
     mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`;
     // they come in one after another while the second 3D scribble is written
@@ -1065,20 +1065,24 @@ function initStory() {
       const one = groups[k % groups.length].join('  ·  ') + '  ·  ';
       let cyc = mctx.measureText(one.toLowerCase()).width + one.length * fs * 0.04;
       let fix = null;
-      if (buzz) { // (round 44: written once, and it stays in one place — this ribbon's words do not slide; the phrase sits a third of the way across the screen)
+      if (buzz) { // (round 48: this ribbon slides too — the bold phrase rides along it once per stretch, never twice on the screen)
         const bz = 'and all the other buzzwords', sep = '  ·  ', ws = groups[k % groups.length];
         const mw = (t) => { mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`; return mctx.measureText(t.toLowerCase()).width + t.length * fs * 0.04; };
-        let P = 0; for (let j = 1; j < Q.length; j++) if (Q[j].x - flowX >= W * (mob ? 0.12 : 0.3) && Q[j].y >= 0 && Q[j].y <= H) { P = len[j]; break; }
-        let A = '', wi = ws.length; while (mw(A) < P + 40) { wi = (wi - 1 + ws.length) % ws.length; A = ws[wi] + sep + A; } // (only as many words before it as the screen needs: the measure stays exact)
-        const B = (ws.join(sep) + sep).repeat(Math.ceil(total / Math.max(1, mw(ws.join(sep) + sep))) + 1);
-        tp.append(document.createTextNode(A)); const b = document.createElementNS(NS, 'tspan'); b.setAttribute('class', 'lanebuzz'); b.textContent = bz; tp.append(b, document.createTextNode(sep + B));
-        fix = P - mw(A); cyc = 1;
+        mctx.font = `700 ${(fs * 1.08).toFixed(1)}px "Unbounded", system-ui, sans-serif`; const bw = mctx.measureText(bz).width - bz.length * fs * 0.0108;
+        let vis = 0, P = -1; for (let j = 1; j < Q.length; j++) { const x = Q[j].x - flowX; if (x >= 0 && x <= W && Q[j].y >= 0 && Q[j].y <= H) { vis += len[j] - len[j - 1]; if (P < 0 && x >= W * (mob ? 0.08 : 0.3)) P = len[j]; } }
+        if (P < 0) P = 0;
+        let A = '', wi = 0; while (mw(A) + bw < Math.max(vis, W) * 1.3 + 60) { A += ws[wi % ws.length] + sep; wi++; } // (one stretch = just longer than the ribbon on the screen)
+        const unit = () => { const u = document.createElementNS(NS, 'tspan'); u.append(document.createTextNode(A)); const b = document.createElementNS(NS, 'tspan'); b.setAttribute('class', 'lanebuzz'); b.textContent = bz; u.append(b, document.createTextNode(sep)); return u; };
+        cyc = mw(A) + bw + mw(sep);
+        const nU = Math.ceil((total + cyc) / cyc) + 1; let first = null;
+        for (let u = 0; u < nU; u++) { const e = unit(); if (!u) first = e; tp.append(e); }
+        fix = { first, ph: (((P - mw(A)) % cyc) + cyc) % cyc }; // (phase: at rest, first arrival puts the phrase where it stood before)
       } else tp.textContent = one.repeat(Math.ceil((total + cyc) / cyc) + 1);
       // the light: around the pointer the flat ribbon turns into a tube, like the 3D line
       const tube = document.createElementNS(NS, 'g'); tube.setAttribute('mask', 'url(#laneLightM)'); tube.setAttribute('class', 'lanetube');
       tube.innerHTML = `<path d="${d}" stroke="#1d1446" stroke-opacity=".34" stroke-width="${lh.toFixed(1)}"/><path d="${d}" stroke="${r.c}" stroke-width="${(lh * 0.56).toFixed(1)}"/><path d="${d}" stroke="#fff" stroke-opacity=".6" stroke-width="${(lh * 0.14).toFixed(1)}" transform="translate(0 ${(-lh * 0.12).toFixed(1)})"/>`;
       laneG.append(path, text); // (round 12: the flat ribbons stay flat — only the 3D line answers the light)
-      lanes.push({ path, tube: [...tube.children], mpath: mask.firstChild, tp, total, cyc, fix, v: 24 + k * 5, sh: k * 0.37, s0: a0 + span * (0.04 + k * 0.2), s1: a0 + span * (0.55 + k * 0.16) });
+      lanes.push({ path, tube: [...tube.children], mpath: mask.firstChild, tp, total, cyc, unit: fix && fix.first, sh: fix ? fix.ph / Math.max(1, cyc) : k * 0.37, v: (fix ? 20 : 24) + k * 5, s0: a0 + span * (0.04 + k * 0.2), s1: a0 + span * (0.55 + k * 0.16) });
     });
     laneK = '';
   }
@@ -1092,7 +1096,8 @@ function initStory() {
       const f = smoother(c01((head - L.s0) / (L.s1 - L.s0))), k = (f * L.total).toFixed(1);
       if (L.dk !== k) { L.dk = k; const da = `${k} ${(L.total + 10).toFixed(0)}`; L.path.setAttribute('stroke-dasharray', da); L.mpath.setAttribute('stroke-dasharray', da); L.tube.forEach((t) => t.setAttribute('stroke-dasharray', da)); L.path.style.visibility = f > 0 ? 'visible' : 'hidden'; }
       // sliding along the ribbon, slowly, and a little faster while you scroll
-      const o = L.fix != null ? L.fix : ((T * L.v + curL * 0.35 + L.sh * L.cyc) % L.cyc) - L.cyc;
+      if (L.unit && !L.cm) { const m = L.unit.getComputedTextLength ? L.unit.getComputedTextLength() : 0; if (m > 20) { L.cyc = m; L.cm = 1; } } // (the real width once it is drawn)
+      const o = ((T * L.v + curL * 0.35 + L.sh * L.cyc) % L.cyc) - L.cyc;
       L.tp.setAttribute('startOffset', o.toFixed(1));
     });
   }
