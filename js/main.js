@@ -642,18 +642,18 @@ const FLOW = (e, tall) => (tall ? [ // phones, upright tablets: the same ribbon,
  * word two hand-drawn bands, red and yellow, wobble and cross (the yellow comes in high on the left, over the line), with
  * what we do on them. Units as before: x in screen widths, y in the word's ink (0 its top, 1 its baseline). */
 const FLOW3 = (tall, phone) => (tall ? {
-  main: [[-0.3, 1.4], [0.05, 1.02], [0.25, 0.62], [0.45, 0.42], [0.62, 0.6], [0.73, 0.98], [0.75, 1.3], [0.68, 1.5], [0.58, 1.48], [0.55, 1.3], [0.64, 1.14], [0.8, 1.1, 'next'], [0.95, 0.95], [1.15, 0.6], [1.4, 0.3], [1.5, -0.4], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.3, 4.4, 'on'],
+  main: [[-0.3, 1.4], [0.05, 1.02], [0.25, 0.62], [0.45, 0.42], [0.6, 0.6], [0.67, 0.88], [0.73, 1.16], [0.79, 1.42], [0.87, 1.52], [0.95, 1.4], [0.94, 1.17], [0.87, 1.05], [0.78, 1.09], [0.76, 1.3], [0.84, 1.5], [0.96, 1.6, 'next'], [1.1, 1.45], [1.3, 1.0], [1.4, 0.3], [1.5, -0.4], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.3, 4.4, 'on'],
     [0, 4.5], [0.3, 4.62], [0.55, 4.65], [0.62, 4.5, 'next'], [0.55, 4.4], [0.5, 4.56], [0.7, 4.8], [1.0, 5.05], [1.15, 5.25]],
   ribbons: [
-    { c: '#ee6650', tx: '#fff', p: [[-0.15, 1.78], [0.2, 1.64], [0.45, 1.84], [0.7, 1.66], [0.95, 1.86], [1.2, 1.76]] },
-    { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 0.55], [0.02, 1.0], [0.12, 1.62], [0.3, 2.06], [0.55, 1.92], [0.8, 2.1], [1.0, 1.97], [1.2, 2.06]] },
+    { c: '#ee6650', tx: '#fff', p: [[-0.15, 1.92], [0.2, 1.78], [0.45, 1.98], [0.7, 1.8], [0.95, 2.0], [1.2, 1.9]] },
+    { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 0.55], [0.02, 1.0], [0.12, 1.7], [0.3, 2.2], [0.55, 2.06], [0.8, 2.24], [1.0, 2.11], [1.2, 2.2]] },
   ],
 } : {
-  main: [[-0.2, 1.32], [0.05, 1.05], [0.2, 0.74], [0.35, 0.46], [0.5, 0.38], [0.62, 0.56], [0.7, 0.92], [0.73, 1.28], [0.68, 1.56], [0.59, 1.6], [0.54, 1.4], [0.61, 1.18], [0.76, 1.12, 'next'], [0.9, 1.0], [1.05, 0.7], [1.2, 0.45], [1.45, 0.3], [1.55, -0.5], [1.5, -2.5, 'off'], [0.5, -3.8], [-0.3, -3.0], [-0.22, 3.9, 'on'],
-    [0, 4.0], [0.3, 4.2], [0.55, 4.35], [0.62, 4.2, 'next'], [0.55, 4.1], [0.52, 4.3], [0.7, 4.55], [0.84, 4.85]],
+  main: [[-0.3, 2.05], [-0.08, 1.62], [0.1, 1.1], [0.24, 0.7], [0.36, 0.46], [0.5, 0.4], [0.6, 0.58], [0.68, 0.95], [0.74, 1.35], [0.79, 1.66], [0.86, 1.76], [0.92, 1.58], [0.915, 1.22], [0.87, 0.98], [0.8, 0.98], [0.765, 1.24], [0.8, 1.56], [0.88, 1.8], [1.0, 1.86, 'next'], [1.15, 1.6], [1.3, 1.1], [1.45, 0.4], [1.55, -0.5], [1.5, -2.5, 'off'], [0.5, -3.8], [-0.3, -3.0], [-0.22, 3.36, 'on'],
+    [-0.04, 3.43], [0.2, 3.80], [0.42, 4.12], [0.62, 4.15], [0.75, 3.89], [0.73, 3.60], [0.65, 3.65], [0.67, 4.01, 'next'], [0.76, 4.36], [0.84, 4.68]],
   ribbons: [
-    { c: '#ee6650', tx: '#fff', p: [[-0.15, 1.9], [0.08, 1.76], [0.22, 1.94], [0.38, 1.74], [0.55, 1.88], [0.68, 2.08], [0.82, 1.86], [0.95, 1.72], [1.1, 1.9], [1.3, 1.8]] },
-    { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 0.6], [0.0, 0.98], [0.1, 1.55], [0.2, 1.95], [0.35, 2.2], [0.5, 2.04], [0.62, 1.94], [0.78, 2.18], [0.92, 2.3], [1.05, 2.12], [1.3, 2.22]] },
+    { c: '#ee6650', tx: '#fff', p: [[-0.15, 2.08], [0.08, 1.94], [0.22, 2.12], [0.38, 1.92], [0.55, 2.06], [0.68, 2.26], [0.82, 2.04], [0.95, 1.9], [1.1, 2.08], [1.3, 1.98]] },
+    { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 0.6], [0.0, 0.98], [0.1, 1.55], [0.2, 2.05], [0.35, 2.36], [0.5, 2.2], [0.62, 2.1], [0.78, 2.34], [0.92, 2.46], [1.05, 2.28], [1.3, 2.38]] },
   ],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
@@ -812,7 +812,7 @@ function initStory() {
   giantLayer.after(keep(giantW));
   giants.forEach((g) => { const c = g.el.cloneNode(true); giantW.append(c); const A = [g.el, ...g.el.querySelectorAll('*')], B = [c, ...c.querySelectorAll('*')]; g.pairs = A.map((a, i) => [a, B[i]]); });
   const twin = (g) => g.pairs.forEach(([a, b]) => { if (b.style.cssText !== a.style.cssText) b.style.cssText = a.style.cssText; if (b.className !== a.className) b.className = a.className; });
-  let maskK = '', squeeze = null; // (round 53: the push squeezes the word AND its stretch of line to the left, then lets go)
+  let maskK = '', squeeze = null, cut = null; // (round 53: the push squeezes the word AND its stretch of line to the left, then lets go)
   const sqX = (x) => (!squeeze || x <= squeeze.x0 ? x : x < squeeze.x1 ? squeeze.x0 + (x - squeeze.x0) * squeeze.k : x - (squeeze.x1 - squeeze.x0) * (1 - squeeze.k));
   function lineMask(head) {
     const n = Math.min(pts.length - 1, Math.floor(head)), m = w * 3; let d = '', run = [];
@@ -891,8 +891,8 @@ function initStory() {
       if (!FIELDS && g.kind === 'launch') { // (round 52: a soft sunrise behind "to launch.", sprayed like the line — yellow at its heart, a coral rim)
         const L2 = parseFloat(g.l2.style.left), T2 = parseFloat(g.l2.style.top), sp = g.ch.findIndex((c) => c.classList.contains('sp')), la = g.ch.slice(sp + 1).filter((c) => c.offsetWidth > 0);
         const lx0 = la[0].offsetLeft, lx1 = la[la.length - 1].offsetLeft + la[la.length - 1].offsetWidth, ly1 = la[0].offsetTop + la[0].offsetHeight, lw = lx1 - lx0; // (round 53: behind "launch." alone)
-        const rx = Math.max(lw * 0.6, W * (mob ? 0.55 : 0.3)), ry = Math.min(H * 0.6, rx * (mob ? 1.25 : 0.95));
-        const cx = L2 + lx0 + lw * 0.5, cy = T2 + ly1 * 1.0, k = `${Math.round(rx)}|${Math.round(ry)}`;
+        const rx = Math.max(lw * 0.45, W * (mob ? 0.42 : 0.22)), ry = Math.min(H * 0.5, rx * (mob ? 1.1 : 0.85)); // (round 55: smaller)
+        const cx = L2 + lx0 + lw * 0.5, cy = T2 + ly1 * 1.3, k = `${Math.round(rx)}|${Math.round(ry)}`;
         Object.assign(a.style, { left: D(cx - rx), top: D(cy - ry), width: D(rx * 2), height: D(ry * 2), borderRadius: '0' });
         if (g.dawnK !== k) { g.dawnK = k; a.style.setProperty('background', `url(${dawnImg(Math.round(rx * 2), Math.round(ry * 2))}) center / 100% 100% no-repeat`, 'important'); }
       }
@@ -953,12 +953,14 @@ function initStory() {
         }
       }
       // round 7: the sentence enters by time once its scene is reached — the light line, a short pause, then the bold word
-      g.tE = g.tE || (0.54 + g.ws.length * 0.08 + g.ch.length * 0.055 + 0.42 + 0.05 + (g.kind === 'launch' ? 1.4 : g.kind === 'yet' ? 1.6 : g.kind === 'push' ? 0.6 : 0));
+      g.tE = g.tE || (0.54 + g.ws.length * 0.08 + g.ch.length * 0.055 + 0.42 + 0.05 + (g.kind === 'launch' ? 1.4 : g.kind === 'yet' ? 1.6 : g.kind === 'push' ? 2.1 : 0));
       g.tt = reduced ? (vin > 0.6 ? g.tE : 0) : clamp((g.tt || 0) + (on && vin > 0.6 ? dt : -dt * 4), 0, g.tE);
       const key = `${off.toFixed(1)}|${camY.toFixed(1)}|${on}|${g.tt.toFixed(3)}`; if (key === g.k) return; g.k = key;
       const tr = `translate3d(${(off * 0.12).toFixed(1)}px,${(-camY).toFixed(1)}px,0)`;
       g.el.style.transform = tr; g.el.style.opacity = on ? 1 : 0;
-      if (!on) { if (g.kind === 'push' && squeeze) squeeze = null; twin(g); return; }
+      const setCut = (x) => { if (x == null) { if (cut) { cut = null; giantW.style.maskImage = giantW.style.webkitMaskImage = ''; } return; } cut = { x, s: 40 }; const m = `linear-gradient(90deg, #000 ${(x - 40).toFixed(1)}px, transparent ${x.toFixed(1)}px)`; giantW.style.maskImage = giantW.style.webkitMaskImage = m; };
+      // (round 55: the line runs on as usual out of launch, and waits at the push screen's left edge until the word has been pushed open)
+      if (!on) { if (g.kind === 'push') { squeeze = null; setCut(!reduced && off > 0 && off < W * 1.3 ? off : null); } twin(g); return; }
       const n = g.ch.length, a = g.shape, k = g.kind;
       // the light line: word by word
       g.ws.forEach((wd, j) => {
@@ -969,10 +971,12 @@ function initStory() {
       // (round 53) push: the word comes in squeezed as tight as it goes against its left edge — and the stretch of line
       // through it with it — then both spring open to the right, a touch past, and settle: a shove
       if (k === 'push') {
-        const t0 = 0.42 + g.ws.length * 0.08 + 0.12, rel = c01((g.tt - t0 - 0.55) / 0.75), K0 = 0.16;
+        // (round 55: only the word is squeezed — to a sliver you can't read; the line waits, and opens after the word has)
+        const t0 = 0.42 + g.ws.length * 0.08 + 0.12, rel = c01((g.tt - t0 - 0.95) / 0.8), K0 = 0.012;
         g.sqK = reduced ? 1 : K0 + (1 - K0) * BACK(rel);
-        const x0 = parseFloat(g.l2.style.left) + off * 0.12;
-        squeeze = g.sqK < 0.999 || g.sqK > 1.001 ? { x0, x1: x0 + (g.w2 || 0), k: g.sqK } : null;
+        const x0 = parseFloat(g.l2.style.left) + off * 0.12, rv = reduced ? 1 : E3(c01((g.tt - t0 - 1.5) / 1.0));
+        squeeze = null;
+        const Lx = Math.max(off, 0); setCut(rv < 1 ? Lx + rv * (W * 1.15 - Lx) : null);
       }
       // the bold word: letter by letter
       g.ch.forEach((c, i) => {
@@ -985,7 +989,7 @@ function initStory() {
           const to = E3(c01(out * 2.6 - 0.35 - i * 0.09)); op = Math.min(1, p0 * 3);
           tf = `translateX(${(cx * (kk - 1) + to * W * 1.1).toFixed(1)}px) scaleX(${kk.toFixed(3)})`; }
         if (k === 'yet') { const to = E3(c01(out * 2.2 - 0.3 - i * 0.08)); const sp = g.ch.findIndex((q) => q.classList.contains('sp')), tN = 0.42 + g.ws.length * 0.08 + 0.12 + n * 0.055 + 0.45;
-          const beat = i > sp && sp >= 0 ? 0.16 * Math.abs(Math.sin(Math.PI * 2 * c01((g.tt - tN) / 1.3))) : 0; // (round 53: "now." grows and shrinks back, twice)
+          const beat = i > sp && sp >= 0 ? 0.16 * Math.sin(Math.PI * c01((g.tt - tN) / 0.8)) : 0; // (round 55: "now." grows and shrinks back, once)
           let dx = 0; if (beat) { if (!g.offL) g.offL = g.ch.map((q) => q.offsetLeft); if (!g.offW) g.offW = g.ch.map((q) => q.offsetWidth); const a0 = sp + 1, a1 = n - 1, mid = (g.offL[a0] + g.offL[a1] + g.offW[a1]) / 2; dx = (g.offL[i] + g.offW[i] / 2 - mid) * beat; }
           tf = `translate(${dx.toFixed(1)}px,${(-(1 - BACK(ti)) * 60 + to * 180).toFixed(1)}%) scale(${((0.6 + 0.4 * BACK(ti)) * (1 + beat)).toFixed(3)})`; op *= 1 - to; }
         c.style.transform = tf; c.style.opacity = op.toFixed(3);
@@ -993,8 +997,8 @@ function initStory() {
       // the light in each field moves with what the sentence says
       if (k === 'launch' && !FIELDS) { // (round 53: it rises as "launch" comes in, swells up big for a moment, and settles to its size)
         const sp = g.ch.findIndex((c) => c.classList.contains('sp')), tL = 0.42 + g.ws.length * 0.08 + 0.12 + (sp + 1) * 0.055, p = c01((g.tt - tL) / 1.7), to = E3(c01(out * 1.8));
-        const sc = 0.7 + 0.3 * E3(p) + 0.38 * Math.sin(Math.PI * c01(p * 1.15)) * (1 - p * 0.2);
-        a.style.transform = `translate(${(off * 0.12).toFixed(1)}px,${((1 - E3(c01(p * 1.6))) * H * 0.25 - to * H * 0.7 - camY).toFixed(1)}px) scale(${sc.toFixed(3)})`; g.acc.style.opacity = (c01(p * 3) * (1 - to)).toFixed(3); }
+        const sc = 0.7 + 0.3 * E3(p) + 0.3 * Math.sin(Math.PI * c01(p * 1.15)) * (1 - p * 0.2);
+        a.style.transform = `translate(${(off * 0.12).toFixed(1)}px,${((1 - E3(c01(p * 1.3))) * H * 0.55 - to * H * 0.7 - camY).toFixed(1)}px) scale(${sc.toFixed(3)})`; g.acc.style.opacity = (c01(p * 3) * (1 - to)).toFixed(3); }
       else if (k === 'launch') { const ti = E3(c01(vin * 1.6 - 0.1)), to = E3(c01(out * 1.8)); a.style.transform = `translateY(${((1 - ti) * H * 0.9 - to * H * 1.4).toFixed(1)}px)`; if (g.deco) g.deco.style.transform = `translateY(${((1 - ti) * H * 0.3 - to * H * 0.5).toFixed(1)}px)`; }
       if (k === 'push') { const ti = E3(c01(vin * 1.6 - 0.2)), to = E3(c01(out * 2)); a.style.transform = `translateX(${((ti - 1) * W * 0.8 + to * W * 1.25).toFixed(1)}px) skewX(-12deg)`; }
       if (k === 'yet') { const ti = BACK(c01(vin * 1.5 - 0.3)), to = E3(c01(out * 1.6)); a.style.transform = `scale(${Math.max(0, 0.2 + 0.8 * ti + to * 0.9).toFixed(3)})`; a.style.opacity = (1 - to).toFixed(3); }
@@ -1028,7 +1032,7 @@ function initStory() {
     const A = fhParts[0], ph = mob && W < 600;
     fhParts.forEach((P) => { P.l2.classList.remove('is-two', 'is-ph'); });
     A.l2.style.fontSize = '100px';
-    const f2 = Math.min((100 * (W - gut * 2) * (ph ? 0.96 : 0.82)) / A.l2.scrollWidth, H * (ph ? 0.2 : mob ? 0.2 : 0.3));
+    const f2 = Math.min((100 * (W - gut * 2) * (ph ? 0.96 : 0.82)) / A.l2.scrollWidth, H * (ph ? 0.2 : mob ? 0.2 : 0.27));
     const f1 = ph ? W * 0.075 : f2 * (mob ? 0.42 : 0.3), fi = ph ? clamp(W * 0.044, 14, 17) : mob ? clamp(W * 0.036, 14, 18) : clamp(W * 0.0135, 15, 21);
     fhParts.forEach((P) => { P.l2.style.fontSize = `${f2.toFixed(1)}px`; P.l1.style.fontSize = `${f1.toFixed(1)}px`; P.it.style.fontSize = `${fi.toFixed(1)}px`; P.it.classList.toggle('is-col', ph); P.it.classList.toggle('is-row', !ph); P.it.classList.toggle('is-ctr', true); P.it.style.width = ''; });
     const h1 = A.l1.offsetHeight, w1 = A.l1.offsetWidth, h2 = A.l2.offsetHeight, wd2 = A.l2.offsetWidth, hi = A.it.offsetHeight, wI = A.it.offsetWidth;
@@ -1595,9 +1599,9 @@ function initStory() {
       nibA = nibA.map((a, i) => a * Math.max(g[i], 0.97 * (1 - smoother(clamp((pts[i].len - u * 1.1) / (u * 0.5), 0, 1))))); } // (the opening words always fit)
     { const g = gauss(nibA, Math.max(2, Math.min(W, H) * 0.03 / 3)); nibA = Array.from(g); }
     { // (round 53: in the flow the line grows big — like her river — and goes back to its size once out of sight)
-      const K = clamp((mob && W < 600 ? W * 0.15 : Math.min(W, H * 1.6) * 0.07) / w, 1.8, 4.2);
-      let i0 = built.fl; while (i0 < pts.length - 1 && pts[i0].x < flowX - W * 0.3) i0++;
-      const L0 = pts[i0].len, Lo = pts[Math.min(pts.length - 1, built.offA)].len, ramp = W * 0.35;
+      const K = clamp((mob && W < 600 ? W * 0.095 : Math.min(W, H * 1.6) * 0.042) / w, 1.4, 3); // (round 55: thinner)
+      let i0 = built.fl; while (i0 < pts.length - 1 && pts[i0].x < flowX - W * 0.02) i0++;
+      const L0 = pts[i0].len, Lo = pts[Math.min(pts.length - 1, built.offA)].len, ramp = W * 0.25;
       nibA = nibA.map((a, i) => { const l = pts[i].len, f = smoother(clamp((l - L0) / ramp, 0, 1)) * (1 - smoother(clamp((l - Lo) / ramp, 0, 1))); return a * (1 + (K - 1) * f); }); }
     hulls = quadsOf(pts, nibA); hullsW = quadsOf(pts, nibA.map((a) => a + 2.5)); // (hullsW: a little wider, to paint the colour with)
     iFull = Math.max(2, pts.findIndex((p) => p.len >= u * 0.36)); // from here on the marker is one even width
@@ -1640,7 +1644,7 @@ function initStory() {
     flow0 = X(PH ? STOPS_M[STOPS_M.length - 1] : STOPS[STOPS.length - 1]); flow1 = pts[iE].mx; flowP = flow1 - flowX;
     { const i0 = pts.findIndex((p) => p.mx >= flow0); flowL0 = pts[i0].len; let i6 = built.fl; while (i6 < pts.length - 1 && pts[i6].x < flowX + W * 0.55) i6++; flowL1 = Math.max(flowL0 + 1, pts[i6].len); flowC0 = flow0 - follow; } // the camera's ride to them
     // the line's colours: black through the story, then one brand colour per loop, its word included
-    { const at = (i) => pts[clamp(i, 0, pts.length - 1)].len, h = u * 0.16, f0 = at((() => { let i = built.fl; while (i < pts.length - 1 && pts[i].x < flowX - W * 0.4) i++; return i; })()); // (round 46: the colour starts where the poster's screen does — the line comes in from off its left edge)
+    { const at = (i) => pts[clamp(i, 0, pts.length - 1)].len, h = u * 0.16, f0 = at((() => { let i = built.fl; while (i < pts.length - 1 && pts[i].x < flowX - W * 0.04) i++; return i; })()); // (round 55: white only once on the poster's own screen) // (round 46: the colour starts where the poster's screen does — the line comes in from off its left edge)
       const n1 = at(built.next[0]), n2 = at(built.next[1]);
       // long, soft passages: every color is already on its way to the next one
       // on the blue screen: lavender → pink → orange; then, on the way down to the basket, back through pink and violet to blue;
@@ -1724,7 +1728,7 @@ function initStory() {
    * 2) its COLOUR painted only inside that shape, run by run, so later parts sit over earlier ones. Flat. */
   function render(head) {
     if (lac) {
-      lac.render({ W, H, dpr, cam, camY, head: head < 0.5 ? 0 : head, light, show: light.show, sq: squeeze });
+      lac.render({ W, H, dpr, cam, camY, head: head < 0.5 ? 0 : head, light, show: light.show, sq: squeeze, cut });
       clip.setAttribute('width', head < 0.5 ? 0 : Math.max(0, pts[Math.floor(head)].mx));
       return;
     }
@@ -1814,7 +1818,7 @@ function initStory() {
       // where the line comes in; it fades again as the camera goes on down to the clients)
       const vinF = c01(1 - (flowX - cam) / (W * 0.75)), rIn = smoother(c01((vinF - 0.25) / 0.6)), oOut = 1 - smoother(c01((camY - H * 0.12) / (H * 0.55)));
       const fv = rIn * oOut, R = Math.hypot(W, H) * 1.02 * rIn;
-      const ev = smoother(clamp((camY - (endY - H * 0.85)) / (H * 0.65), 0, 1)), key = `${rIn.toFixed(3)}|${oOut.toFixed(3)}|${ev.toFixed(3)}`;
+      const ev = Math.max(rIn > 0 ? 1 - oOut : 0, smoother(clamp((camY - (endY - H * 0.85)) / (H * 0.65), 0, 1))), key = `${rIn.toFixed(3)}|${oOut.toFixed(3)}|${ev.toFixed(3)}`;
       if (key !== scKey) { scKey = key; scFlow.style.opacity = rIn > 0 ? oOut.toFixed(3) : '0'; scFlow.style.clipPath = rIn < 1 ? `circle(${R.toFixed(1)}px at 0% 100%)` : 'none'; scEnd.style.opacity = ev.toFixed(3); giantBg.style.opacity = (1 - ev).toFixed(3);
         const gm = rIn > 0 ? `radial-gradient(circle at 0% 100%, rgba(0,0,0,${(1 - oOut).toFixed(3)}) ${R.toFixed(1)}px, #000 ${(R + 1).toFixed(1)}px)` : 'none'; giantBg.style.webkitMaskImage = gm; giantBg.style.maskImage = gm; document.body.classList.toggle('on-blue', fv > 0.5); document.body.classList.toggle('on-end', ev > 0.5); }
     }
@@ -1838,7 +1842,7 @@ function initStory() {
     moveHead(dt); moveLanes(head);
 
     moveLight(dt);
-    const drawn = `${light.show.toFixed(3)}|${light.x.toFixed(1)}|${light.y.toFixed(1)}|${head.toFixed(3)}|${cam.toFixed(2)}|${camY.toFixed(2)}|${intro < 9 ? intro.toFixed(3) : 9}|${W}|${H}|${squeeze ? squeeze.k.toFixed(3) : 1}`;
+    const drawn = `${light.show.toFixed(3)}|${light.x.toFixed(1)}|${light.y.toFixed(1)}|${head.toFixed(3)}|${cam.toFixed(2)}|${camY.toFixed(2)}|${intro < 9 ? intro.toFixed(3) : 9}|${W}|${H}|${squeeze ? squeeze.k.toFixed(3) : 1}|${cut ? cut.x.toFixed(1) : 0}`;
     if (drawn !== lastDrawn) { render(head); lastDrawn = drawn; }
     raf = visible ? RAF(frame) : 0;
   }
