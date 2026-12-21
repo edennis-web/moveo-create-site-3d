@@ -643,7 +643,7 @@ const FLOW3 = (tall, phone) => (tall ? {
   ribbons: [
     // (phones, round 34: nothing over the word: the powder runs in the gap above it, the red under the loop, and both
     // turn away beyond the right edge)
-    phone ? { c: '#93c3e8', tx: '#141414', p: [[-0.15, -0.17], [0.3, -0.2], [0.7, -0.23], [1.0, -0.27], [1.2, -0.34], [1.45, -0.55]] }
+    phone ? { c: '#f4e2ad', tx: '#141414', p: [[-0.15, -0.17], [0.3, -0.2], [0.7, -0.23], [1.0, -0.27], [1.2, -0.34], [1.45, -0.55]] }
       : { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
     phone ? { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.6], [0.3, 2.62], [0.7, 2.58], [0.95, 2.45], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
       : { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
@@ -945,7 +945,7 @@ function initStory() {
   const ON_TOP = [0, 2, 5, 7]; // a, l, l (of flow), w: these lie over the line; l, f, o, . under it
   const mkHead = (top) => {
     const el = document.createElement('div'); el.className = `fhead${top ? ' fhead--top' : ''}`; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `<div class="fhead__l1">${FH.l1.split(' ').map((x) => `<b>${x}</b>`).join(' ')}</div><div class="fhead__l2">${letters(FH.l2)}</div><div class="fhead__items">${LOOPS.map((l) => `<span style="--c:${l.c}">${l.text}</span>`).join('')}<span class="fhead__more">and all the other buzzwords</span></div>`;
+    el.innerHTML = `<div class="fhead__l1">${FH.l1.split(' ').map((x) => `<b>${x}</b>`).join(' ')}</div><div class="fhead__l2">${letters(FH.l2)}</div><div class="fhead__items">${LOOPS.map((l) => `<span style="--c:${l.c}">${l.text}</span>`).join('')}</div>`;
     return el;
   };
   const fhB = mkHead(false), fhT = mkHead(true);
@@ -1039,8 +1039,17 @@ function initStory() {
       path.setAttribute('stroke-width', lh.toFixed(1)); path.setAttribute('stroke', r.c);
       const text = document.createElementNS(NS, 'text'); text.setAttribute('class', 'lanetext'); text.setAttribute('font-size', fs.toFixed(1)); text.setAttribute('dy', '0.36em'); text.setAttribute('mask', `url(#${id}m)`); text.style.fill = r.tx;
       const tp = document.createElementNS(NS, 'textPath'); tp.setAttribute('href', `#${id}`); text.append(tp);
-      const one = groups[k % groups.length].join('  ·  ') + '  ·  ', cyc = mctx.measureText(one.toLowerCase()).width + one.length * fs * 0.04;
-      tp.textContent = one.repeat(Math.ceil((total + cyc) / cyc) + 1);
+      // (round 35: "and all the other buzzwords", in bold, is one of the words on the yellow ribbon — or on the first, where there is no yellow)
+      const tgt = Math.max(0, ribbonsW.findIndex((q) => q.c === C.violet)), buzz = k === tgt;
+      const one = groups[k % groups.length].join('  ·  ') + '  ·  ';
+      let cyc = mctx.measureText(one.toLowerCase()).width + one.length * fs * 0.04;
+      if (buzz) { const bz = 'and all the other buzzwords', sep = '  ·  ', ws = groups[k % groups.length], parts = [];
+        for (let q = 0; q < ws.length; q += 6) parts.push(ws.slice(q, q + 6).join(sep) + sep); // (the bold phrase after every six words, so it is always on the screen)
+        const mw = (t, wt) => { mctx.font = `${wt} ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`; return mctx.measureText(t.toLowerCase()).width + t.length * fs * 0.04; };
+        cyc = parts.reduce((a, t) => a + mw(t, 400) + mw(bz, 700) + mw(sep, 400), 0); mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`;
+        const reps = Math.ceil((total + cyc) / cyc) + 1;
+        for (let q = 0; q < reps; q++) parts.forEach((t) => { tp.append(document.createTextNode(t)); const b = document.createElementNS(NS, 'tspan'); b.setAttribute('font-weight', '700'); b.textContent = bz; tp.append(b, document.createTextNode(sep)); });
+      } else tp.textContent = one.repeat(Math.ceil((total + cyc) / cyc) + 1);
       // the light: around the pointer the flat ribbon turns into a tube, like the 3D line
       const tube = document.createElementNS(NS, 'g'); tube.setAttribute('mask', 'url(#laneLightM)'); tube.setAttribute('class', 'lanetube');
       tube.innerHTML = `<path d="${d}" stroke="#1d1446" stroke-opacity=".34" stroke-width="${lh.toFixed(1)}"/><path d="${d}" stroke="${r.c}" stroke-width="${(lh * 0.56).toFixed(1)}"/><path d="${d}" stroke="#fff" stroke-opacity=".6" stroke-width="${(lh * 0.14).toFixed(1)}" transform="translate(0 ${(-lh * 0.12).toFixed(1)})"/>`;
