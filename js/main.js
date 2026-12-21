@@ -446,7 +446,7 @@ const SAYS = [
   // two lines, one size: the start light, the end bold (her pick "B" from the caption board)
   { x: 1.85, k: 1.7, at: 'left', v: 'top', html: '<span class="l1">A new product</span><span class="l2"><em>to launch.</em></span>' },
   { x: 3.6, k: 2.25, at: 'right', v: 'top', html: '<span class="l1">Sales that need</span><span class="l2"><em>a push.</em></span>' },
-  { x: 5.2, k: 1.3, at: 'center', v: 'bottom', html: '<span class="l1">A brand nobody</span><span class="l2">scrolls past… <em>yet.</em></span>' },
+  { x: 5.2, k: 1.3, at: 'center', v: 'bottom', html: '<span class="l1">A brand everyone</span><span class="l2">scrolls past. <em>For now.</em></span>' },
   // and what we bring: it stays up through the three loops (the thinking · the craft · the doing) until the burst
   { x: 7.3, k: 1.9, at: 'left', v: 'top', html: '<span class="l1">We make it</span><span class="l2"><em>all flow.</em></span>' },
 ];
@@ -796,7 +796,7 @@ function initStory() {
   const GIANTS = [
     { kind: 'launch', l1: ['A new product'], l2: 'to launch.', acc: 'sun' },
     { kind: 'push', l1: ['Sales that need'], l2: 'a push.', acc: 'block' },
-    { kind: 'yet', l1: ['A brand nobody', 'scrolls past…'], l2: 'yet.', acc: 'orb' },
+    { kind: 'yet', l1: ['A brand everyone', 'scrolls past.'], l2: 'For now.', acc: 'orb' },
   ];
   // thin white drawing in the fields (as in her grain-gradient posters): outlined rings over the sunrise, rays from the horizon
   const DECO = {
@@ -826,6 +826,21 @@ function initStory() {
     // (round 44: a clip path, not a mask image — it applies in the same frame as the line, so nothing shakes on phones)
     giantW.style.clipPath = d ? `path('${d}')` : 'inset(50%)';
   }
+  /* the sunrise: drawn once per size, pixel by pixel, so its edge is sprayed (grain where it melts away), never a clean blur */
+  function dawnImg(cw, ch) {
+    const sc = 0.5, Wd = Math.max(8, Math.round(cw * sc)), Hd = Math.max(8, Math.round(ch * sc)), c = document.createElement('canvas'); c.width = Wd; c.height = Hd;
+    const cx = c.getContext('2d'), im = cx.createImageData(Wd, Hd), d = im.data, Y = [255, 238, 190], Yl = [242, 210, 120], Co = [244, 150, 70];
+    const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) {
+      const nx = (x / Wd - 0.5) * 2, ny = (y / Hd - 0.5) * 2, r = Math.hypot(nx, ny * 1.02);
+      let al = Math.max(0, 1 - r); al = al ** 1.25;
+      const g = Math.random() - 0.5; al = clamp(al + g * 0.9 * al * (1 - al) * 1.6, 0, 1); // (the spray: grain only where it melts)
+      const t1 = sm(0.05, 0.45, r + g * 0.08), t2 = sm(0.45, 0.85, r + g * 0.1), o = (y * Wd + x) * 4;
+      for (let j = 0; j < 3; j++) { const v = Y[j] + (Yl[j] - Y[j]) * t1; d[o + j] = v + (Co[j] - v) * t2 * 0.85; }
+      d[o + 3] = al * 255;
+    }
+    cx.putImageData(im, 0, 0); return c.toDataURL();
+  }
   const navTop = () => (mob ? 84 : 110); // (just under the nav bar)
   const metr = (wt, f) => { const c = metr.c || (metr.c = document.createElement('canvas').getContext('2d')); c.font = `${wt} ${f.toFixed(1)}px Unbounded`;
     const m = c.measureText('Hxa'), A = m.fontBoundingBoxAscent || f * 0.97, D = m.fontBoundingBoxDescent || f * 0.24;
@@ -835,9 +850,9 @@ function initStory() {
     giants.forEach((g) => {
       const big = g.kind === 'yet';
       // the bold word: across the screen (yet.: as tall as it can be, on the right)
-      const two = mob && W < 600 && !big; // (phones: the bold words on two lines, poster size, so the line runs through them as on the desktop)
+      const two = mob && W < 600; // (round 52: 'For now.' too, on two lines) // (phones: the bold words on two lines, poster size, so the line runs through them as on the desktop)
       g.l2.classList.toggle('is-two', two); g.l2.style.textIndent = '';
-      const room = big ? (mob ? W - gut * 2 : W * 0.56) : W - gut * 2 - (g.kind === 'push' ? W * (mob ? (two ? 0.02 : 0.06) : 0.1) : 0);
+      const room = big ? (mob ? W - gut * 2 : W * 0.74) /* (round 52: 'For now.' is wider than 'yet.') */ : W - gut * 2 - (g.kind === 'push' ? W * (mob ? (two ? 0.02 : 0.06) : 0.1) : 0);
       const f2 = fit(g.l2, room, big ? H * (mob ? 0.42 : 0.66) : H * (two ? 0.19 : 0.4));
       g.l2.style.fontSize = `${f2.toFixed(1)}px`;
       const ph = mob && W < 600, f1 = fit(g.l1, mob ? (ph ? W - gut * 2 : W * 0.72) : W * (big ? 0.4 : 0.36)) * (g.l1.children.length > 1 ? 1 : 1);
@@ -877,6 +892,12 @@ function initStory() {
       g.room = room - w2; // (the push: how far its letters can be pushed apart)
       const a = g.shape, D = (n) => `${Math.round(n)}px`;
       if (g.acc.classList.contains('acc--sun')) { const d = mob ? W * 0.9 : H * 0.66; Object.assign(a.style, { width: D(d), height: D(d), left: D(W - d * (mob ? 0.75 : 0.95) - (mob ? 0 : W * 0.04)), top: D(H * (mob ? 0.42 : 0.3)) }); }
+      if (!FIELDS && g.kind === 'launch') { // (round 52: a soft sunrise behind "to launch.", sprayed like the line — yellow at its heart, a coral rim)
+        const L2 = parseFloat(g.l2.style.left), T2 = parseFloat(g.l2.style.top), rx = Math.max(w2 * 0.62, W * (mob ? 0.62 : 0.36)), ry = Math.min(H * 0.62, rx * (mob ? 1.3 : 0.95));
+        const cx = L2 + w2 * 0.5, cy = T2 + h2 * 1.05, k = `${Math.round(rx)}|${Math.round(ry)}`;
+        Object.assign(a.style, { left: D(cx - rx), top: D(cy - ry), width: D(rx * 2), height: D(ry * 2), borderRadius: '0' });
+        if (g.dawnK !== k) { g.dawnK = k; a.style.setProperty('background', `url(${dawnImg(Math.round(rx * 2), Math.round(ry * 2))}) center / 100% 100% no-repeat`, 'important'); }
+      }
       if (g.acc.classList.contains('acc--block')) Object.assign(a.style, { width: D(mob ? W * 0.62 : W * 0.42), height: D(H * 1.3), left: D(-W * 0.06), top: D(-H * 0.15) });
       if (g.acc.classList.contains('acc--orb')) { const d = mob ? W * 1.3 : H * 1.15; Object.assign(a.style, { width: D(d), height: D(d), left: D((mob ? W * 0.5 : gut + W * 0.28) - d / 2), top: D(H * (mob ? 0.62 : 0.58) - d / 2) }); }
       // the pixel grid the third field dissolves in by (square cells, the right side first, as the camera comes from there)
@@ -952,12 +973,16 @@ function initStory() {
         const ti = c01((g.tt - (0.42 + g.ws.length * 0.08 + 0.12) - i * 0.055) / 0.42); // (after a short beat: the first line can be read)
         let tf = '', op = ti > 0 ? Math.min(1, ti * 2.5) : 0;
         if (k === 'launch') { const to = E3(c01(out * 2.2 - 0.25 - i * 0.07)); tf = `translateY(${((1 - E3(ti)) * 70 - to * 520).toFixed(1)}%) rotate(${(-to * 8).toFixed(2)}deg)`; }
-        if (k === 'push') { const to = E3(c01(out * 2.6 - 0.35 - i * 0.09)); tf = `translateX(${(-(1 - E3(ti)) * W * 0.25 + to * W * 1.1).toFixed(1)}px)`; }
+        if (k === 'push') { // (round 52: shoved in — the whole word comes in from the line on its left as one block, the letters bump into each other and settle)
+          const p0 = c01((g.tt - (0.42 + g.ws.length * 0.08 + 0.12) - i * 0.035) / 0.62), sh = BACK(p0), bump = Math.sin(Math.PI * c01((p0 - 0.55) / 0.45)) * (1 - i / n) * 0.07;
+          const to = E3(c01(out * 2.6 - 0.35 - i * 0.09)); op = p0 > 0 ? Math.min(1, p0 * 5) : 0;
+          tf = `translateX(${(-(1 - sh) * W * 0.22 + to * W * 1.1).toFixed(1)}px) scaleX(${(1 - bump).toFixed(3)})`; }
         if (k === 'yet') { const to = E3(c01(out * 2.2 - 0.3 - i * 0.08)); tf = `translateY(${(-(1 - BACK(ti)) * 60 + to * 180).toFixed(1)}%) scale(${(0.6 + 0.4 * BACK(ti)).toFixed(3)})`; op *= 1 - to; }
         c.style.transform = tf; c.style.opacity = op.toFixed(3);
       });
       // the light in each field moves with what the sentence says
-      if (k === 'launch') { const ti = E3(c01(vin * 1.6 - 0.1)), to = E3(c01(out * 1.8)); a.style.transform = `translateY(${((1 - ti) * H * 0.9 - to * H * 1.4).toFixed(1)}px)`; if (g.deco) g.deco.style.transform = `translateY(${((1 - ti) * H * 0.3 - to * H * 0.5).toFixed(1)}px)`; }
+      if (k === 'launch' && !FIELDS) { const ti = E3(c01(g.tt / (g.tE * 0.8))), to = E3(c01(out * 1.8)); a.style.transform = `translate(${(off * 0.12).toFixed(1)}px,${((1 - ti) * H * 0.32 - to * H * 0.7 - camY).toFixed(1)}px) scale(${(0.82 + 0.18 * ti).toFixed(3)})`; g.acc.style.opacity = (ti * (1 - to)).toFixed(3); }
+      else if (k === 'launch') { const ti = E3(c01(vin * 1.6 - 0.1)), to = E3(c01(out * 1.8)); a.style.transform = `translateY(${((1 - ti) * H * 0.9 - to * H * 1.4).toFixed(1)}px)`; if (g.deco) g.deco.style.transform = `translateY(${((1 - ti) * H * 0.3 - to * H * 0.5).toFixed(1)}px)`; }
       if (k === 'push') { const ti = E3(c01(vin * 1.6 - 0.2)), to = E3(c01(out * 2)); a.style.transform = `translateX(${((ti - 1) * W * 0.8 + to * W * 1.25).toFixed(1)}px) skewX(-12deg)`; }
       if (k === 'yet') { const ti = BACK(c01(vin * 1.5 - 0.3)), to = E3(c01(out * 1.6)); a.style.transform = `scale(${Math.max(0, 0.2 + 0.8 * ti + to * 0.9).toFixed(3)})`; a.style.opacity = (1 - to).toFixed(3); }
       twin(g);

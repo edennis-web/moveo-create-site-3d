@@ -778,3 +778,9 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 /* round 49, phones: the light line on two lines, the second set in a little (her references) */
 .giant__l1.is-ph .l2nd { display: block; margin-left: .5em; }
 .giant__l2 i { text-indent: 0; }
+/* round 52: launch keeps only its sunrise (sprayed light behind the word); its field and drawing stay off */
+.acc--sun .acc__bg, .acc--sun .acc__deco { display: none; }
+.accents .acc--sun { overflow: visible; }
+.acc--sun i { will-change: transform; }
+.accents { display: block !important; mix-blend-mode: normal; } /* (round 52: back on, for launch's sunrise only — the other fields stay at opacity 0) */
+.accents .acc:not(.acc--sun) { display: none; }
