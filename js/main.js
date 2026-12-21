@@ -41,7 +41,7 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* The circle site's colours: aqua → blue → violet → pink → peach. (Keep in sync with :root in styles.css.) */
 /* The line's own run of colors, all growing out of the blue: blue → a violet next to it → a cool pink (same family as the blue,
    no warm pink). HUE = the colors, TINT = the tint each one leans to over the curve of the body. The tags use them too. */
-const HUE = { a: '#2e70c8', b: '#ee6650', c: '#eba0a4' }, TINT = { a: '#93c3e8', b: '#f5b3a7', c: '#f1d5dc' }; // version B's colours
+const HUE = { a: '#2e70c8', b: '#ee6650', c: '#ee6650' }, TINT = { a: '#93c3e8', b: '#f5b3a7', c: '#f6b9a6' }; // version B's colours
 /* the palette, tuned for the airbrush: blue, violet, pink, orange (peach is now the orange; aqua became a pale lavender) */
 const C = { ink: '#141414', paper: '#ece9e2', aqua: '#93c3e8', blue: '#2e70c8', violet: '#f4e2ad', pink: '#ee6650', peach: '#eba0a4' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
 const CREAM = '#f6f5f2';
@@ -645,7 +645,7 @@ const FLOW3 = (tall, phone) => (tall ? {
     // turn away beyond the right edge)
     phone ? { c: '#f4e2ad', tx: '#141414', p: [[-0.15, -0.17], [0.3, -0.2], [0.7, -0.23], [1.0, -0.27], [1.2, -0.34], [1.45, -0.55]] }
       : { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.62], [0.3, 0.46], [0.68, 0.2], [0.92, 0.03], [1.06, -0.12], [1.3, -1.0], [1.45, -3.2]] },
-    phone ? { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.6], [0.3, 2.62], [0.7, 2.58], [0.95, 2.45], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
+    phone ? { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.52], [0.3, 2.54], [0.7, 2.5], [0.95, 2.38], [1.06, 2.0], [1.12, 1.0], [1.18, -0.6], [1.25, -2.4]] }
       : { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.22], [0.2, 2.22], [0.5, 2.22], [0.7, 2.14], [0.84, 1.8], [0.94, 1.2], [1.02, 0.5], [1.1, -0.6], [1.2, -2.2]] },
   ],
 } : {
@@ -656,7 +656,7 @@ const FLOW3 = (tall, phone) => (tall ? {
   ribbons: [
     { c: '#93c3e8', tx: '#141414', p: [[-0.15, 0.92], [0.05, 1.22], [0.15, 1.8], [0.19, 2.5], [0.16, 3.4], [0.08, 5], [-0.05, 7]] },
     { c: '#f4e2ad', tx: '#141414', p: [[-0.15, 2.6], [0.12, 2.42], [0.34, 2.0], [0.52, 1.62], [0.68, 1.43], [0.84, 1.3], [0.96, 1.1], [1.06, 0.8], [1.2, 0.5], [1.4, 0.25]] },
-    { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.92], [0.2, 2.98], [0.5, 2.9], [0.76, 2.86], [0.93, 2.5], [1.0, 1.7], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
+    { c: '#ee6650', tx: '#141414', p: [[-0.15, 2.8], [0.2, 2.86], [0.5, 2.79], [0.76, 2.75], [0.93, 2.42], [1.0, 1.66], [1.04, 0.85], [1.08, -0.2], [1.14, -1.8]] },
   ],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
@@ -971,7 +971,7 @@ function initStory() {
       P.l1.style.top = `${Math.round(t1)}px`; P.l2.style.top = `${Math.round(t2)}px`;
       // the thinking / the craft / the execution: a credit block, like the small type in a poster's corner (desktop: top right, beside We make it; phones: bottom left)
       const tab = mob && W >= 600; // (tablets standing up: the credits sit right of 'all', as on the desktop — the poster reaches the bottom there)
-      P.it.style.left = `${Math.round(mob && !tab ? fx + gut : fx + W - gut - wI)}px`; P.it.style.top = `${Math.round(tab ? t1 + h1 + Math.max(0, (t2 - t1 - h1 - hi) * 0.55) : mob ? Math.min(H - hi - 16, Math.max(H * 0.93 - hi, t2 + h2 * 0.05 + h2 * 0.88 * 2.6 + 28)) : t1 + Math.max(0, (h1 - hi) / 2))}px`;
+      P.it.style.left = `${Math.round(mob && !tab ? fx + gut : fx + W - gut - wI)}px`; P.it.style.top = `${Math.round(tab ? t1 + h1 + Math.max(0, (t2 - t1 - h1 - hi) * 0.55) : mob ? Math.min(H - hi - 16, Math.max(H * 0.93 - hi, t2 + h2 * 0.05 + h2 * 0.88 * 2.52 + 28)) : t1 + Math.max(0, (h1 - hi) / 2))}px`;
     });
     // the bold word's ink, from its ascenders' tops to its baseline (the line's path is set in these units)
     hb = mob ? { x0: gut + f2 * 0.02, y0: t2 + h2 * 0.05, wd: wd2 - f2 * 0.06, h: h2 * 0.88 } : { x0: gut + f2 * 0.02, y0: t2 + h2 * 0.1, wd: wd2 - f2 * 0.06, h: h2 * 0.78 };
@@ -1046,9 +1046,10 @@ function initStory() {
       if (buzz) { const bz = 'and all the other buzzwords', sep = '  ·  ', ws = groups[k % groups.length], parts = [];
         for (let q = 0; q < ws.length; q += 6) parts.push(ws.slice(q, q + 6).join(sep) + sep); // (the bold phrase after every six words, so it is always on the screen)
         const mw = (t, wt) => { mctx.font = `${wt} ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`; return mctx.measureText(t.toLowerCase()).width + t.length * fs * 0.04; };
-        cyc = parts.reduce((a, t) => a + mw(t, 400) + mw(bz, 700) + mw(sep, 400), 0); mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`;
+        const bw = (() => { mctx.font = `700 ${(fs * 1.08).toFixed(1)}px Unbounded, sans-serif`; return mctx.measureText(bz).width; })();
+        cyc = parts.reduce((a, t) => a + mw(t, 400) + bw + mw(sep, 400), 0); mctx.font = `400 ${fs.toFixed(1)}px "DM Mono", ui-monospace, monospace`;
         const reps = Math.ceil((total + cyc) / cyc) + 1;
-        for (let q = 0; q < reps; q++) parts.forEach((t) => { tp.append(document.createTextNode(t)); const b = document.createElementNS(NS, 'tspan'); b.setAttribute('font-weight', '700'); b.textContent = bz; tp.append(b, document.createTextNode(sep)); });
+        for (let q = 0; q < reps; q++) parts.forEach((t) => { tp.append(document.createTextNode(t)); const b = document.createElementNS(NS, 'tspan'); b.setAttribute('class', 'lanebuzz'); b.textContent = bz; tp.append(b, document.createTextNode(sep)); });
       } else tp.textContent = one.repeat(Math.ceil((total + cyc) / cyc) + 1);
       // the light: around the pointer the flat ribbon turns into a tube, like the 3D line
       const tube = document.createElementNS(NS, 'g'); tube.setAttribute('mask', 'url(#laneLightM)'); tube.setAttribute('class', 'lanetube');
@@ -1534,11 +1535,11 @@ function initStory() {
       // and once past the clients, cream (the billboard's line)
       const e = at(iE), back = e + h * 11, run = (F) => [[f0 + h * 2.6, F.a], [n1 - h * 1.6, F.a], [n1 + h * 1.8, F.b], [n2 - h * 1.4, F.b], [n2 + h * 2.2, F.c], [e + h * 1.6, F.c]];
       const cr0 = pts[built.cDone].len + h, cr1 = cr0 + h * 6, held = Math.max(e + h * 1.6, cr0 - h * 5);
-      const col = ramp([[0, C.ink], [f0, C.ink], ...run(HUE), [held, HUE.c], [held + h * 2.5, TINT.a], [held + h * 4.5, C.blue], [Math.max(held + h * 4.5 + 1, cr0), C.blue], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#b8a9dc'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#f6f3fc']]);
+      const col = ramp([[0, C.ink], [f0, C.ink], ...run(HUE), [held, HUE.c], [held + h * 4.5, C.blue], [Math.max(held + h * 4.5 + 1, cr0), C.blue], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#b8a9dc'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#f6f3fc']]);
       colors = pts.map((p) => col(p.len));
       if (lac) {
         // each color leans a little towards a close neighbor over the curve of the body (the palette itself, never brighter)
-        const c2 = ramp([[0, C.ink], [f0, C.ink], ...run(TINT), [held, TINT.c], [held + h * 2.5, '#cfe1f1'], [held + h * 4.5, '#93c3e8'], [Math.max(held + h * 4.5 + 1, cr0), '#93c3e8'], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#e2daf2'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#ffffff']]);
+        const c2 = ramp([[0, C.ink], [f0, C.ink], ...run(TINT), [held, TINT.c], [held + h * 4.5, '#93c3e8'], [Math.max(held + h * 4.5 + 1, cr0), '#93c3e8'], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#e2daf2'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#ffffff']]);
         const rgb = (s) => (s[0] === '#' ? [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255) : s.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255));
         // how much of an object the line is: flat next to the logo, lifting slightly through the story, full once it flows
         const depth = pts.map((p) => lerp(0.3 * smoother(clamp((p.len - u * 1.7) / (u * 1.6), 0, 1)), 1, smoother(clamp((p.len - f0 + h) / (h * 4), 0, 1))));

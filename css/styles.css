@@ -730,3 +730,6 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
   .footer__legal { padding-top: 8px; }
 }
 @media (max-width: 370px) { .footer__main a { font-size: 12px; } .footer__main span { font-size: 11px; } }
+
+/* round 36: "and all the other buzzwords" on the yellow ribbon: the display face, bold */
+.lanetext .lanebuzz { font-family: var(--display); font-weight: 700; font-size: 1.08em; letter-spacing: -.01em; text-transform: none; }
