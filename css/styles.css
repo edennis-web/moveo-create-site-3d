@@ -749,8 +749,22 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 /* round 44: where the line runs under the sentences the letters are not white but our grey wall — as if see-through */
 .giants--w { color: var(--paper); -webkit-mask-image: none !important; mask-image: none !important; }
 /* round 44, phones: all flow as a centred poster — the bold word's lines centred, the credits a centred stack without the dashes */
-.fhead__l2.is-ph { text-align: center; }
+.fhead__l2.is-ph { text-align: left; }
 .fhead__items.is-ctr { align-items: center !important; }
 .fhead__items.is-ctr span::before { display: none !important; }
 .fhead--top .fhead__l2 i.half { clip-path: inset(0 0 37% 0); } /* (phones: only the o's top lies over the line) */
-.fhead__l2.is-ph i:first-child { margin-left: -.33em; } /* (phones: 'all' centred by eye — the slant leans it right) */
+ /* (phones: 'all' centred by eye — the slant leans it right) */
+
+/* round 46, phones: the sentences' light line stacked big */
+.giant__l1.is-wrap, .giant__l1.is-wrap span { white-space: normal; }
+.giant__l1.is-wrap { line-height: .98; letter-spacing: -.045em; }
+
+/* round 46 — phones: a light footer, no black band — small grey type on the contact's own light, like a poster's fine print */
+@media (max-width: 599px) {
+  .footer { background: transparent !important; color: #4f4c47 !important; gap: 8px; padding: 14px var(--edge) calc(14px + env(safe-area-inset-bottom)); font-size: 11.5px; letter-spacing: .01em; border-top: 1px solid rgba(20, 20, 20, .12); }
+  .footer a { color: #2b2a28 !important; }
+  .footer__main a { font-size: 12px; }
+  .footer__main span { color: #5c5953 !important; font-size: 11.5px; }
+  .footer__legal { border-top: 0 !important; padding-top: 0 !important; gap: 0 14px; }
+  .footer__legal a { color: #5c5953 !important; padding: 5px 0; } /* (24px-tall targets, WCAG 2.5.8) */
+}

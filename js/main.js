@@ -826,6 +826,7 @@ function initStory() {
     // (round 44: a clip path, not a mask image — it applies in the same frame as the line, so nothing shakes on phones)
     giantW.style.clipPath = d ? `path('${d}')` : 'inset(50%)';
   }
+  const navTop = () => (mob ? 84 : 110); // (just under the nav bar)
   function layGiants(gut) {
     const fit = (node, width, max) => { node.style.fontSize = '100px'; return Math.min(max || 1e9, (100 * width) / node.scrollWidth); };
     giants.forEach((g) => {
@@ -837,14 +838,18 @@ function initStory() {
       const f2 = fit(g.l2, room, big ? H * (mob ? 0.42 : 0.66) : H * (two ? 0.19 : 0.4));
       g.l2.style.fontSize = `${f2.toFixed(1)}px`;
       const ph = mob && W < 600, f1 = fit(g.l1, mob ? (ph ? W - gut * 2 : W * 0.72) : W * (big ? 0.4 : 0.36)) * (g.l1.children.length > 1 ? 1 : 1);
-      g.l1.style.fontSize = `${Math.min(f1, f2 * (ph ? 0.5 : 0.42), ph ? 52 : 1e9).toFixed(1)}px`; // (round 45, phones: the light line bigger — a poster's second voice, not a caption)
+      if (ph) { // (round 46, phones: the light line set big and stacked — it breaks into short lines, like a poster's headline, instead of a thin caption)
+        g.l1.classList.add('is-wrap'); g.l1.style.width = ''; g.l1.style.fontSize = '100px';
+        const longest = Math.max(...g.ws.map((b) => b.offsetWidth)); const fw = Math.min(W * 0.155, 64, (100 * (W - gut * 2)) / longest);
+        g.l1.style.fontSize = `${fw.toFixed(1)}px`; g.l1.style.width = `${Math.round(W - gut * 2)}px`;
+      } else { g.l1.classList.remove('is-wrap'); g.l1.style.width = ''; g.l1.style.fontSize = `${Math.min(f1, f2 * 0.42).toFixed(1)}px`; }
       const top1 = mob ? Math.max(96, H * 0.15) : Math.max(110, H * 0.17);
       const w1 = g.l1.offsetWidth, w2 = g.l2.offsetWidth, h2 = g.l2.offsetHeight;
       const right = (g.kind === 'push' || big) && !mob;
       g.l1.style.left = `${Math.round(right ? W - gut - w1 : gut)}px`; g.l1.style.top = `${Math.round(top1)}px`;
       g.l2.style.left = `${Math.round(gut)}px`;
       g.l2.style.top = `${Math.round(two ? H * 0.625 - h2 * 0.32 : big && mob && W < 600 ? H * 0.64 - h2 * 0.42 : (big ? H * (mob ? 0.86 : 0.93) : H * (mob ? 0.74 : 0.84)) - h2)}px`;
-      if (ph) { const t2 = parseFloat(g.l2.style.top), h1 = g.l1.offsetHeight; g.l1.style.top = `${Math.round(Math.max(top1, t2 - H * 0.27 - h1))}px`; } // (round 45, phones: the light line comes down to its word — one group, centred on the screen, clear of the loop)
+      if (ph) { const t2 = parseFloat(g.l2.style.top), av = t2 - H * 0.22 - navTop(); if (g.l1.offsetHeight > av) g.l1.style.fontSize = `${(parseFloat(g.l1.style.fontSize) * av / g.l1.offsetHeight).toFixed(1)}px`; const h1 = g.l1.offsetHeight; g.l1.style.top = `${Math.round(Math.max(navTop(), Math.min(t2 - H * 0.2 - h1, H * 0.15)))}px`; } // (round 45, phones: the light line comes down to its word — one group, centred on the screen, clear of the loop)
       g.room = room - w2; // (the push: how far its letters can be pushed apart)
       const a = g.shape, D = (n) => `${Math.round(n)}px`;
       if (g.acc.classList.contains('acc--sun')) { const d = mob ? W * 0.9 : H * 0.66; Object.assign(a.style, { width: D(d), height: D(d), left: D(W - d * (mob ? 0.75 : 0.95) - (mob ? 0 : W * 0.04)), top: D(H * (mob ? 0.42 : 0.3)) }); }
@@ -972,11 +977,11 @@ function initStory() {
     let cx2 = 0; if (ph) { const c = A.ch, a0 = c[4], a1 = c[c.length - 1]; cx2 = W / 2 - (a0.offsetLeft + a1.offsetLeft + a1.offsetWidth) / 2 - h2 * 0.176 * 0.24; }
     fhParts.forEach((P) => {
       P.l1.style.left = P.l2.style.left = `${Math.round(fx + gut)}px`;
-      if (ph) { P.l1.style.left = `${Math.round(fx + (W - A.l1.offsetWidth) / 2)}px`; P.l2.style.left = `${Math.round(fx + cx2)}px`; } // (round 44, phones: a centred poster — the slant's lean taken off the bold word)
+      if (ph) P.l2.style.left = `${Math.round(fx + cx2)}px`; // (phones: 'flow.' fills the width between the margins; everything aligned left, as on the whole site)
       P.l1.style.top = `${Math.round(t1)}px`; P.l2.style.top = `${Math.round(t2)}px`;
       // the thinking / the craft / the execution: a credit block, like the small type in a poster's corner (desktop: top right, beside We make it; phones: bottom left)
       const tab = mob && W >= 600; // (tablets standing up: the credits sit right of 'all', as on the desktop — the poster reaches the bottom there)
-      P.it.style.left = `${Math.round(ph ? fx + (W - wI) / 2 : mob && !tab ? fx + gut : fx + W - gut - wI)}px`; P.it.classList.toggle('is-ctr', ph); P.it.style.top = `${Math.round(tab ? t1 + h1 + Math.max(0, (t2 - t1 - h1 - hi) * 0.55) : mob ? Math.min(H - hi - 16, Math.max(H * 0.93 - hi, t2 + h2 * 0.05 + h2 * 0.88 * 3.0 + 22)) : t1 + Math.max(0, (h1 - hi) / 2))}px`;
+      P.it.style.left = `${Math.round(mob && !tab ? fx + gut : fx + W - gut - wI)}px`; P.it.classList.remove('is-ctr'); P.it.style.top = `${Math.round(tab ? t1 + h1 + Math.max(0, (t2 - t1 - h1 - hi) * 0.55) : mob ? Math.min(H - hi - 16, Math.max(H * 0.93 - hi, t2 + h2 * 0.05 + h2 * 0.88 * 3.0 + 22)) : t1 + Math.max(0, (h1 - hi) / 2))}px`;
     });
     // the bold word's ink, from its ascenders' tops to its baseline (the line's path is set in these units)
     if (ph && shrink === 1) { // (short phones: the word shrinks till the ribbons and the credits fit under it)
@@ -1539,12 +1544,12 @@ function initStory() {
     flow0 = X(STOPS[STOPS.length - 1]); flow1 = pts[iE].mx; flowP = flow1 - flowX;
     { const i0 = pts.findIndex((p) => p.mx >= flow0); flowL0 = pts[i0].len; let i6 = built.fl; while (i6 < pts.length - 1 && pts[i6].x < flowX + W * 0.55) i6++; flowL1 = Math.max(flowL0 + 1, pts[i6].len); flowC0 = flow0 - follow; } // the camera's ride to them
     // the line's colours: black through the story, then one brand colour per loop, its word included
-    { const at = (i) => pts[clamp(i, 0, pts.length - 1)].len, h = u * 0.16, f0 = at(built.fl);
+    { const at = (i) => pts[clamp(i, 0, pts.length - 1)].len, h = u * 0.16, f0 = at((() => { let i = built.fl; while (i < pts.length - 1 && pts[i].x < flowX) i++; return i; })()); // (round 46: the colour starts where the poster's screen does — the line comes in from off its left edge)
       const n1 = at(built.next[0]), n2 = at(built.next[1]);
       // long, soft passages: every color is already on its way to the next one
       // on the blue screen: lavender → pink → orange; then, on the way down to the basket, back through pink and violet to blue;
       // and once past the clients, cream (the billboard's line)
-      const e = at(iE), back = e + h * 11, on = at(built.offB), off = at(built.offA), run = (F) => [[f0 + h * 2.6, F.a], [Math.max(n1 + h * 2, off), F.a], [on, F.v], [on + h * 2.2, F.v], [Math.min(on + h * 7, n2 - h * 1.6), F.b], [n2 - h * 1.4, F.b], [n2 + h * 2.2, F.c], [e + h * 1.6, F.c]];
+      const e = at(iE), back = e + h * 11, on = at(built.offB), off = at(built.offA), run = (F) => [[f0 + h * 1.1, F.a], [Math.max(n1 + h * 2, off), F.a], [on, F.v], [on + h * 2.2, F.v], [Math.min(on + h * 7, n2 - h * 1.6), F.b], [n2 - h * 1.4, F.b], [n2 + h * 2.2, F.c], [e + h * 1.6, F.c]];
       const cr0 = pts[built.cDone].len + h, cr1 = cr0 + h * 6, held = Math.max(e + h * 1.6, cr0 - h * 5);
       const col = ramp([[0, C.ink], [f0, C.ink], ...run(HUE), [held, HUE.c], [held + h * 4.5, C.blue], [Math.max(held + h * 4.5 + 1, cr0), C.blue], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#b8a9dc'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#bdb1e6']]);
       colors = pts.map((p) => col(p.len));
