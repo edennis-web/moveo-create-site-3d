@@ -890,7 +890,7 @@ function initStory() {
       if (!FIELDS && g.kind === 'launch') { // (round 52: a soft sunrise behind "to launch.", sprayed like the line — yellow at its heart, a coral rim)
         const L2 = parseFloat(g.l2.style.left), T2 = parseFloat(g.l2.style.top), sp = g.ch.findIndex((c) => c.classList.contains('sp')), la = g.ch.slice(sp + 1).filter((c) => c.offsetWidth > 0);
         const lx0 = la[0].offsetLeft, lx1 = la[la.length - 1].offsetLeft + la[la.length - 1].offsetWidth, ly1 = la[0].offsetTop + la[0].offsetHeight, lw = lx1 - lx0; // (round 53: behind "launch." alone)
-        const rx = Math.max(lw * 0.45, W * (mob ? 0.42 : 0.22)), ry = Math.min(H * 0.5, rx * (mob ? 1.1 : 0.85)); // (round 55: smaller)
+        const rx = Math.max(lw * 0.58, W * (mob ? 0.52 : 0.29)), ry = Math.min(H * 0.62, rx * (mob ? 1.1 : 0.85)); // (round 65: a little bigger again — she loves it)
         const cx = L2 + lx0 + lw * 0.5, cy = T2 + ly1 * 1.65, k = `${Math.round(rx)}|${Math.round(ry)}`;
         Object.assign(a.style, { left: D(cx - rx), top: D(cy - ry), width: D(rx * 2), height: D(ry * 2), borderRadius: '0' });
         if (g.dawnK !== k) { g.dawnK = k; a.style.setProperty('background', `url(${dawnImg(Math.round(rx * 2), Math.round(ry * 2))}) center / 100% 100% no-repeat`, 'important'); }
@@ -988,9 +988,12 @@ function initStory() {
           const to = E3(c01(out * 2.6 - 0.35 - i * 0.09)); op = Math.min(1, p0 * 3);
           tf = `translateX(${(cx * (kk - 1) + to * W * 1.1).toFixed(1)}px) scaleX(${kk.toFixed(3)})`; }
         if (k === 'yet') { const to = E3(c01(out * 2.2 - 0.3 - i * 0.08)); const sp = g.ch.findIndex((q) => q.classList.contains('sp')), tN = 0.42 + g.ws.length * 0.08 + 0.12 + n * 0.055 + 0.45;
-          const beat = i > sp && sp >= 0 ? 0.16 * Math.sin(Math.PI * c01((g.tt - tN) / 0.8)) : 0; // (round 55: "now." grows and shrinks back, once)
-          let dx = 0; if (beat) { if (!g.offL) g.offL = g.ch.map((q) => q.offsetLeft); if (!g.offW) g.offW = g.ch.map((q) => q.offsetWidth); const a0 = sp + 1, a1 = n - 1, mid = (g.offL[a0] + g.offL[a1] + g.offW[a1]) / 2; dx = (g.offL[i] + g.offW[i] / 2 - mid) * beat; }
-          tf = `translate(${dx.toFixed(1)}px,${(-(1 - BACK(ti)) * 60 + to * 180).toFixed(1)}%) scale(${((0.6 + 0.4 * BACK(ti)) * (1 + beat)).toFixed(3)})`; op *= 1 - to; }
+          const beat = c.classList.contains('sp') ? 0 : 0.16 * Math.sin(Math.PI * c01((g.tt - tN) / 0.8)); void sp; // (round 65: BOTH words, "For now.", grow and shrink back together, once)
+          let dx = 0, dy = 0; if (beat) { if (!g.offL) g.offL = g.ch.map((q) => q.offsetLeft); if (!g.offW) g.offW = g.ch.map((q) => q.offsetWidth); if (!g.offT) g.offT = g.ch.map((q) => q.offsetTop); if (!g.offH) g.offH = g.ch.map((q) => q.offsetHeight);
+            const vis = g.ch.map((q, j) => j).filter((j) => g.offW[j] > 0 && !g.ch[j].classList.contains('sp'));
+            const x0 = Math.min(...vis.map((j) => g.offL[j])), x1 = Math.max(...vis.map((j) => g.offL[j] + g.offW[j])), y0 = Math.min(...vis.map((j) => g.offT[j])), y1 = Math.max(...vis.map((j) => g.offT[j] + g.offH[j]));
+            dx = (g.offL[i] + g.offW[i] / 2 - (x0 + x1) / 2) * beat; dy = (g.offT[i] + g.offH[i] / 2 - (y0 + y1) / 2) * beat; }
+          tf = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) translate(0px,${(-(1 - BACK(ti)) * 60 + to * 180).toFixed(1)}%) scale(${((0.6 + 0.4 * BACK(ti)) * (1 + beat)).toFixed(3)})`; op *= 1 - to; }
         c.style.transform = tf; c.style.opacity = op.toFixed(3);
       });
       // the light in each field moves with what the sentence says
