@@ -894,7 +894,7 @@ function initStory() {
         const L2 = parseFloat(g.l2.style.left), T2 = parseFloat(g.l2.style.top), sp = g.ch.findIndex((c) => c.classList.contains('sp')), la = g.ch.slice(sp + 1).filter((c) => c.offsetWidth > 0);
         const lx0 = la[0].offsetLeft, lx1 = la[la.length - 1].offsetLeft + la[la.length - 1].offsetWidth, ly1 = la[0].offsetTop + la[0].offsetHeight, lw = lx1 - lx0; // (round 53: behind "launch." alone)
         const rx = Math.max(lw * 0.45, W * (mob ? 0.42 : 0.22)), ry = Math.min(H * 0.5, rx * (mob ? 1.1 : 0.85)); // (round 55: smaller)
-        const cx = L2 + lx0 + lw * 0.5, cy = T2 + ly1 * 1.3, k = `${Math.round(rx)}|${Math.round(ry)}`;
+        const cx = L2 + lx0 + lw * 0.5, cy = T2 + ly1 * 1.65, k = `${Math.round(rx)}|${Math.round(ry)}`;
         Object.assign(a.style, { left: D(cx - rx), top: D(cy - ry), width: D(rx * 2), height: D(ry * 2), borderRadius: '0' });
         if (g.dawnK !== k) { g.dawnK = k; a.style.setProperty('background', `url(${dawnImg(Math.round(rx * 2), Math.round(ry * 2))}) center / 100% 100% no-repeat`, 'important'); }
       }
@@ -999,8 +999,8 @@ function initStory() {
       // the light in each field moves with what the sentence says
       if (k === 'launch' && !FIELDS) { // (round 53: it rises as "launch" comes in, swells up big for a moment, and settles to its size)
         const sp = g.ch.findIndex((c) => c.classList.contains('sp')), tL = 0.42 + g.ws.length * 0.08 + 0.12 + (sp + 1) * 0.055, p = c01((g.tt - tL) / 1.7), to = E3(c01(out * 1.8));
-        const sc = 0.7 + 0.3 * E3(p) + 0.3 * Math.sin(Math.PI * c01(p * 1.15)) * (1 - p * 0.2);
-        a.style.transform = `translate(${(off * 0.12).toFixed(1)}px,${((1 - E3(c01(p * 1.3))) * H * 0.55 - to * H * 0.7 - camY).toFixed(1)}px) scale(${sc.toFixed(3)})`; g.acc.style.opacity = (c01(p * 3) * (1 - to)).toFixed(3); }
+        const sc = 0.94 + 0.06 * E3(p); // (round 57: no rise — it simply fades up in place, low behind the word)
+        a.style.transform = `translate(${(off * 0.12).toFixed(1)}px,${(-camY).toFixed(1)}px) scale(${sc.toFixed(3)})`; g.acc.style.opacity = (smoother(p) * (1 - smoother(c01(to * 1.6)))).toFixed(3); } // (round 57: on the way out it fades where it is — it never rises)
       else if (k === 'launch') { const ti = E3(c01(vin * 1.6 - 0.1)), to = E3(c01(out * 1.8)); a.style.transform = `translateY(${((1 - ti) * H * 0.9 - to * H * 1.4).toFixed(1)}px)`; if (g.deco) g.deco.style.transform = `translateY(${((1 - ti) * H * 0.3 - to * H * 0.5).toFixed(1)}px)`; }
       if (k === 'push') { const ti = E3(c01(vin * 1.6 - 0.2)), to = E3(c01(out * 2)); a.style.transform = `translateX(${((ti - 1) * W * 0.8 + to * W * 1.25).toFixed(1)}px) skewX(-12deg)`; }
       if (k === 'yet') { const ti = BACK(c01(vin * 1.5 - 0.3)), to = E3(c01(out * 1.6)); a.style.transform = `scale(${Math.max(0, 0.2 + 0.8 * ti + to * 0.9).toFixed(3)})`; a.style.opacity = (1 - to).toFixed(3); }
