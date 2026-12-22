@@ -41,7 +41,7 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* The circle site's colours: aqua → blue → violet → pink → peach. (Keep in sync with :root in styles.css.) */
 /* The line's own run of colors, all growing out of the blue: blue → a violet next to it → a cool pink (same family as the blue,
    no warm pink). HUE = the colors, TINT = the tint each one leans to over the curve of the body. The tags use them too. */
-const FHUE = { a: '#f6d77c', v: '#ea5534', b: '#ea5534', c: '#ea5534' }, FTINT = { a: '#fbe9b4', v: '#f6a084', b: '#f6a084', c: '#f6a084' }; // (round 61: yellow scribble, then the coral one that runs on down) // (round 56: two lines on the poster, red-orange and powder)
+const FHUE = { a: '#2e70c8', v: '#93c3e8', b: '#93c3e8', c: '#93c3e8' }, FTINT = { a: '#6f9fe0', v: '#dcecf8', b: '#dcecf8', c: '#dcecf8' }; // (round 62: our blue + powder) // (round 61: yellow scribble, then the coral one that runs on down) // (round 56: two lines on the poster, red-orange and powder)
 const HUE = { a: '#ea5534', v: '#1f3478', b: '#4a8ddb', c: '#4a8ddb' }, TINT = { a: '#f6a084', v: '#5266b0', b: '#a3cdf0', c: '#a3cdf0' } // round 39: her pick from the palette board (red-orange, navy → soft blue); // version B's colours
 /* the palette, tuned for the airbrush: blue, violet, pink, orange (peach is now the orange; aqua became a pale lavender) */
 const C = { ink: '#141414', paper: '#ece9e2', aqua: '#93c3e8', blue: '#2e70c8', violet: '#f2d993', pink: '#ee6650', peach: '#eba0a4' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
@@ -598,7 +598,7 @@ const STORY = (b) => {
     ['loop', ell2(2.5, 0.73, 0.36, 0.33)],                                                        // a new product to launch: one tall loop
     [null, [[3.1, 0.72], [3.35, 0.68], [3.6, 0.63], [3.82, 0.62], [3.98, 0.56], [4.1, 0.49]]],
     ['loop', [[4.22, 0.42], [4.36, 0.36], [4.5, 0.32], [4.66, 0.31], [4.8, 0.33], [4.94, 0.37], [5.08, 0.42]]], // (round 59) sales that need a push: the scribble rises over the word; the push happens under it
-    [null, [[5.3, 0.5], [5.45, 0.66], [5.62, 0.82], [5.85, 0.9], [6.2, 0.92], [6.6, 0.915], [6.9, 0.88], [7.1, 0.82]]], // (round 58) For now.: one calm wave, no scribble
+    [null, [[5.3, 0.5], [5.5, 0.68], [5.75, 0.82], [6.1, 0.9], [6.5, 0.93], [6.85, 0.935], [7.05, 0.935]]], // (round 58) For now.: one calm wave, no scribble
   ];
 };
 /**
@@ -647,12 +647,12 @@ const FLOW3 = (tall, phone) => (tall ? {
   scr: 1,
   main: [[-0.08, 0.5], [0.1, 0.47], [0.4, 0.45], [0.62, 0.47], [0.84, 0.56], [0.86, 0.64], [0.62, 0.68], [0.36, 0.7], [0.24, 0.77], [0.4, 0.83, 'next'], [0.75, 0.82], [1.05, 0.77], [1.3, 0.72, 'off'], [1.5, 0.66], [1.4, 0.56], [1.15, 0.56, 'on'],
     [0.9, 0.6], [0.7, 0.66], [0.52, 0.76], [0.58, 0.88], [0.48, 0.96, 'next'], [0.45, 1.03]],
-  ribbons: [{ seg: 0, tx: '#17243f', buz: 1 }, { seg: 1, tx: '#fff' }],
+  ribbons: [{ seg: 0, tx: '#fff', buz: 1 }, { seg: 1, tx: '#17243f' }],
 } : {
   scr: 1,
   main: [[-0.05, 0.93], [0.14, 0.92], [0.34, 0.88], [0.5, 0.8], [0.56, 0.62], [0.62, 0.38], [0.72, 0.18], [0.86, 0.12], [0.94, 0.22], [0.9, 0.36], [0.76, 0.42], [0.62, 0.5], [0.64, 0.64], [0.78, 0.7, 'next'], [0.92, 0.64], [1.05, 0.52], [1.2, 0.3, 'off'], [1.42, 0.12], [1.38, 0.3], [1.14, 0.24, 'on'],
     [0.96, 0.3], [0.84, 0.4], [0.74, 0.54], [0.77, 0.72], [0.72, 0.86], [0.69, 0.96, 'next'], [0.68, 1.03]],
-  ribbons: [{ seg: 0, tx: '#17243f', buz: 1 }, { seg: 1, tx: '#fff' }],
+  ribbons: [{ seg: 0, tx: '#fff', buz: 1 }, { seg: 1, tx: '#17243f' }],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
 const STORY_END_Y = 0.675; // the height her bowl (BASKET_LINE) begins at
@@ -810,6 +810,7 @@ function initStory() {
   giantLayer.after(keep(giantW));
   giants.forEach((g) => { const c = g.el.cloneNode(true); giantW.append(c); const A = [g.el, ...g.el.querySelectorAll('*')], B = [c, ...c.querySelectorAll('*')]; g.pairs = A.map((a, i) => [a, B[i]]); });
   const twin = (g) => g.pairs.forEach(([a, b]) => { if (b.style.cssText !== a.style.cssText) b.style.cssText = a.style.cssText; if (b.className !== a.className) b.className = a.className; });
+  let posterA = 0, posterE = 0, posterP = -1; // (round 62: both scribbles appear together — drawn whole, revealed by one sweep)
   let maskK = '', squeeze = null, cut = null; // (round 53: the push squeezes the word AND its stretch of line to the left, then lets go)
   const sqX = (x) => (!squeeze || x <= squeeze.x0 ? x : x < squeeze.x1 ? squeeze.x0 + (x - squeeze.x0) * squeeze.k : x - (squeeze.x1 - squeeze.x0) * (1 - squeeze.k));
   function lineMask(head) {
@@ -1139,9 +1140,10 @@ function initStory() {
   const laneDefs = document.createElementNS(NS, 'defs'); words.append(keep(laneDefs));
   let lanes = [], laneK = '';
   let ribbonsW = [];
-  let laneLightG = null, laneLightR = null, laneLK = '';
+  let laneLightG = null, laneLightR = null, laneLK = '', laneClipR = null;
   function layLanes(built, iEnd) {
     laneG.innerHTML = ''; laneDefs.innerHTML = ''; lanes = [];
+    laneDefs.insertAdjacentHTML('beforeend', `<clipPath id="laneClip" clipPathUnits="userSpaceOnUse"><rect x="0" y="${-H}" width="${worldW}" height="${worldH + H * 2}"/></clipPath>`); laneClipR = laneDefs.querySelector('#laneClip rect'); laneG.setAttribute('clip-path', 'url(#laneClip)');
     { const R = Math.max(W, H) * 0.3;
       laneDefs.insertAdjacentHTML('beforeend', `<radialGradient id="laneLightG" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${R.toFixed(0)}"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="laneLightM" maskUnits="userSpaceOnUse" x="${(-W).toFixed(0)}" y="${(-H * 2).toFixed(0)}" width="${(worldW + W * 2).toFixed(0)}" height="${(worldH + H * 4).toFixed(0)}"><rect x="${(-W).toFixed(0)}" y="${(-H * 2).toFixed(0)}" width="${(worldW + W * 2).toFixed(0)}" height="${(worldH + H * 4).toFixed(0)}" fill="url(#laneLightG)"/></mask>`);
       laneLightG = laneDefs.querySelector('#laneLightG'); laneLightR = laneDefs.querySelector('#laneLightM rect'); }
@@ -1550,7 +1552,7 @@ function initStory() {
       let offA = 0, offB = 0; const iF = D.length, tall = W < H, fy0 = tall ? lineLimit : 0, fsx = W / (tall ? 375 : 1280), fsy = tall ? (H - lineLimit - 24) / 580 : H / 800;
       flowX = X(FX);
       const FL3 = FLOW3(tall, mob && W < 600), fp = ([fx, fy]) => FL3.scr ? [flowX + fx * W, fy * H] : [flowX + fx * W, hb.y0 + (PH && fy > 1 ? hb.h + (fy - 1) * 520 * H / 1846 : fy * hb.h)]; // (round 49, phones: under the word, her poster's own spacing)
-      if (!PH) { const [x0, y0] = fp(FL3.main[0]), [x1, y1] = fp(FL3.main[1]); put([[x0 - (x1 - x0) * 0.9, y0 - (y1 - y0) * 0.9]]); } else { const a = D[D.length - 1], [x0, y0] = fp(FL3.main[0]); put([[(a[0] + x0) / 2, (a[1] + y0) / 2 + H * 0.03]]); } // (round 45: the line comes in on the line of its first stretch, off the left edge — no curl where it turns into the poster)
+      if (!PH) { if (!FL3.scr) { const [x0, y0] = fp(FL3.main[0]), [x1, y1] = fp(FL3.main[1]); put([[x0 - (x1 - x0) * 0.9, y0 - (y1 - y0) * 0.9]]); } } else { const a = D[D.length - 1], [x0, y0] = fp(FL3.main[0]); put([[(a[0] + x0) / 2, (a[1] + y0) / 2 + H * 0.03]]); } // (round 45: the line comes in on the line of its first stretch, off the left edge — no curl where it turns into the poster)
       FL3.main.forEach((q) => { if (q[2] === 'off') offA = D.length; if (q[2] === 'on') offB = D.length; put([fp(q)], q[2] === 'next' ? 'next' : null); });
       ribbonsW = FL3.ribbons.map((r) => ({ ...r, P: r.seg != null ? null : smoothPath(r.p.map(fp), w, 3, Math.max(12, Math.min(W, H) * 0.02)) }));
       // VERSION E round 7 — no basket: the capabilities run on the strands through the poster; from there the line goes
@@ -1677,7 +1679,8 @@ function initStory() {
     const inLoop = new Uint8Array(pts.length);
     built.lp.forEach((r) => { for (let i = r.from; i <= r.to; i++) inLoop[i] = 1; });
     cost = [0];
-    const slow = (x, i) => (i > built.offA && i < built.offB ? 0.04 : i >= built.offB && pts[i].y < H * 1.05 ? 0.22 : i > built.cDone - 40 ? 1.1 : i > built.hEnd ? 0.45 : i >= built.fl ? 1.2 : x > X(5.9) ? 1.3 : 1);
+    const pA0 = (() => { let a = built.fl; while (a < pts.length - 1 && pts[a].x < flowX) a++; return a; })();
+    const slow = (x, i) => (i > built.offA && i < built.offB ? 0.02 : i >= pA0 && (i < built.offA || pts[i].y < H * 1.05) ? 0.2 : i > built.cDone - 40 ? 1.1 : i > built.hEnd ? 0.45 : i >= built.fl ? 1.2 : x > X(5.9) ? 1.3 : 1);
     // (the pace eases from one stretch into the next: the pen never suddenly speeds up or slows down)
     const pace = gauss(pts.map((p, i) => (inLoop[i] ? SCROLL.loop : SCROLL.calm) * slow(p.mx, i)), (u * 0.16) / 3);
     for (let i = 1; i < pts.length; i++) cost.push(cost[i - 1] + (pts[i].len - pts[i - 1].len) * pace[i]);
@@ -1699,8 +1702,9 @@ function initStory() {
     });
     loops = []; rides.forEach((r) => r.text.remove());
     // where the camera comes to rest for them: the pen runs on to the right side of the screen, all three in view
-    let iE = built.offB; while (iE < pts.length - 1 && pts[iE].x < flowX + W + w * 2 && pts[iE].y < H + w * 2) iE++; // (round 8: the second 3D scribble has left the poster) // (round 7: the line and its strands have run off the right: the poster is complete) // (the line has run on to the right edge)
+    let iE = built.offB; while (iE < pts.length - 1 && pts[iE].x > flowX + W) iE++; while (iE < pts.length - 1 && pts[iE].x < flowX + W + w * 2 && pts[iE].y < H + w * 2) iE++; // (round 62: the second pass starts off the right edge) // (round 8: the second 3D scribble has left the poster) // (round 7: the line and its strands have run off the right: the poster is complete) // (the line has run on to the right edge)
     if (bk.done <= iE + 2) bk.done = Math.min(pts.length - 1, iE + 3); // (round 7: the poster's screen is where the basket was: the camera holds there, then goes on to the clients)
+    { let a = built.fl; while (a < iE && pts[a].x < flowX) a++; posterA = a; posterE = iE; }
     flow0 = X(PH ? STOPS_M[STOPS_M.length - 1] : STOPS[STOPS.length - 1]); flow1 = pts[iE].mx; flowP = flow1 - flowX;
     { const i0 = pts.findIndex((p) => p.mx >= flow0); flowL0 = pts[i0].len; let i6 = built.fl; while (i6 < pts.length - 1 && pts[i6].x < flowX + W * 0.55) i6++; flowL1 = Math.max(flowL0 + 1, pts[i6].len); flowC0 = flow0 - follow; } // the camera's ride to them
     // the line's colours: black through the story, then one brand colour per loop, its word included
@@ -1718,8 +1722,8 @@ function initStory() {
         const c2 = ramp([[0, C.ink], [f0, C.ink], ...run(FTINT), [held, FTINT.c], [held + h * 4.5, '#93c3e8'], [Math.max(held + h * 4.5 + 1, cr0), '#93c3e8'], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#e2daf2'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#e2dcf5']]);
         const rgb = (s) => (s[0] === '#' ? [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255) : s.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255));
         // how much of an object the line is: flat next to the logo, lifting slightly through the story, full once it flows
-        const depth = pts.map((p) => 0.3 * smoother(clamp((p.len - u * 1.7) / (u * 1.6), 0, 1))); // (round 61: flat marker all the way, like the rest of the site)
-        lac.setLine({ pts, half: nibA, col: colors.map(rgb), col2: pts.map((p) => rgb(c2(p.len))), depth, w, u });
+        const depth = pts.map(() => 0); // (round 62: no 3D anywhere — one flat marker)
+        lac.setLine({ pts, half: nibA, col: colors.map(rgb), col2: colors.map(rgb), depth, w, u }); void c2; // (round 62: one flat colour across the stroke — no tube shading)
       } }
 
     // the capabilities: coloured tags that fall into the basket (see layPills)
@@ -1899,11 +1903,16 @@ function initStory() {
     });
     online.forEach((o) => { const on = head >= o.at; if (on !== o.on) { o.on = on; o.text.classList.toggle('is-on', on); } });
     loops.forEach((l, i) => { const on = head >= l.stopAt - 2; if (on !== rides[i].on) { rides[i].on = on; rides[i].text.classList.toggle('is-on', on); } });
-    moveHead(dt); moveLanes(head);
+    // (round 62) on the poster both scribbles come in together: the line is drawn whole there and wiped on from the left
+    let headR = head; posterP = -1;
+    if (posterE > posterA && head > posterA && head < posterE) { posterP = (head - posterA) / (posterE - posterA); headR = posterE; }
+    if (squeeze == null && !(cut && cut.push)) cut = posterP >= 0 ? { x: flowX - cam + posterP * W * 1.15, s: 80 } : null;
+    if (laneClipR) laneClipR.setAttribute('width', posterP >= 0 ? Math.max(0, flowX + posterP * W * 1.15).toFixed(0) : worldW);
+    moveHead(dt); moveLanes(headR);
 
     moveLight(dt);
     const drawn = `${light.show.toFixed(3)}|${light.x.toFixed(1)}|${light.y.toFixed(1)}|${head.toFixed(3)}|${cam.toFixed(2)}|${camY.toFixed(2)}|${intro < 9 ? intro.toFixed(3) : 9}|${W}|${H}|${squeeze ? squeeze.k.toFixed(3) : 1}|${cut ? cut.x.toFixed(1) : 0}`;
-    if (drawn !== lastDrawn) { render(head); lastDrawn = drawn; }
+    if (drawn + posterP.toFixed(4) !== lastDrawn) { render(headR); lastDrawn = drawn + posterP.toFixed(4); }
     raf = visible ? RAF(frame) : 0;
   }
 
