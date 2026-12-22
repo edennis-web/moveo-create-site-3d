@@ -41,7 +41,7 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* The circle site's colours: aqua → blue → violet → pink → peach. (Keep in sync with :root in styles.css.) */
 /* The line's own run of colors, all growing out of the blue: blue → a violet next to it → a cool pink (same family as the blue,
    no warm pink). HUE = the colors, TINT = the tint each one leans to over the curve of the body. The tags use them too. */
-const FHUE = { a: '#ea5534', v: '#93c3e8', b: '#93c3e8', c: '#4a8ddb' }, FTINT = { a: '#f6a084', v: '#dcecf8', b: '#dcecf8', c: '#a3cdf0' }; // (round 56: two lines on the poster, red-orange and powder)
+const FHUE = { a: '#f6d77c', v: '#ea5534', b: '#ea5534', c: '#ea5534' }, FTINT = { a: '#fbe9b4', v: '#f6a084', b: '#f6a084', c: '#f6a084' }; // (round 61: yellow scribble, then the coral one that runs on down) // (round 56: two lines on the poster, red-orange and powder)
 const HUE = { a: '#ea5534', v: '#1f3478', b: '#4a8ddb', c: '#4a8ddb' }, TINT = { a: '#f6a084', v: '#5266b0', b: '#a3cdf0', c: '#a3cdf0' } // round 39: her pick from the palette board (red-orange, navy → soft blue); // version B's colours
 /* the palette, tuned for the airbrush: blue, violet, pink, orange (peach is now the orange; aqua became a pale lavender) */
 const C = { ink: '#141414', paper: '#ece9e2', aqua: '#93c3e8', blue: '#2e70c8', violet: '#f2d993', pink: '#ee6650', peach: '#eba0a4' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
@@ -640,22 +640,19 @@ const FLOW = (e, tall) => (tall ? [ // phones, upright tablets: the same ribbon,
  * through the S, turns right round on itself over the word — the shift — and goes down through the t and out; under the
  * word two hand-drawn bands, red and yellow, wobble and cross (the yellow comes in high on the left, over the line), with
  * what we do on them. Units as before: x in screen widths, y in the word's ink (0 its top, 1 its baseline). */
+// (round 61, her pick "01+" from the Shift board) the words on the left, and on the right our own line as two flat marker
+// scribbles carrying what we do: first a yellow one, looping; then, back in from the right, a coral one that runs on down
+// to the clients. Units: x in screen widths from the poster's left edge, y in screen heights (scr). Phones: under the words.
 const FLOW3 = (tall, phone) => (tall ? {
-  main: [[-0.07, 1.3], [0.05, 1.12], [0.25, 0.86], [0.45, 0.7], [0.65, 0.78], [0.8, 0.98, 'next'], [0.95, 0.86], [1.15, 0.55], [1.4, 0.3], [1.5, -0.4], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.3, 0.25, 'on'],
-    [0, 0.4], [0.25, 0.68], [0.45, 0.98], [0.65, 1.1], [0.85, 1.0], [1.02, 1.12], [1.14, 1.6], [1.1, 2.6], [0.9, 3.6], [0.62, 4.3], [0.55, 4.6], [0.62, 4.5, 'next'], [0.55, 4.4], [0.5, 4.56], [0.7, 4.8], [1.0, 5.05], [1.15, 5.25]],
-  ribbons: [
-    { c: '#ee6650', tx: '#fff', p: [[-0.15, 1.92], [0.2, 1.78], [0.45, 1.98], [0.7, 1.8], [0.95, 2.0], [1.2, 1.9]] },
-    { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 0.55], [0.02, 1.0], [0.12, 1.7], [0.3, 2.2], [0.55, 2.06], [0.8, 2.24], [1.0, 2.11], [1.2, 2.2]] },
-  ],
+  scr: 1,
+  main: [[-0.08, 0.5], [0.1, 0.47], [0.4, 0.45], [0.62, 0.47], [0.84, 0.56], [0.86, 0.64], [0.62, 0.68], [0.36, 0.7], [0.24, 0.77], [0.4, 0.83, 'next'], [0.75, 0.82], [1.05, 0.77], [1.3, 0.72, 'off'], [1.5, 0.66], [1.4, 0.56], [1.15, 0.56, 'on'],
+    [0.9, 0.6], [0.7, 0.66], [0.52, 0.76], [0.58, 0.88], [0.48, 0.96, 'next'], [0.45, 1.03]],
+  ribbons: [{ seg: 0, tx: '#17243f', buz: 1 }, { seg: 1, tx: '#fff' }],
 } : {
-  // (round 56: two 3D lines through the poster — the red-orange one first, rising across the word; then, back in from the
-  // left, the powder one dipping through it, under the h and the f, and on down the right to the clients' curl)
-  main: [[0.02, 2.42], [0.11, 2.3], [0.2, 1.8], [0.27, 1.25], [0.344, 0.6], [0.451, 0.32], [0.557, 0.2], [0.656, 0.26], [0.754, 0.42], [0.852, 0.58, 'next'], [0.943, 0.34], [1.025, -0.1], [1.107, -0.25], [1.3, -1.2], [1.5, -2.5, 'off'], [0.5, -3.8], [-0.3, -3.0], [-0.123, -0.43, 'on'],
-    [0.082, -0.14], [0.246, 0.07], [0.369, 0.43], [0.492, 0.86], [0.615, 1.11], [0.738, 1.07], [0.836, 0.86], [0.918, 0.89], [0.984, 1.36], [1.008, 2.07], [0.97, 2.6, 'next'], [0.92, 3.0]],
-  ribbons: [
-    { c: '#ee6650', tx: '#fff', p: [[-0.15, 2.08], [0.08, 1.94], [0.22, 2.12], [0.38, 1.92], [0.55, 2.06], [0.68, 2.26], [0.82, 2.04], [0.95, 1.9], [1.1, 2.08], [1.3, 1.98]] },
-    { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 0.6], [0.0, 0.98], [0.1, 1.55], [0.2, 2.05], [0.35, 2.36], [0.5, 2.2], [0.62, 2.1], [0.78, 2.34], [0.92, 2.46], [1.05, 2.28], [1.3, 2.38]] },
-  ],
+  scr: 1,
+  main: [[-0.05, 0.93], [0.14, 0.92], [0.34, 0.88], [0.5, 0.8], [0.56, 0.62], [0.62, 0.38], [0.72, 0.18], [0.86, 0.12], [0.94, 0.22], [0.9, 0.36], [0.76, 0.42], [0.62, 0.5], [0.64, 0.64], [0.78, 0.7, 'next'], [0.92, 0.64], [1.05, 0.52], [1.2, 0.3, 'off'], [1.42, 0.12], [1.38, 0.3], [1.14, 0.24, 'on'],
+    [0.96, 0.3], [0.84, 0.4], [0.74, 0.54], [0.77, 0.72], [0.72, 0.86], [0.69, 0.96, 'next'], [0.68, 1.03]],
+  ribbons: [{ seg: 0, tx: '#17243f', buz: 1 }, { seg: 1, tx: '#fff' }],
 });
 const MP = { th: 20, fs: 11, pad: 8 }; // phones: the basket's tags (height, DM Mono size, side padding)
 const STORY_END_Y = 0.675; // the height her bowl (BASKET_LINE) begins at
@@ -1014,7 +1011,7 @@ function initStory() {
      (a second copy of the poster above the line, with only those letters), the rest under it. Out of the line come
      more lines (strands) on either side, and on each runs one group of what we do, sliding along. Under the poster:
      the thinking · the craft · the execution. */
-  const FH = { l1: 'We make it', l2: 'Shift' }; // (round 53: her new line, instead of 'all flow.')
+  const FH = { l1: 'We make it', l2: 'SHIFT' }; // (round 61: in capitals, drawn by bendWord) // (round 53: her new line, instead of 'all flow.')
   const ON_TOP = [1, 3]; // (round 56: the h and the f lie over the lines) // a, l, l (of flow), w: these lie over the line; l, f, o, . under it
   const mkHead = (top) => {
     const el = document.createElement('div'); el.className = `fhead${top ? ' fhead--top' : ''}`; el.setAttribute('aria-hidden', 'true');
@@ -1026,28 +1023,74 @@ function initStory() {
   cv.before(keep(fhB)); track.after(keep(fhT)); fhT.after(keep(fhWrap)); // (round 53: where the line runs behind Shift, the letters turn white on it)
   [...fhW.children[1].children].forEach((c, i) => { if (ON_TOP.includes(i)) c.classList.add('off'); });
   [...fhT.children[1].children].forEach((c, i) => { if (!ON_TOP.includes(i)) c.classList.add('off'); });
+  fhT.style.display = 'none'; fhWrap.style.display = 'none'; fhB.children[1].style.visibility = 'hidden'; // (round 61: the lines no longer cross the word; SHIFT is drawn by bendWord)
+  /* (round 61, her reference: Typo Berlin "Shift") SHIFT printed on a strip of paper that keeps bending, pleating, waving and
+     twisting, fast — in our font, all black; drawn on a canvas at the screen's full resolution, in thin vertical slices */
+  const bend = (() => {
+    const N = 140, cvb = document.createElement('canvas'), off = document.createElement('canvas'), bx = cvb.getContext('2d'), oc = off.getContext('2d');
+    cvb.className = 'fhead__bend'; cvb.setAttribute('aria-hidden', 'true'); fhB.append(cvb);
+    let wd = 0, fs = 0, dpr = 1, ox = 0, cy = 0, sw = 0, x0 = 0, y0 = 0;
+    const font = (f) => `700 ${f}px Unbounded, system-ui, sans-serif`;
+    const widthAt = (f) => { oc.font = font(f); if ('letterSpacing' in oc) oc.letterSpacing = `${(f * 0.02).toFixed(2)}px`; return oc.measureText(FH.l2).width; };
+    const size = (f, left, top) => {
+      fs = f; dpr = Math.min(3, devicePixelRatio || 1); wd = widthAt(f); const asc = oc.measureText(FH.l2).actualBoundingBoxAscent || f * 0.72;
+      off.width = Math.ceil((wd + 4) * dpr); off.height = Math.ceil(f * dpr);
+      oc.setTransform(dpr, 0, 0, dpr, 0, 0); oc.clearRect(0, 0, wd + 4, f); oc.font = font(f); if ('letterSpacing' in oc) oc.letterSpacing = `${(f * 0.02).toFixed(2)}px`;
+      oc.fillStyle = C.ink; oc.textBaseline = 'alphabetic'; oc.fillText(FH.l2, 0, f / 2 + asc / 2);
+      ox = f * 0.3; const CW = wd * 1.25 + ox * 2, CH = f * 2.3; cy = CH / 2; sw = wd / N;
+      cvb.width = Math.ceil(CW * dpr); cvb.height = Math.ceil(CH * dpr); cvb.style.width = `${CW.toFixed(1)}px`; cvb.style.height = `${CH.toFixed(1)}px`;
+      x0 = left - ox; y0 = top + f * 0.36 - cy; cvb.style.left = `${Math.round(x0)}px`; cvb.style.top = `${Math.round(y0)}px`;
+    };
+    const ss = (a, b, x) => { const t = c01((x - a) / (b - a)); return t * t * (3 - 2 * t); }; void ss;
+    const POSES = [
+      () => [0, 0, 1],                                                                       // flat
+      (u) => [-0.16 + 0.9 * Math.pow(u, 1.5), 0, 1.04],                                       // bends down
+      (u) => [0.1, 1.0 * Math.tanh(3 * Math.sin(5 * Math.PI * u + 0.4)), 1 - 0.22 * u],       // pleated
+      () => [0, 0, 1],
+      (u) => [0.42 * Math.sin(2 * Math.PI * u), 0.35 * Math.cos(2 * Math.PI * u), 1],         // wave
+      (u) => [0.05, 0, 0.62 + 0.38 * Math.cos(2 * Math.PI * u)],                              // twist
+      (u) => [0.2 - 0.6 * u, 0.25 * u, 0.88 + 0.3 * u],                                      // bends up
+    ];
+    const HOLD = 0.3, MOVE = 0.45;
+    let alpha = 0, live = false, t0 = 0;
+    const draw = (t) => {
+      bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, cvb.width, cvb.height); if (alpha <= 0 || !wd) return;
+      bx.globalAlpha = alpha; bx.imageSmoothingQuality = 'high';
+      const per = HOLD + MOVE, k = Math.floor(t / per), e = reduced ? 0 : E3(E3(c01((t - k * per - HOLD) / MOVE)));
+      const A = reduced ? POSES[0] : POSES[k % POSES.length], B = reduced ? POSES[0] : POSES[(k + 1) % POSES.length];
+      let x = 0, y = 0;
+      for (let i = 0; i < N; i++) {
+        const q = (i + 0.5) / N, pa = A(q), pb = B(q), a = lerp(pa[0], pb[0], e), f = lerp(pa[1], pb[1], e), h = lerp(pa[2], pb[2], e), c = Math.cos(f);
+        bx.setTransform(dpr, 0, 0, dpr, 0, 0); bx.translate(ox + x, cy + y); bx.rotate(a); bx.scale(Math.max(0.04, c), h);
+        bx.drawImage(off, i * sw * dpr, 0, (sw + 1.6) * dpr, off.height, -0.3, -fs / 2, sw + 1.6, fs);
+        x += sw * Math.cos(a) * c; y += sw * Math.sin(a) * c;
+      }
+    };
+    const loop = (now) => { if (live) draw((now - t0) / 1000); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    return { widthAt, size, set(al, on) { alpha = al; if (on && !live) t0 = performance.now(); live = on; if (!on) draw(0); } };
+  })();
   const fhParts = [fhB, fhT, fhW].map((el) => ({ el, l1: el.children[0], l2: el.children[1], it: el.children[2], ws: [...el.children[0].children], ch: [...el.children[1].children], its: [...el.children[2].children] }));
   let hb = null, fhK = '';
   function layHead(gut, fx, navB) {
-    // (round 53, after her river page: everything centred — We make it, the big Shift under it, the credits at the bottom)
-    const A = fhParts[0], ph = mob && W < 600;
+    // (round 61) the words on the left, big SHIFT under "We make it", the credits under it; phones: all of it on top, the scribbles below
+    const A = fhParts[0], ph = mob && W < 600, tall = W < H;
     fhParts.forEach((P) => { P.l2.classList.remove('is-two', 'is-ph'); });
-    A.l2.style.fontSize = '100px';
-    const f2 = Math.min((100 * (W - gut * 2) * (ph ? 0.96 : 0.82)) / A.l2.scrollWidth, H * (ph ? 0.2 : mob ? 0.2 : 0.27));
-    const f1 = ph ? W * 0.075 : f2 * (mob ? 0.42 : 0.3), fi = ph ? clamp(W * 0.044, 14, 17) : mob ? clamp(W * 0.036, 14, 18) : clamp(W * 0.0135, 15, 21);
-    fhParts.forEach((P) => { P.l2.style.fontSize = `${f2.toFixed(1)}px`; P.l1.style.fontSize = `${f1.toFixed(1)}px`; P.it.style.fontSize = `${fi.toFixed(1)}px`; P.it.classList.toggle('is-col', ph); P.it.classList.toggle('is-row', !ph); P.it.classList.toggle('is-ctr', true); P.it.style.width = ''; });
-    const h1 = A.l1.offsetHeight, w1 = A.l1.offsetWidth, h2 = A.l2.offsetHeight, wd2 = A.l2.offsetWidth, hi = A.it.offsetHeight, wI = A.it.offsetWidth;
-    const t1 = ph ? Math.max(navB + 34, H * 0.17) : Math.max(navB + 24, H * 0.13);
-    const t2 = t1 + h1 + f2 * (ph ? 0.16 : 0.03);
-    const tI = ph ? H - 40 - hi : H - Math.max(34, H * 0.06) - hi;
-    const l2x = (W - wd2) / 2 + h2 * 0.176 * 0.35; // (the slant leans it right: set back by about half of it)
+    const gx = ph ? Math.max(gut, W * 0.07) : Math.max(gut, W * 0.06);
+    const f2 = Math.min((100 * W * (tall ? 0.84 : 0.4)) / bend.widthAt(100), H * (tall ? 0.16 : 0.24));
+    const f1 = ph ? W * 0.072 : f2 * (tall ? 0.36 : 0.3), fi = ph ? clamp(W * 0.04, 13, 16) : mob ? clamp(W * 0.03, 13, 17) : clamp(W * 0.0125, 14, 19);
+    fhParts.forEach((P) => { P.l2.style.fontSize = `${f2.toFixed(1)}px`; P.l1.style.fontSize = `${f1.toFixed(1)}px`; P.it.style.fontSize = `${fi.toFixed(1)}px`; P.it.classList.toggle('is-col', ph); P.it.classList.toggle('is-row', !ph); P.it.classList.toggle('is-ctr', false); P.it.style.width = ''; });
+    const h1 = A.l1.offsetHeight, hi = A.it.offsetHeight, h2 = f2 * 0.8;
+    const g1 = f2 * 0.42, g2 = f2 * (ph ? 0.5 : 0.62), block = h1 + g1 + h2 + g2 + hi;
+    const t1 = tall ? Math.max(navB + 28, H * 0.11) : Math.max(navB + 24, (H - block) / 2);
+    const t2 = t1 + h1 + g1, tI = t2 + h2 + g2;
     fhParts.forEach((P) => {
-      P.l1.style.left = `${Math.round(fx + (W - w1) / 2)}px`; P.l2.style.left = `${Math.round(fx + l2x)}px`;
+      P.l1.style.left = `${Math.round(fx + gx)}px`; P.l2.style.left = `${Math.round(fx + gx)}px`;
       P.l1.style.top = `${Math.round(t1)}px`; P.l2.style.top = `${Math.round(t2)}px`;
-      P.it.style.left = `${Math.round(fx + (W - wI) / 2)}px`; P.it.style.top = `${Math.round(tI)}px`;
+      P.it.style.left = `${Math.round(fx + gx)}px`; P.it.style.top = `${Math.round(tI)}px`;
     });
-    // the bold word's ink, from its ascenders' tops to its baseline (the line's path is set in these units)
-    hb = { x0: l2x + f2 * 0.02, y0: t2 + h2 * 0.08, wd: wd2 - f2 * 0.06, h: h2 * 0.8 };
+    bend.size(f2, fx + gx, t2);
+    hb = { x0: gx, y0: t2, wd: bend.widthAt(f2), h: h2 };
     fhK = '';
   }
 
@@ -1085,10 +1128,10 @@ function initStory() {
       // (round 53) Shift: each letter comes in off its place, sideways — every other one from the other side — and snaps into line
       P.ch.forEach((c, i) => { const t = c01((tt - 0.78 - i * 0.07) / 0.5), b = BACK(t); c.style.transform = `translate(${((1 - b) * (i % 2 ? 55 : -55)).toFixed(1)}%,${((1 - E3(t)) * 18).toFixed(1)}%)`; c.style.opacity = Math.min(1, t * 2.5).toFixed(3); });
       P.its.forEach((x, k) => { const t = E3(c01((tt - 1.45 - k * 0.12) / 0.45)); x.style.transform = `translateY(${((1 - t) * 60).toFixed(1)}%)`; x.style.opacity = t.toFixed(3); });
-      P.l2.style.transformOrigin = '50% 60%'; P.l2.style.transform = `rotateY(${rot.toFixed(2)}deg) skewX(-10deg)`;
     });
     // (round 56) the shift: once in, the word turns over once like a mirror, and as it turns the whole screen changes colour;
     // the word's own colour swaps while it is edge-on, so the swap is never seen
+    void rot; { const t = E3(c01((tt - 0.6) / 0.45)); bend.set(far ? 0 : t, !far && t > 0.99); }
     const sh = false; if (sh !== fhSh) { fhSh = sh; document.body.classList.toggle('is-shifted', sh); }
   }
   /* the strands: offset copies of the line through the poster, each with one group of what we do sliding along it */
@@ -1109,6 +1152,13 @@ function initStory() {
     // (round 54: they come in with the line's first pass over the poster, one after the other)
     let a0 = built.fl; while (a0 < built.offA && pts[a0].x < flowX + W * 0.1) a0++; const span = Math.max(1, built.offA - a0) * 0.9;
     ribbonsW.forEach((r, k) => {
+      let seg = null;
+      if (r.seg != null) { // (round 61) on our own line: its first pass (yellow) or its second (coral), from where it is on the poster's screen
+        let i0 = r.seg ? built.offB : built.fl, i1 = r.seg ? iEnd : built.offA;
+        if (!r.seg) while (i0 < i1 && pts[i0].x < flowX + W * 0.01) i0++;
+        if (r.seg) { i1 = i0; while (i1 < pts.length - 1 && pts[i1].y < H * 1.02) i1++; }
+        seg = [i0, i1]; r.P = pts.slice(i0, i1 + 1).map((q) => ({ x: q.x, y: q.y }));
+      }
       const Q = r.P, len = [0]; for (let j = 1; j < Q.length; j++) len.push(len[j - 1] + Math.hypot(Q[j].x - Q[j - 1].x, Q[j].y - Q[j - 1].y));
       const d = polyD(Q.filter((q, j) => j % 2 === 0 || j === Q.length - 1)), id = `lane${k}`, total = len[len.length - 1];
       const mask = document.createElementNS(NS, 'mask'); mask.id = `${id}m`; mask.setAttribute('maskUnits', 'userSpaceOnUse');
@@ -1117,7 +1167,7 @@ function initStory() {
       laneDefs.append(mask);
       const path = document.createElementNS(NS, 'path'); path.id = id; path.setAttribute('d', d); path.setAttribute('class', 'lane');
       path.setAttribute('stroke-width', lh.toFixed(1)); path.setAttribute('stroke', 'none');
-      { // (round 58: drawn like our marker — its width swells and thins a touch along the way)
+      if (!seg) { // (round 58: drawn like our marker — its width swells and thins a touch along the way)
         const Lt = [], Rt = []; Q.forEach((q, j) => { const a = Q[Math.max(0, j - 1)], b = Q[Math.min(Q.length - 1, j + 1)], tx = b.x - a.x, ty = b.y - a.y, tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl;
           const hw = (lh / 2) * (1 + 0.1 * Math.sin(len[j] / (lh * 7) + k * 1.7) + 0.05 * Math.sin(len[j] / (lh * 2.6) + k)); Lt.push(`${(q.x + nx * hw).toFixed(1)},${(q.y + ny * hw).toFixed(1)}`); Rt.push(`${(q.x - nx * hw).toFixed(1)},${(q.y - ny * hw).toFixed(1)}`); });
         const band = document.createElementNS(NS, 'path'); band.setAttribute('class', 'laneband'); band.setAttribute('d', `M${Lt.join('L')}L${Rt.reverse().join('L')}Z`); band.setAttribute('fill', r.c); band.setAttribute('mask', `url(#${id}m)`); laneG.append(band); }
@@ -1145,7 +1195,7 @@ function initStory() {
       const tube = document.createElementNS(NS, 'g'); tube.setAttribute('mask', 'url(#laneLightM)'); tube.setAttribute('class', 'lanetube');
       tube.innerHTML = `<path d="${d}" stroke="#1d1446" stroke-opacity=".34" stroke-width="${lh.toFixed(1)}"/><path d="${d}" stroke="${r.c}" stroke-width="${(lh * 0.56).toFixed(1)}"/><path d="${d}" stroke="#fff" stroke-opacity=".6" stroke-width="${(lh * 0.14).toFixed(1)}" transform="translate(0 ${(-lh * 0.12).toFixed(1)})"/>`;
       laneG.append(path, text); // (round 12: the flat ribbons stay flat — only the 3D line answers the light)
-      lanes.push({ path, tube: [...tube.children], mpath: mask.firstChild, tp, total, cyc, unit: fix && fix.first, sh: fix ? fix.ph / Math.max(1, cyc) : k * 0.37, v: (fix ? 20 : 24) + k * 5, s0: a0 + span * (0.04 + k * 0.2), s1: a0 + span * (0.55 + k * 0.16) });
+      lanes.push({ path, tube: [...tube.children], mpath: mask.firstChild, tp, total, cyc, unit: fix && fix.first, sh: fix ? fix.ph / Math.max(1, cyc) : k * 0.37, v: (fix ? 20 : 24) + k * 5, s0: seg ? seg[0] : a0 + span * (0.04 + k * 0.2), s1: seg ? seg[1] : a0 + span * (0.55 + k * 0.16), lin: !!seg });
     });
     laneK = '';
   }
@@ -1156,7 +1206,7 @@ function initStory() {
     if (laneLightG) { const lx = (light.x + cam).toFixed(0), ly = (light.y + camY).toFixed(0), lk = `${lx}|${ly}|${light.show.toFixed(2)}`;
       if (lk !== laneLK) { laneLK = lk; laneLightG.setAttribute('cx', lx); laneLightG.setAttribute('cy', ly); laneLightR.setAttribute('opacity', light.show.toFixed(2)); } }
     lanes.forEach((L) => {
-      const f = smoother(c01((head - L.s0) / (L.s1 - L.s0))), k = (f * L.total).toFixed(1);
+      const f0 = c01((head - L.s0) / (L.s1 - L.s0)), f = L.lin ? f0 : smoother(f0), k = (f * L.total).toFixed(1);
       if (L.dk !== k) { L.dk = k; const da = `${k} ${(L.total + 10).toFixed(0)}`; L.path.setAttribute('stroke-dasharray', da); L.mpath.setAttribute('stroke-dasharray', da); L.tube.forEach((t) => t.setAttribute('stroke-dasharray', da)); L.path.style.visibility = f > 0 ? 'visible' : 'hidden'; }
       // sliding along the ribbon, slowly, and a little faster while you scroll
       if (L.unit && !L.cm) { const m = L.unit.getComputedTextLength ? L.unit.getComputedTextLength() : 0; if (m > 20) { L.cyc = m; L.cm = 1; } } // (the real width once it is drawn)
@@ -1499,10 +1549,10 @@ function initStory() {
       // the three loops, all on one screen: its left edge at flowX
       let offA = 0, offB = 0; const iF = D.length, tall = W < H, fy0 = tall ? lineLimit : 0, fsx = W / (tall ? 375 : 1280), fsy = tall ? (H - lineLimit - 24) / 580 : H / 800;
       flowX = X(FX);
-      const FL3 = FLOW3(tall, mob && W < 600), fp = ([fx, fy]) => [flowX + fx * W, hb.y0 + (PH && fy > 1 ? hb.h + (fy - 1) * 520 * H / 1846 : fy * hb.h)]; // (round 49, phones: under the word, her poster's own spacing)
+      const FL3 = FLOW3(tall, mob && W < 600), fp = ([fx, fy]) => FL3.scr ? [flowX + fx * W, fy * H] : [flowX + fx * W, hb.y0 + (PH && fy > 1 ? hb.h + (fy - 1) * 520 * H / 1846 : fy * hb.h)]; // (round 49, phones: under the word, her poster's own spacing)
       if (!PH) { const [x0, y0] = fp(FL3.main[0]), [x1, y1] = fp(FL3.main[1]); put([[x0 - (x1 - x0) * 0.9, y0 - (y1 - y0) * 0.9]]); } else { const a = D[D.length - 1], [x0, y0] = fp(FL3.main[0]); put([[(a[0] + x0) / 2, (a[1] + y0) / 2 + H * 0.03]]); } // (round 45: the line comes in on the line of its first stretch, off the left edge — no curl where it turns into the poster)
       FL3.main.forEach((q) => { if (q[2] === 'off') offA = D.length; if (q[2] === 'on') offB = D.length; put([fp(q)], q[2] === 'next' ? 'next' : null); });
-      ribbonsW = FL3.ribbons.map((r) => ({ ...r, P: smoothPath(r.p.map(fp), w, 3, Math.max(12, Math.min(W, H) * 0.02)) }));
+      ribbonsW = FL3.ribbons.map((r) => ({ ...r, P: r.seg != null ? null : smoothPath(r.p.map(fp), w, 3, Math.max(12, Math.min(W, H) * 0.02)) }));
       // VERSION E round 7 — no basket: the capabilities run on the strands through the poster; from there the line goes
       // straight on, down the diagonal, to the clients
       const iA0 = D.length - 1, iCut = iA0, iDone = iA0, bvX = flowX, bvY = 0, lv = null;
@@ -1668,7 +1718,7 @@ function initStory() {
         const c2 = ramp([[0, C.ink], [f0, C.ink], ...run(FTINT), [held, FTINT.c], [held + h * 4.5, '#93c3e8'], [Math.max(held + h * 4.5 + 1, cr0), '#93c3e8'], [Math.max(held + h * 4.5 + 2, cr0 + h * 2.2), '#e2daf2'], [Math.max(held + h * 4.5 + 3, cr0 + h * 4.6), '#e2dcf5']]);
         const rgb = (s) => (s[0] === '#' ? [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255) : s.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255));
         // how much of an object the line is: flat next to the logo, lifting slightly through the story, full once it flows
-        const depth = pts.map((p) => lerp(0.3 * smoother(clamp((p.len - u * 1.7) / (u * 1.6), 0, 1)), 1, smoother(clamp((p.len - f0 + h) / (h * 4), 0, 1))));
+        const depth = pts.map((p) => 0.3 * smoother(clamp((p.len - u * 1.7) / (u * 1.6), 0, 1))); // (round 61: flat marker all the way, like the rest of the site)
         lac.setLine({ pts, half: nibA, col: colors.map(rgb), col2: pts.map((p) => rgb(c2(p.len))), depth, w, u });
       } }
 

@@ -808,3 +808,5 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 .fhead__l2 { transform-style: preserve-3d; backface-visibility: visible; }
 .fhwrap { display: none !important; } /* round 58: no black/white knockout where the line crosses Shift */
 .lanetube { display: none; }
+/* round 61: the bending SHIFT (canvas) */
+.fhead__bend { position: absolute; left: 0; top: 0; pointer-events: none; }
