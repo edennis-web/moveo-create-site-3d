@@ -596,9 +596,9 @@ const STORY = (b) => {
   return [
     [null, [[0.3, b], [0.65, b + 0.008], [1.0, b + 0.025], [1.35, 0.57], [1.7, 0.66], [2.0, 0.72]]], // it starts with a move · a long dip
     ['loop', ell2(2.5, 0.73, 0.36, 0.33)],                                                        // a new product to launch: one tall loop
-    [null, [[3.1, 0.72], [3.35, 0.68], [3.6, 0.63], [3.82, 0.65], [4.0, 0.735], [4.12, 0.785]]],
-    ['loop', [[4.22, 0.77], [4.28, 0.68], [4.3, 0.59], [4.33, 0.5], [4.42, 0.43], [4.56, 0.43], [4.7, 0.54], [4.84, 0.675], [4.95, 0.712], [5.08, 0.715]]], // sales that need a push: a steep S, a round top, a soft V
-    [null, [[5.32, 0.705], [5.6, 0.665], [5.9, 0.615], [6.2, 0.59], [6.45, 0.61], [6.7, 0.68], [6.9, 0.735], [7.08, 0.76]]], // (round 58) For now.: one calm wave, no scribble
+    [null, [[3.1, 0.72], [3.35, 0.68], [3.6, 0.63], [3.82, 0.62], [3.98, 0.56], [4.1, 0.49]]],
+    ['loop', [[4.22, 0.42], [4.36, 0.36], [4.5, 0.32], [4.66, 0.31], [4.8, 0.33], [4.94, 0.37], [5.08, 0.42]]], // (round 59) sales that need a push: the scribble rises over the word; the push happens under it
+    [null, [[5.32, 0.56], [5.6, 0.57], [5.9, 0.59], [6.2, 0.59], [6.45, 0.61], [6.7, 0.68], [6.9, 0.735], [7.08, 0.76]]], // (round 58) For now.: one calm wave, no scribble
   ];
 };
 /**
@@ -961,7 +961,7 @@ function initStory() {
       g.el.style.transform = tr; g.el.style.opacity = on ? 1 : 0;
       const setCut = (x) => { if (x == null) { if (cut) { cut = null; giantW.style.maskImage = giantW.style.webkitMaskImage = ''; } return; } cut = { x, s: 40 }; const m = `linear-gradient(90deg, #000 ${(x - 40).toFixed(1)}px, transparent ${x.toFixed(1)}px)`; giantW.style.maskImage = giantW.style.webkitMaskImage = m; };
       // (round 55: the line runs on as usual out of launch, and waits at the push screen's left edge until the word has been pushed open)
-      if (!on) { if (g.kind === 'push') { squeeze = null; setCut(!reduced && off > 0 && off < W * 1.3 ? off : null); } twin(g); return; }
+      if (!on) { if (g.kind === 'push') { squeeze = null; setCut(null); } twin(g); return; }
       const n = g.ch.length, a = g.shape, k = g.kind;
       // the light line: word by word
       g.ws.forEach((wd, j) => {
@@ -973,11 +973,11 @@ function initStory() {
       // through it with it — then both spring open to the right, a touch past, and settle: a shove
       if (k === 'push') {
         // (round 55: only the word is squeezed — to a sliver you can't read; the line waits, and opens after the word has)
-        const t0 = 0.42 + g.ws.length * 0.08 + 0.12, rel = c01((g.tt - t0 - 0.5) / 0.55), K0 = 0.012;
+        const t0 = 0.42 + g.ws.length * 0.08 + 0.12, rel = c01((g.tt - t0 - 0.25) / 0.5), K0 = 0.012;
         g.sqK = reduced ? 1 : K0 + (1 - K0) * BACK(rel);
         const x0 = parseFloat(g.l2.style.left) + off * 0.12, rv = reduced ? 1 : E3(c01((g.tt - t0 - 0.5 - 0.55 * 0.8) / 0.45));
         squeeze = null;
-        const Lx = Math.max(off, 0), edge = x0 + (g.w2 || 0) * Math.min(1, g.sqK) + 30; setCut(rv < 1 ? Math.max(Lx, edge) + rv * (W * 1.15 - Math.max(Lx, edge)) : null); // (round 58: the line comes in WITH the word — its tip rides the word's right edge as it opens)
+        setCut(null); void rv; // (round 58: the line comes in WITH the word — its tip rides the word's right edge as it opens)
       }
       // the bold word: letter by letter
       g.ch.forEach((c, i) => {
