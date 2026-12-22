@@ -598,7 +598,7 @@ const STORY = (b) => {
     ['loop', ell2(2.5, 0.73, 0.36, 0.33)],                                                        // a new product to launch: one tall loop
     [null, [[3.1, 0.72], [3.35, 0.68], [3.6, 0.63], [3.82, 0.62], [3.98, 0.56], [4.1, 0.49]]],
     ['loop', [[4.22, 0.42], [4.36, 0.36], [4.5, 0.32], [4.66, 0.31], [4.8, 0.33], [4.94, 0.37], [5.08, 0.42]]], // (round 59) sales that need a push: the scribble rises over the word; the push happens under it
-    [null, [[5.3, 0.5], [5.5, 0.68], [5.75, 0.82], [6.1, 0.9], [6.5, 0.93], [6.85, 0.935], [7.05, 0.935]]], // (round 58) For now.: one calm wave, no scribble
+    [null, [[5.3, 0.5], [5.42, 0.74], [5.55, 0.95], [5.72, 1.0], [5.98, 0.975], [6.3, 0.905], [6.6, 0.835], [6.8, 0.8], [6.95, 0.83], [7.07, 0.9]]], // (round 58) For now.: one calm wave, no scribble
   ];
 };
 /**
@@ -1030,10 +1030,24 @@ function initStory() {
   const bend = (() => {
     const N = 140, cvb = document.createElement('canvas'), off = document.createElement('canvas'), bx = cvb.getContext('2d'), oc = off.getContext('2d');
     cvb.className = 'fhead__bend'; cvb.setAttribute('aria-hidden', 'true'); fhB.append(cvb);
+    // (round 63) behind the poster: a soft light that changes each time the word does — our wall, lit differently each time
+    const BGS = [
+      'radial-gradient(circle at 22% 28%, rgba(255,255,255,.95), rgba(255,255,255,0) 55%), #e9e6df',
+      'radial-gradient(circle at 78% 22%, rgba(147,195,232,.42), rgba(147,195,232,0) 58%), radial-gradient(circle at 20% 80%, rgba(255,255,255,.7), rgba(255,255,255,0) 50%), #ebe8e2',
+      'radial-gradient(ellipse at 50% 112%, rgba(242,217,147,.45), rgba(242,217,147,0) 62%), radial-gradient(circle at 30% 20%, rgba(255,255,255,.8), rgba(255,255,255,0) 50%), #ece9e2',
+      'linear-gradient(160deg, #f4f2ed 0%, #e6e9ee 55%, #dde5ef 100%)',
+      'radial-gradient(circle at 70% 62%, rgba(255,255,255,.9), rgba(255,255,255,0) 52%), radial-gradient(circle at 12% 15%, rgba(46,112,200,.13), rgba(46,112,200,0) 45%), #e6e3dc',
+      'radial-gradient(ellipse at 100% 0%, rgba(235,160,164,.22), rgba(235,160,164,0) 55%), radial-gradient(circle at 35% 55%, rgba(255,255,255,.85), rgba(255,255,255,0) 50%), #ebe8e1',
+      'radial-gradient(circle at 50% 40%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%), radial-gradient(ellipse at 50% 120%, rgba(147,195,232,.35), rgba(147,195,232,0) 60%), #e8e6e1',
+    ];
+    const bgs = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'fhead__bg'; d.setAttribute('aria-hidden', 'true'); fhB.append(d); return d; });
+    let bgK = -1, bgI = 0;
+    const setBg = (k) => { if (k === bgK) return; bgK = k; bgI ^= 1; const on = bgs[bgI], offd = bgs[bgI ^ 1]; on.style.background = BGS[k % BGS.length]; on.style.opacity = '1'; offd.style.opacity = '0'; on.style.zIndex = '-1'; offd.style.zIndex = '-2'; };
     let wd = 0, fs = 0, dpr = 1, ox = 0, cy = 0, sw = 0, x0 = 0, y0 = 0;
     const font = (f) => `700 ${f}px Unbounded, system-ui, sans-serif`;
     const widthAt = (f) => { oc.font = font(f); if ('letterSpacing' in oc) oc.letterSpacing = `${(f * 0.02).toFixed(2)}px`; return oc.measureText(FH.l2).width; };
-    const size = (f, left, top) => {
+    let scrX = 0;
+    const size = (f, left, top, sx) => { scrX = sx ?? 0;
       fs = f; dpr = Math.min(3, devicePixelRatio || 1); wd = widthAt(f); const asc = oc.measureText(FH.l2).actualBoundingBoxAscent || f * 0.72;
       off.width = Math.ceil((wd + 4) * dpr); off.height = Math.ceil(f * dpr);
       oc.setTransform(dpr, 0, 0, dpr, 0, 0); oc.clearRect(0, 0, wd + 4, f); oc.font = font(f); if ('letterSpacing' in oc) oc.letterSpacing = `${(f * 0.02).toFixed(2)}px`;
@@ -1041,6 +1055,7 @@ function initStory() {
       ox = f * 0.3; const CW = wd * 1.25 + ox * 2, CH = f * 2.3; cy = CH / 2; sw = wd / N;
       cvb.width = Math.ceil(CW * dpr); cvb.height = Math.ceil(CH * dpr); cvb.style.width = `${CW.toFixed(1)}px`; cvb.style.height = `${CH.toFixed(1)}px`;
       x0 = left - ox; y0 = top + f * 0.36 - cy; cvb.style.left = `${Math.round(x0)}px`; cvb.style.top = `${Math.round(y0)}px`;
+      bgs.forEach((d) => { d.style.top = '0px'; d.style.left = `${Math.round(scrX)}px`; d.style.width = `${W}px`; d.style.height = `${H}px`; });
     };
     const ss = (a, b, x) => { const t = c01((x - a) / (b - a)); return t * t * (3 - 2 * t); }; void ss;
     const POSES = [
@@ -1055,9 +1070,10 @@ function initStory() {
     const HOLD = 0.3, MOVE = 0.45;
     let alpha = 0, live = false, t0 = 0;
     const draw = (t) => {
-      bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, cvb.width, cvb.height); if (alpha <= 0 || !wd) return;
+      bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, cvb.width, cvb.height); bgs.forEach((d) => { d.style.visibility = alpha > 0 ? 'visible' : 'hidden'; }); if (alpha <= 0 || !wd) return;
       bx.globalAlpha = alpha; bx.imageSmoothingQuality = 'high';
       const per = HOLD + MOVE, k = Math.floor(t / per), e = reduced ? 0 : E3(E3(c01((t - k * per - HOLD) / MOVE)));
+      setBg(reduced ? 0 : e > 0.5 ? k + 1 : k);
       const A = reduced ? POSES[0] : POSES[k % POSES.length], B = reduced ? POSES[0] : POSES[(k + 1) % POSES.length];
       let x = 0, y = 0;
       for (let i = 0; i < N; i++) {
@@ -1090,7 +1106,7 @@ function initStory() {
       P.l1.style.top = `${Math.round(t1)}px`; P.l2.style.top = `${Math.round(t2)}px`;
       P.it.style.left = `${Math.round(fx + gx)}px`; P.it.style.top = `${Math.round(tI)}px`;
     });
-    bend.size(f2, fx + gx, t2);
+    bend.size(f2, fx + gx, t2, fx);
     hb = { x0: gx, y0: t2, wd: bend.widthAt(f2), h: h2 };
     fhK = '';
   }

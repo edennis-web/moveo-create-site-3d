@@ -810,3 +810,7 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 .lanetube { display: none; }
 /* round 61: the bending SHIFT (canvas) */
 .fhead__bend { position: absolute; left: 0; top: 0; pointer-events: none; }
+/* round 63: the poster's lit background, changing with the word */
+.fhead__bg { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .45s ease; pointer-events: none; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .fhead__bg { transition: none; } }
+.fhead { isolation: isolate; }
