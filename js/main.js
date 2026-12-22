@@ -41,7 +41,7 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 /* The circle site's colours: aqua → blue → violet → pink → peach. (Keep in sync with :root in styles.css.) */
 /* The line's own run of colors, all growing out of the blue: blue → a violet next to it → a cool pink (same family as the blue,
    no warm pink). HUE = the colors, TINT = the tint each one leans to over the curve of the body. The tags use them too. */
-const FHUE = { a: '#f2efe8', v: '#f2efe8', b: '#3b7fd4', c: '#3b7fd4' }, FTINT = { a: '#ffffff', v: '#ffffff', b: '#a3cdf0', c: '#a3cdf0' }; // (round 54: on the blue screen the line turns white)
+const FHUE = { a: '#ea5534', v: '#93c3e8', b: '#93c3e8', c: '#4a8ddb' }, FTINT = { a: '#f6a084', v: '#dcecf8', b: '#dcecf8', c: '#a3cdf0' }; // (round 56: two lines on the poster, red-orange and powder)
 const HUE = { a: '#ea5534', v: '#1f3478', b: '#4a8ddb', c: '#4a8ddb' }, TINT = { a: '#f6a084', v: '#5266b0', b: '#a3cdf0', c: '#a3cdf0' } // round 39: her pick from the palette board (red-orange, navy → soft blue); // version B's colours
 /* the palette, tuned for the airbrush: blue, violet, pink, orange (peach is now the orange; aqua became a pale lavender) */
 const C = { ink: '#141414', paper: '#ece9e2', aqua: '#93c3e8', blue: '#2e70c8', violet: '#f2d993', pink: '#ee6650', peach: '#eba0a4' }; // (names kept: violet = yellow, pink = coral, peach = orange, aqua = powder)
@@ -642,15 +642,17 @@ const FLOW = (e, tall) => (tall ? [ // phones, upright tablets: the same ribbon,
  * word two hand-drawn bands, red and yellow, wobble and cross (the yellow comes in high on the left, over the line), with
  * what we do on them. Units as before: x in screen widths, y in the word's ink (0 its top, 1 its baseline). */
 const FLOW3 = (tall, phone) => (tall ? {
-  main: [[-0.3, 1.4], [0.05, 1.02], [0.25, 0.62], [0.45, 0.42], [0.6, 0.6], [0.67, 0.88], [0.73, 1.16], [0.79, 1.42], [0.87, 1.52], [0.95, 1.4], [0.94, 1.17], [0.87, 1.05], [0.78, 1.09], [0.76, 1.3], [0.84, 1.5], [0.96, 1.6, 'next'], [1.1, 1.45], [1.3, 1.0], [1.4, 0.3], [1.5, -0.4], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.3, 4.4, 'on'],
-    [0, 4.5], [0.3, 4.62], [0.55, 4.65], [0.62, 4.5, 'next'], [0.55, 4.4], [0.5, 4.56], [0.7, 4.8], [1.0, 5.05], [1.15, 5.25]],
+  main: [[-0.3, 1.4], [0.05, 1.12], [0.25, 0.86], [0.45, 0.7], [0.65, 0.78], [0.8, 0.98, 'next'], [0.95, 0.86], [1.15, 0.55], [1.4, 0.3], [1.5, -0.4], [1.4, -2.6, 'off'], [0.5, -3.2], [-0.4, -2.4], [-0.3, 0.25, 'on'],
+    [0, 0.4], [0.25, 0.68], [0.45, 0.98], [0.65, 1.1], [0.85, 1.0], [1.02, 1.12], [1.14, 1.6], [1.1, 2.6], [0.9, 3.6], [0.62, 4.3], [0.55, 4.6], [0.62, 4.5, 'next'], [0.55, 4.4], [0.5, 4.56], [0.7, 4.8], [1.0, 5.05], [1.15, 5.25]],
   ribbons: [
     { c: '#ee6650', tx: '#fff', p: [[-0.15, 1.92], [0.2, 1.78], [0.45, 1.98], [0.7, 1.8], [0.95, 2.0], [1.2, 1.9]] },
     { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 0.55], [0.02, 1.0], [0.12, 1.7], [0.3, 2.2], [0.55, 2.06], [0.8, 2.24], [1.0, 2.11], [1.2, 2.2]] },
   ],
 } : {
-  main: [[-0.3, 2.05], [-0.08, 1.62], [0.1, 1.1], [0.24, 0.7], [0.36, 0.46], [0.5, 0.4], [0.6, 0.58], [0.68, 0.95], [0.74, 1.35], [0.79, 1.66], [0.86, 1.76], [0.92, 1.58], [0.915, 1.22], [0.87, 0.98], [0.8, 0.98], [0.765, 1.24], [0.8, 1.56], [0.88, 1.8], [1.0, 1.86, 'next'], [1.15, 1.6], [1.3, 1.1], [1.45, 0.4], [1.55, -0.5], [1.5, -2.5, 'off'], [0.5, -3.8], [-0.3, -3.0], [-0.22, 3.36, 'on'],
-    [-0.04, 3.43], [0.2, 3.80], [0.42, 4.12], [0.62, 4.15], [0.75, 3.89], [0.73, 3.60], [0.65, 3.65], [0.67, 4.01, 'next'], [0.76, 4.36], [0.84, 4.68]],
+  // (round 56: two 3D lines through the poster — the red-orange one first, rising across the word; then, back in from the
+  // left, the powder one dipping through it, under the h and the f, and on down the right to the clients' curl)
+  main: [[-0.3, 2.05], [-0.123, 1.89], [0.082, 1.57], [0.23, 1.1], [0.344, 0.6], [0.451, 0.32], [0.557, 0.2], [0.656, 0.26], [0.754, 0.42], [0.852, 0.58, 'next'], [0.943, 0.34], [1.025, -0.1], [1.107, -0.25], [1.3, -1.2], [1.5, -2.5, 'off'], [0.5, -3.8], [-0.3, -3.0], [-0.123, -0.43, 'on'],
+    [0.082, -0.14], [0.246, 0.07], [0.369, 0.43], [0.492, 0.86], [0.615, 1.11], [0.738, 1.07], [0.836, 0.86], [0.918, 0.89], [0.984, 1.36], [1.008, 2.07], [0.98, 2.7], [0.95, 3.0], [0.85, 3.45], [0.7, 3.7], [0.62, 4.0], [0.7, 4.2], [0.8, 4.05], [0.78, 3.8], [0.7, 3.85], [0.72, 4.15, 'next'], [0.8, 4.45], [0.86, 4.75]],
   ribbons: [
     { c: '#ee6650', tx: '#fff', p: [[-0.15, 2.08], [0.08, 1.94], [0.22, 2.12], [0.38, 1.92], [0.55, 2.06], [0.68, 2.26], [0.82, 2.04], [0.95, 1.9], [1.1, 2.08], [1.3, 1.98]] },
     { c: '#f6d77c', tx: '#17243f', buz: 1, p: [[-0.15, 0.6], [0.0, 0.98], [0.1, 1.55], [0.2, 2.05], [0.35, 2.36], [0.5, 2.2], [0.62, 2.1], [0.78, 2.34], [0.92, 2.46], [1.05, 2.28], [1.3, 2.38]] },
@@ -1014,7 +1016,7 @@ function initStory() {
      more lines (strands) on either side, and on each runs one group of what we do, sliding along. Under the poster:
      the thinking · the craft · the execution. */
   const FH = { l1: 'We make it', l2: 'Shift' }; // (round 53: her new line, instead of 'all flow.')
-  const ON_TOP = []; // (round 54: white word, white line — where they overlap, black) // a, l, l (of flow), w: these lie over the line; l, f, o, . under it
+  const ON_TOP = [1, 3]; // (round 56: the h and the f lie over the lines) // a, l, l (of flow), w: these lie over the line; l, f, o, . under it
   const mkHead = (top) => {
     const el = document.createElement('div'); el.className = `fhead${top ? ' fhead--top' : ''}`; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = `<div class="fhead__l1">${FH.l1.split(' ').map((x) => `<b>${x}</b>`).join(' ')}</div><div class="fhead__l2">${letters(FH.l2)}</div><div class="fhead__items">${LOOPS.map((l) => `<span style="--c:${l.c}">${l.text}</span>`).join('')}</div>`;
@@ -1068,13 +1070,14 @@ function initStory() {
     if (gx === -999) { gx = h.x; gy = h.y; } else { const e = 1 - Math.exp(-9 * dt); gx += (h.x - gx) * e; gy += (h.y - gy) * e; }
     glow.style.transform = `translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`;
   }
-  let fhT0 = 0, fhV = 0;
+  let fhT0 = 0, fhV = 0, fhShift = 0, fhSh = null;
   function moveHead(dt) {
     const vin = c01(1 - (flowX - cam) / (W * 0.75)), far = cam < flowX - W * 1.05 || camY > H * 1.1;
-    const fE = 1.45 + fhParts[0].its.length * 0.12 + 0.5;
+    const fE = Math.max(1.45 + fhParts[0].its.length * 0.12 + 0.5, 3.3);
     const back = vin < fhV - 1e-4 && vin < 0.8; fhV = vin; // (the camera heading back, away from the poster: it clears at once)
     fhT0 = reduced ? (vin > 0.5 ? fE : 0) : clamp(fhT0 + (back || vin <= 0.5 || far ? -dt * 10 : dt), 0, fE); const tt = fhT0;
     const key = `${tt.toFixed(3)}|${vin.toFixed(3)}|${far}|${cam.toFixed(1)}|${camY.toFixed(1)}`; if (key === fhK) return; fhK = key;
+    const fp = reduced ? (tt >= fE ? 1 : 0) : smoother(c01((tt - 1.85) / 1.15)), rot = reduced ? 0 : 360 * fp; fhShift = reduced ? fp : E3(c01((tt - 1.95) / 1.0));
     fhParts.forEach((P) => {
       P.el.style.visibility = far ? 'hidden' : 'visible';
       P.el.style.transform = `translate3d(${(-cam).toFixed(1)}px,${(-camY).toFixed(1)}px,0)`;
@@ -1083,7 +1086,11 @@ function initStory() {
       // (round 53) Shift: each letter comes in off its place, sideways — every other one from the other side — and snaps into line
       P.ch.forEach((c, i) => { const t = c01((tt - 0.78 - i * 0.07) / 0.5), b = BACK(t); c.style.transform = `translate(${((1 - b) * (i % 2 ? 55 : -55)).toFixed(1)}%,${((1 - E3(t)) * 18).toFixed(1)}%)`; c.style.opacity = Math.min(1, t * 2.5).toFixed(3); });
       P.its.forEach((x, k) => { const t = E3(c01((tt - 1.45 - k * 0.12) / 0.45)); x.style.transform = `translateY(${((1 - t) * 60).toFixed(1)}%)`; x.style.opacity = t.toFixed(3); });
+      P.l2.style.transformOrigin = '50% 60%'; P.l2.style.transform = `rotateY(${rot.toFixed(2)}deg) skewX(-10deg)`;
     });
+    // (round 56) the shift: once in, the word turns over once like a mirror, and as it turns the whole screen changes colour;
+    // the word's own colour swaps while it is edge-on, so the swap is never seen
+    const sh = rot > 90; if (sh !== fhSh) { fhSh = sh; document.body.classList.toggle('is-shifted', sh); }
   }
   /* the strands: offset copies of the line through the poster, each with one group of what we do sliding along it */
   const laneG = document.createElementNS(NS, 'g'); laneG.setAttribute('class', 'lanes'); words.append(keep(laneG));
@@ -1602,7 +1609,7 @@ function initStory() {
       const K = clamp((mob && W < 600 ? W * 0.095 : Math.min(W, H * 1.6) * 0.042) / w, 1.4, 3); // (round 55: thinner)
       let i0 = built.fl; while (i0 < pts.length - 1 && pts[i0].x < flowX - W * 0.02) i0++;
       const L0 = pts[i0].len, Lo = pts[Math.min(pts.length - 1, built.offA)].len, ramp = W * 0.25;
-      nibA = nibA.map((a, i) => { const l = pts[i].len, f = smoother(clamp((l - L0) / ramp, 0, 1)) * (1 - smoother(clamp((l - Lo) / ramp, 0, 1))); return a * (1 + (K - 1) * f); }); }
+      nibA = nibA.map((a, i) => { const l = pts[i].len, f = smoother(clamp((l - L0) / ramp, 0, 1)) * (1 - smoother(clamp((pts[i].y - H * 0.95) / (H * 0.3), 0, 1))); return a * (1 + (K - 1) * f); }); } // (round 56: big on the poster, both passes; its size again below it)
     hulls = quadsOf(pts, nibA); hullsW = quadsOf(pts, nibA.map((a) => a + 2.5)); // (hullsW: a little wider, to paint the colour with)
     iFull = Math.max(2, pts.findIndex((p) => p.len >= u * 0.36)); // from here on the marker is one even width
     // colour: by place along the story, then one colour per screen (changing only off screen), and ink for the end
@@ -1816,11 +1823,11 @@ function initStory() {
     { // the billboards' opacity: the blue field while the camera is on the loops, the poster once it reaches the contact
       // (round 54: the shift — as the camera reaches the poster our blue sweeps over the whole screen from the bottom left,
       // where the line comes in; it fades again as the camera goes on down to the clients)
-      const vinF = c01(1 - (flowX - cam) / (W * 0.75)), rIn = smoother(c01((vinF - 0.25) / 0.6)), oOut = 1 - smoother(c01((camY - H * 0.12) / (H * 0.55)));
-      const fv = rIn * oOut, R = Math.hypot(W, H) * 1.02 * rIn;
+      const rIn = fhShift, oOut = 1 - smoother(c01((camY - H * 0.12) / (H * 0.55)));
+      const fv = rIn * oOut, R = Math.hypot(W, H) * 0.62 * rIn;
       const ev = Math.max(rIn > 0 ? 1 - oOut : 0, smoother(clamp((camY - (endY - H * 0.85)) / (H * 0.65), 0, 1))), key = `${rIn.toFixed(3)}|${oOut.toFixed(3)}|${ev.toFixed(3)}`;
-      if (key !== scKey) { scKey = key; scFlow.style.opacity = rIn > 0 ? oOut.toFixed(3) : '0'; scFlow.style.clipPath = rIn < 1 ? `circle(${R.toFixed(1)}px at 0% 100%)` : 'none'; scEnd.style.opacity = ev.toFixed(3); giantBg.style.opacity = (1 - ev).toFixed(3);
-        const gm = rIn > 0 ? `radial-gradient(circle at 0% 100%, rgba(0,0,0,${(1 - oOut).toFixed(3)}) ${R.toFixed(1)}px, #000 ${(R + 1).toFixed(1)}px)` : 'none'; giantBg.style.webkitMaskImage = gm; giantBg.style.maskImage = gm; document.body.classList.toggle('on-blue', fv > 0.5); document.body.classList.toggle('on-end', ev > 0.5); }
+      if (key !== scKey) { scKey = key; scFlow.style.opacity = rIn > 0 ? oOut.toFixed(3) : '0'; scFlow.style.clipPath = rIn < 1 ? `circle(${R.toFixed(1)}px at 50% 40%)` : 'none'; scEnd.style.opacity = ev.toFixed(3); giantBg.style.opacity = (1 - ev).toFixed(3);
+        const gm = rIn > 0 ? `radial-gradient(circle at 50% 40%, rgba(0,0,0,${(1 - oOut).toFixed(3)}) ${R.toFixed(1)}px, #000 ${(R + 1).toFixed(1)}px)` : 'none'; giantBg.style.webkitMaskImage = gm; giantBg.style.maskImage = gm; document.body.classList.toggle('on-blue', fv > 0.5); document.body.classList.toggle('on-end', ev > 0.5); }
     }
     track.style.transform = `translate3d(${-cam}px,${-camY}px,0)`;
     screensEl.style.transform = `translate3d(${-cam}px,${-camY}px,0)`;

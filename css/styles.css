@@ -799,7 +799,10 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
   radial-gradient(ellipse 55% 50% at 86% 92%, rgba(27,44,102,.75) 0%, rgba(27,44,102,0) 72%),
   linear-gradient(165deg, #3a7fd6 0%, #2e70c8 42%, #2358b0 78%, #1b2c66 100%) !important; }
 .sc--flow::after { opacity: .9 !important; background-size: 120px !important; mix-blend-mode: overlay !important; }
-.on-blue .fhead:not(.fhead--w) { color: #fff; }
-.on-blue .fhead__items span::before { background: #fff; opacity: .6; }
-.fhead--w { color: var(--ink) !important; }
-.on-blue .fhead:not(.fhead--w) .fhead__items span { color: #fff !important; }
+.is-shifted .fhead:not(.fhead--w) { color: #fff; }
+.is-shifted .fhead__items span::before { background: #fff; opacity: .6; }
+.is-shifted .fhead--w { color: var(--ink) !important; }
+.is-shifted .fhead:not(.fhead--w) .fhead__items span { color: #fff !important; }
+/* round 56: the word turns over like a mirror */
+.fhead { perspective: 1800px; }
+.fhead__l2 { transform-style: preserve-3d; backface-visibility: visible; }
