@@ -1028,17 +1028,31 @@ function initStory() {
   /* (round 61, her reference: Typo Berlin "Shift") SHIFT printed on a strip of paper that keeps bending, pleating, waving and
      twisting, fast — in our font, all black; drawn on a canvas at the screen's full resolution, in thin vertical slices */
   const bend = (() => {
-    const N = 140, cvb = document.createElement('canvas'), off = document.createElement('canvas'), bx = cvb.getContext('2d'), oc = off.getContext('2d');
+    // (round 64) the word is ONE smooth surface now: a WebGL strip mesh carries a sharp, supersampled picture of SHIFT,
+    // so it bends and folds without seams, steps or pixels (the old 2D path, slice by slice, stays as a fallback)
+    const N = 140, cvb = document.createElement('canvas'), off = document.createElement('canvas'), oc = off.getContext('2d');
+    const gl = cvb.getContext('webgl2', { premultipliedAlpha: true, antialias: true, alpha: true }), bx = gl ? null : cvb.getContext('2d');
+    const M = 260; let glP = null, glB = null, glT = null, glU = null, vbuf = null, ss2 = 1;
+    if (gl) {
+      const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      glP = gl.createProgram();
+      gl.attachShader(glP, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec4 a;uniform vec2 S;out vec2 v;void main(){v=a.zw;gl_Position=vec4(a.x/S.x*2.0-1.0,1.0-a.y/S.y*2.0,0.0,1.0);}'));
+      gl.attachShader(glP, sh(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;in vec2 v;uniform sampler2D T;uniform float A;out vec4 o;void main(){o=texture(T,v)*A;}'));
+      gl.linkProgram(glP); glU = { S: gl.getUniformLocation(glP, 'S'), A: gl.getUniformLocation(glP, 'A') };
+      vbuf = new Float32Array((M + 1) * 2 * 4); glB = gl.createBuffer(); glT = gl.createTexture();
+      const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, glB); gl.bufferData(gl.ARRAY_BUFFER, vbuf.byteLength, gl.DYNAMIC_DRAW);
+      const loc = gl.getAttribLocation(glP, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 16, 0);
+    }
     cvb.className = 'fhead__bend'; cvb.setAttribute('aria-hidden', 'true'); fhB.append(cvb);
     // (round 63) behind the poster: a soft light that changes each time the word does — our wall, lit differently each time
     const BGS = [
-      'radial-gradient(circle at 22% 28%, rgba(255,255,255,.95), rgba(255,255,255,0) 55%), #e9e6df',
-      'radial-gradient(circle at 78% 22%, rgba(147,195,232,.42), rgba(147,195,232,0) 58%), radial-gradient(circle at 20% 80%, rgba(255,255,255,.7), rgba(255,255,255,0) 50%), #ebe8e2',
-      'radial-gradient(ellipse at 50% 112%, rgba(242,217,147,.45), rgba(242,217,147,0) 62%), radial-gradient(circle at 30% 20%, rgba(255,255,255,.8), rgba(255,255,255,0) 50%), #ece9e2',
-      'linear-gradient(160deg, #f4f2ed 0%, #e6e9ee 55%, #dde5ef 100%)',
-      'radial-gradient(circle at 70% 62%, rgba(255,255,255,.9), rgba(255,255,255,0) 52%), radial-gradient(circle at 12% 15%, rgba(46,112,200,.13), rgba(46,112,200,0) 45%), #e6e3dc',
-      'radial-gradient(ellipse at 100% 0%, rgba(235,160,164,.22), rgba(235,160,164,0) 55%), radial-gradient(circle at 35% 55%, rgba(255,255,255,.85), rgba(255,255,255,0) 50%), #ebe8e1',
-      'radial-gradient(circle at 50% 40%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%), radial-gradient(ellipse at 50% 120%, rgba(147,195,232,.35), rgba(147,195,232,0) 60%), #e8e6e1',
+      'radial-gradient(circle at 22% 28%, rgba(255,255,255,.95), rgba(255,255,255,0) 55%), radial-gradient(ellipse at 90% 100%, rgba(147,195,232,.3), rgba(147,195,232,0) 55%), #e9e6df',
+      'radial-gradient(circle at 78% 22%, rgba(147,195,232,.7), rgba(147,195,232,0) 60%), radial-gradient(circle at 20% 80%, rgba(255,255,255,.7), rgba(255,255,255,0) 50%), #e8e9ea',
+      'radial-gradient(ellipse at 50% 112%, rgba(242,217,147,.75), rgba(242,217,147,0) 64%), radial-gradient(circle at 30% 20%, rgba(255,255,255,.8), rgba(255,255,255,0) 50%), #eeeae0',
+      'linear-gradient(160deg, #f1f0ec 0%, #dfe7f1 55%, #c9dcef 100%)',
+      'radial-gradient(circle at 70% 62%, rgba(255,255,255,.85), rgba(255,255,255,0) 50%), radial-gradient(circle at 12% 15%, rgba(46,112,200,.26), rgba(46,112,200,0) 48%), #e4e4e3',
+      'radial-gradient(ellipse at 100% 0%, rgba(242,217,147,.6), rgba(242,217,147,0) 58%), radial-gradient(ellipse at 0% 100%, rgba(147,195,232,.45), rgba(147,195,232,0) 55%), #ebe8e1',
+      'radial-gradient(circle at 50% 40%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%), radial-gradient(ellipse at 50% 120%, rgba(46,112,200,.3), rgba(46,112,200,0) 62%), #e6e6e5',
     ];
     const bgs = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'fhead__bg'; d.setAttribute('aria-hidden', 'true'); fhB.append(d); return d; });
     let bgK = -1, bgI = 0;
@@ -1049,10 +1063,14 @@ function initStory() {
     let scrX = 0;
     const size = (f, left, top, sx) => { scrX = sx ?? 0;
       fs = f; dpr = Math.min(3, devicePixelRatio || 1); wd = widthAt(f); const asc = oc.measureText(FH.l2).actualBoundingBoxAscent || f * 0.72;
-      off.width = Math.ceil((wd + 4) * dpr); off.height = Math.ceil(f * dpr);
-      oc.setTransform(dpr, 0, 0, dpr, 0, 0); oc.clearRect(0, 0, wd + 4, f); oc.font = font(f); if ('letterSpacing' in oc) oc.letterSpacing = `${(f * 0.02).toFixed(2)}px`;
-      oc.fillStyle = C.ink; oc.textBaseline = 'alphabetic'; oc.fillText(FH.l2, 0, f / 2 + asc / 2);
-      ox = f * 0.3; const CW = wd * 1.25 + ox * 2, CH = f * 2.3; cy = CH / 2; sw = wd / N;
+      ss2 = gl ? Math.min(dpr * 2, 4096 / (wd + 4), 4096 / f) : dpr;
+      off.width = Math.ceil((wd + 4) * ss2); off.height = Math.ceil(f * ss2);
+      oc.setTransform(ss2, 0, 0, ss2, 0, 0); oc.clearRect(0, 0, wd + 4, f); oc.font = font(f); if ('letterSpacing' in oc) oc.letterSpacing = `${(f * 0.02).toFixed(2)}px`;
+      oc.fillStyle = C.ink; oc.textBaseline = 'alphabetic'; oc.fillText(FH.l2, 2, f / 2 + asc / 2);
+      if (gl) { gl.bindTexture(gl.TEXTURE_2D, glT); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
+      ox = f * 0.3 - 2; const CW = wd * 1.25 + ox * 2, CH = f * 2.3; cy = CH / 2; sw = wd / N;
       cvb.width = Math.ceil(CW * dpr); cvb.height = Math.ceil(CH * dpr); cvb.style.width = `${CW.toFixed(1)}px`; cvb.style.height = `${CH.toFixed(1)}px`;
       x0 = left - ox; y0 = top + f * 0.36 - cy; cvb.style.left = `${Math.round(x0)}px`; cvb.style.top = `${Math.round(y0)}px`;
       bgs.forEach((d) => { d.style.top = '0px'; d.style.left = `${Math.round(scrX)}px`; d.style.width = `${W}px`; d.style.height = `${H}px`; });
@@ -1061,25 +1079,43 @@ function initStory() {
     const POSES = [
       () => [0, 0, 1],                                                                       // flat
       (u) => [-0.16 + 0.9 * Math.pow(u, 1.5), 0, 1.04],                                       // bends down
-      (u) => [0.1, 1.0 * Math.tanh(3 * Math.sin(5 * Math.PI * u + 0.4)), 1 - 0.22 * u],       // pleated
+      (u) => [0.1, 0.62 * Math.tanh(2.2 * Math.sin(5 * Math.PI * u + 0.4)), 1 - 0.16 * u],     // pleated (round 64: softer — every letter stays whole)
       () => [0, 0, 1],
       (u) => [0.42 * Math.sin(2 * Math.PI * u), 0.35 * Math.cos(2 * Math.PI * u), 1],         // wave
-      (u) => [0.05, 0, 0.62 + 0.38 * Math.cos(2 * Math.PI * u)],                              // twist
+      (u) => [0.05, 0, 0.8 + 0.2 * Math.cos(2 * Math.PI * u)],                                // pinch (round 64: never flattens a letter)
       (u) => [0.2 - 0.6 * u, 0.25 * u, 0.88 + 0.3 * u],                                      // bends up
     ];
     const HOLD = 0.3, MOVE = 0.45;
     let alpha = 0, live = false, t0 = 0;
     const draw = (t) => {
-      bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, cvb.width, cvb.height); bgs.forEach((d) => { d.style.visibility = alpha > 0 ? 'visible' : 'hidden'; }); if (alpha <= 0 || !wd) return;
-      bx.globalAlpha = alpha; bx.imageSmoothingQuality = 'high';
+      bgs.forEach((d) => { d.style.visibility = alpha > 0 ? 'visible' : 'hidden'; });
+      if (gl) { gl.viewport(0, 0, cvb.width, cvb.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } else { bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, cvb.width, cvb.height); }
+      if (alpha <= 0 || !wd) return;
+      if (!gl) { bx.globalAlpha = alpha; bx.imageSmoothingQuality = 'high'; }
       const per = HOLD + MOVE, k = Math.floor(t / per), e = reduced ? 0 : E3(E3(c01((t - k * per - HOLD) / MOVE)));
       setBg(reduced ? 0 : e > 0.5 ? k + 1 : k);
       const A = reduced ? POSES[0] : POSES[k % POSES.length], B = reduced ? POSES[0] : POSES[(k + 1) % POSES.length];
+      if (gl) {
+        // one continuous strip: the centre line walks along the word; each column stands on it, turned by its angle
+        let x = 0, y = 0; const st = wd / M, TW = (wd + 4), half = fs / 2;
+        for (let i = 0; i <= M; i++) {
+          const q = i / M, pa = A(q), pb = B(q), a = lerp(pa[0], pb[0], e), f = lerp(pa[1], pb[1], e), h = lerp(pa[2], pb[2], e), c = Math.max(0.04, Math.cos(f));
+          const nx = -Math.sin(a) * half * h, ny = Math.cos(a) * half * h, u = (2 + i * st) / TW, o = i * 8;
+          vbuf[o] = ox + x - nx; vbuf[o + 1] = cy + y - ny; vbuf[o + 2] = u; vbuf[o + 3] = 0;
+          vbuf[o + 4] = ox + x + nx; vbuf[o + 5] = cy + y + ny; vbuf[o + 6] = u; vbuf[o + 7] = 1;
+          if (i < M) { const q2 = (i + 0.5) / M, a2 = lerp(A(q2)[0], B(q2)[0], e), c2 = Math.max(0.04, Math.cos(lerp(A(q2)[1], B(q2)[1], e))); x += st * Math.cos(a2) * c2; y += st * Math.sin(a2) * c2; void c; }
+        }
+        gl.useProgram(glP); gl.bindBuffer(gl.ARRAY_BUFFER, glB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, vbuf);
+        gl.uniform2f(glU.S, cvb.width / dpr, cvb.height / dpr); gl.uniform1f(glU.A, alpha);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.bindTexture(gl.TEXTURE_2D, glT);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, (M + 1) * 2);
+        return;
+      }
       let x = 0, y = 0;
       for (let i = 0; i < N; i++) {
         const q = (i + 0.5) / N, pa = A(q), pb = B(q), a = lerp(pa[0], pb[0], e), f = lerp(pa[1], pb[1], e), h = lerp(pa[2], pb[2], e), c = Math.cos(f);
         bx.setTransform(dpr, 0, 0, dpr, 0, 0); bx.translate(ox + x, cy + y); bx.rotate(a); bx.scale(Math.max(0.04, c), h);
-        bx.drawImage(off, i * sw * dpr, 0, (sw + 1.6) * dpr, off.height, -0.3, -fs / 2, sw + 1.6, fs);
+        bx.drawImage(off, (2 + i * sw) * ss2, 0, (sw + 1.6) * ss2, off.height, -0.3, -fs / 2, sw + 1.6, fs);
         x += sw * Math.cos(a) * c; y += sw * Math.sin(a) * c;
       }
     };

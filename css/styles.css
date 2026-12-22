@@ -814,3 +814,4 @@ body.on-end .wall-light { opacity: .35; transition: opacity .6s; }
 .fhead__bg { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .45s ease; pointer-events: none; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .fhead__bg { transition: none; } }
 .fhead { isolation: isolate; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
